@@ -1,0 +1,9 @@
+JAVEnglish.cc custom site for CuMination.
+
+Entry: front page videos followed by pagination.
+Menus: New Releases, Actress (A-Z filter, source-page pagination), Studios, Categories, Search.
+Thumbnails: reads lazy-loaded images and background posters; sends site Referer and browser User-Agent to the image CDN.
+Playback: presents the video page's available hosters before resolving the selected source.
+Lookup Info: Cast, Studio, Tags, and Today's Picks.
+
+Author: EvelK

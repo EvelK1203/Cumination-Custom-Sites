@@ -1,0 +1,58 @@
+NSFW 24/7 - Custom site for CuMination
+Author: EvelK
+Version: 1.0.0
+Website: https://nsfw247.to/
+
+Features
+- All distinct videos from the homepage appear immediately on entry, below
+  the Categories, Models, Top Models, Popular and Search folders.
+- Categories are extracted from the site's navigation dropdown. A fallback
+  contains the nine category links verified in the supplied pages.
+- Models and Top Models retain the site's order and follow its pagination,
+  including the distinct /models/pages/N/ and /top-models/pages/N/ routes.
+- Popular opens Popular Day. Select the Filter row to switch among Popular
+  Day, Popular Week and Popular Year.
+- Search uses CuMination's standard one-time search and saved-keyword menu.
+- Video context menu: Lookup Info, listing the selected video's Tags.
+- Separate video context menu: Related Porn Videos.
+- Homepage Load more and archive/search pagination become Next Page folders.
+  Only links present on the page are followed; no paging URL is guessed.
+- Fresh video-page requests on playback, direct MP4 playback with the
+  video-page Referer and User-Agent, and stream-type-aware Kodi handoff.
+- The loading dialog closes before playback is handed to Kodi.
+- Thumbnail extraction prefers the original remote lazy-load attributes
+  instead of saved-browser filenames or loading placeholders.
+- Image bytes are checked before caching. Genuine JPEG remains JPEG;
+  WebP disguised as JPG is saved with the correct extension, then decoded
+  through Kodi's native image VFS when available. No Pillow dependency is
+  installed on Windows, Fire TV or other Kodi devices.
+- Bundled 512x512 RGBA PNG logo with local artwork resolution after import.
+- White site title, EvelK author credit and this About Site changelog.
+
+Installation
+Inside CuMination, use Settings > Custom Sites > Import custom site.
+Select custom-nsfw247-evelk-1.0.0.zip, then reopen the site list.
+The ZIP is a CuMination custom-site package.
+
+Use
+Open NSFW 24/7 to see its navigation folders and homepage videos.
+Open Popular, then select Filter: Popular Day to change the time period.
+Right-click a video (or use the Fire TV context-menu control) for Lookup Info
+and Related Porn Videos. Lookup Info shows Tags for the selected video.
+
+Validation
+Checked against the four supplied saved pages: homepage, category archive,
+Popular Day and an individual video page. All 53 archived JPG files contained
+real JPEG data. Byte detection and the WebP correction path were exercised
+using a deliberately mislabeled WebP fixture.
+Menu routing was checked with CuMination's real custom-site dispatcher.
+Model and Top Models pagination routes were verified through web retrieval;
+their markup parser was checked using representative model-card fixtures.
+The HTTP build environment returns Site Unavailable from the live site.
+Actual video playback and native Kodi image conversion require a device test.
+
+Changelog
+1.0.0 - Initial release. Added immediate homepage videos, Categories, Models,
+Top Models, Popular with Day/Week/Year filter, Search, Tags in Lookup Info,
+separate Related Porn Videos, observed pagination, fresh MP4 source parsing,
+byte-checked thumbnail caching and a bundled NSFW 24/7 PNG logo.

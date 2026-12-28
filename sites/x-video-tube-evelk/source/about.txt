@@ -1,0 +1,72 @@
+X-Video Tube custom site for CuMination
+Author: EvelK
+Version: 1.0.13
+
+Features:
+- Latest public/free videos
+- Video search
+- Models browser
+- Numbered page selection and Next Page
+- Cascading Lookup Info and separate Related Videos context actions
+- Fresh playback URL resolution at playback time
+- Direct MP4/HLS source detection with Referer/User-Agent headers
+
+This provider intentionally uses only publicly accessible pages and does not bypass Premium/Members access controls.
+
+Changes in 1.0.2:
+- Latest video cards shown on main site screen
+- Rebuilt model profile parser and A-Z filters
+- Uncached video-page fetch for fresh KVS tokens
+- KVS function/0 decode with fresh rnd token
+- Media Cookie/Origin headers on fallback streams
+
+Changes in 1.0.4:
+- Fire TV Cube / Android Kodi is the primary deployment target; Windows remains the test environment
+- Fixed blank Models listings caused by binary control characters in the v1.0.2 model regex
+- Generate stable A-Z filter URLs directly from the live site URL pattern
+- Parse model profiles only from exact /models/<slug>/ links
+
+Changes in 1.0.5:
+- Added a Lookup context-menu item to every video
+- Lookup exposes Videos, Model, Category and Tag data from the selected video page
+- Related videos retain the Lookup context menu
+- Model/category/tag extraction uses stable KVS URL namespaces for Fire TV / Kodi portability
+
+Changes in 1.0.6:
+- Lookup now opens as a modal selector instead of a four-folder intermediate page
+- Related videos, models, categories and tags are shown directly in the selector
+- Selecting an entry jumps straight to the corresponding CuMination listing
+- RunPlugin keeps the current list in place while the lookup selector is open
+
+1.0.7
+- Fixed Lookup scoping: Models, Categories and Tags now come only from the selected video's labelled metadata rows.
+- Prevents unrelated model links from recommendation/sidebar modules appearing in Lookup.
+
+Changes in 1.0.8:
+- Added SHOW MORE pagination fallback and query-preserving path pagination.
+
+Changes in 1.0.9:
+- Added right-click video sort toggle: Latest <-> Longest.
+- Uses X-Video Tube server-side duration order (?by=duration), not local Kodi sorting.
+- Sorting resets to page 1 and preserves model/category/tag/search context when supported.
+- Longest pagination preserves the duration sort query.
+
+Changes in 1.0.10:
+- Fixed numbered pagination links being parsed as playable videos.
+- Video items now require the real /video/<id>/<slug>/ detail-page structure.
+- /video/2/, /video/3/, etc. remain pagination only and are handled by Next Page.
+
+
+Changes in 1.0.11:
+- Mirrored the X-Fetish Tube navigation and metadata updates.
+- Grouped Lookup Info with Models, Categories and Tags, using visible metadata labels.
+- Separate Related Videos context action and clean matching model/alias/date title prefixes.
+- Show More handling and numbered page selection above video listings.
+- Removed Albums from the main menu; retained the existing Latest/Longest sort and playback code.
+
+Changes in 1.0.12:
+- Fixed incorrect durations in listings by reading each item’s own card markup only.
+- Quality and thumbnail extraction also stay within the same card.
+
+Changes in 1.0.13:
+- Bundled the supplied logo as a standard PNG and referenced it in meta.json.

@@ -1,0 +1,137 @@
+Erome custom site by EvelK — version 1.0.14
+
+For CuMination on Kodi 21 / Python 3, including Windows and Fire TV.
+
+Install through CuMination > Custom Sites > Install Custom Site. This package
+adds a separate Erome entry under Custom Sites; use that entry for login.
+
+Erome now uses Cloudflare Turnstile on its login form. Complete the site's
+normal browser login first, using any sign-in method the website supports.
+Use Browser Access / Login > Import Cookie + User-Agent from File in Kodi.
+The saved browser session must include your own Erome cookies and the exact
+User-Agent from that browser. For the combined TXT format, add this line to
+your Netscape cookies.txt export:
+
+# User-Agent: YOUR_BROWSER_USER_AGENT
+
+Get the User-Agent from the browser developer console with navigator.userAgent.
+JSON exports containing a cookies array and userAgent are also accepted.
+A cookie-only file prompts for the matching User-Agent. Paste Cookie +
+User-Agent accepts a Cookie request header or JSON with a separate UA prompt
+when needed. For Fire TV, import a file from local storage or a configured
+Kodi network source. Importing a file does not require typing the cookies.
+
+The login is validated before replacing your previous session. Cancelled,
+incomplete or rejected imports leave your previous login intact. Cookie
+exports retain domain, path, Secure, HttpOnly and expiry metadata where
+available. Raw Cookie headers lack that metadata; use a structured export
+when possible. Raw headers are scoped to www.erome.com over HTTPS. Keep
+your exports private and only import your own signed-in Erome session.
+If the website rejects an imported session, complete its normal browser
+login again and export fresh cookies. Successful login in the browser does
+not guarantee that Erome will accept the session on another device.
+
+Login with Email (legacy CAPTCHA) is retained in case the original image
+challenge returns. Its live CAPTCHA and on-screen keys share one dialog.
+Use remote arrows and Select on Fire TV, or mouse clicks on Windows. ABC / abc
+changes case; Backspace and Clear edit the answer. Choose Submit when finished.
+The legacy login checks the form before requesting credentials, and directs
+you to browser login when Turnstile is present.
+
+The Erome session, browser identity and confirmed account status are retained
+in CuMination's profile. Legacy email login also retains the email address.
+Passwords, CAPTCHA answers and Turnstile tokens are not collected by the new
+browser import. Check Login tests the saved session. Log out removes the
+local session and account details. An expired or revoked session requires a
+fresh login.
+
+The front page opens on Hot (https://www.erome.com/explore). Select the
+Filter row to switch between Hot and New (https://www.erome.com/explore/new).
+The filter label shows the current choice. Reopening the site defaults to Hot.
+Search results start on New. Select the Filter row to switch between New and
+Hot for the same search. Switching returns to the first page. Next Page and
+Go to Page keep the selected sort.
+Album labels match the stock site: author name, pink italic video counts,
+and orange italic photo counts. The site is named Erome in white menu text.
+
+Following appears in the main menu when a saved login is available. It opens
+https://www.erome.com/user/following with your saved Erome session and lists
+the users you follow. Select a user to open their profile's albums. Avatars
+are shown when available. Next Page and Go to Page stay in the user list.
+User Feed appears beside Following when a login is saved. It opens the
+account feed at https://www.erome.com/user/feed with the same session and
+album formatting. Select Filter to cycle All, Posts and Reposts. Switching
+returns to page one; Next Page and Go to Page keep the selected feed type.
+For reposted albums, Author page refers to the original album author.
+An album's Author page context action opens a choice of Open profile or
+Follow author. Following uses your saved Erome account and a fresh profile
+token. An already-followed author is left followed. A follow is confirmed
+by reloading that author's profile; the addon never sends an unfollow request.
+My Erome lists account catalogue links discovered on the signed-in website.
+Open Album / Profile accepts an Erome page address, including member-only
+pages your own account is allowed to view. Existing album, photo, video,
+search, author-page, and pagination features are retained. Public videos
+and photos still work without an account.
+
+The supplied Erome logo is a bundled, standard RGBA PNG. Menu text is white.
+
+Version 1.0.1 fixes the CAPTCHA being covered by Kodi's normal keyboard.
+Version 1.0.2 adds a second login verification using the login route's redirect,
+recognizes additional HTML/JSON validation errors, and shows HTTP failures.
+Login attempts write response status, redirect categories and cookie counts to
+the normal Kodi log. Credentials, CAPTCHA answers, tokens, cookie values, page
+bodies, and full page addresses are excluded. Browser checks and other unknown
+failures no longer suggest repeatedly retrying the CAPTCHA.
+Version 1.0.3 adds the main-menu Following list and profile links. Updating
+this package keeps the saved Erome login from version 1.0.2.
+Version 1.0.4 adds stock listing formatting, the Erome display name, and the
+Hot/New front page filter. Existing login and Following support are retained.
+Version 1.0.5 adds the author popup and account follow support, using Erome's
+native follow request from the supplied saved profile and website scripts.
+Version 1.0.6 adds the Hot/New filter to search results.
+Version 1.0.7 adds validated browser session import for the new login form,
+recognizes Turnstile and retains the original image CAPTCHA fallback.
+Version 1.0.8 adds the signed-in User Feed with All/Posts/Reposts filters.
+Version 1.0.9 distinguishes normal pages containing Cloudflare scripts or
+embedded login controls from actual security checks. Public profile browsing
+does not require an account. Actual login redirects, denied requests and
+security challenges get separate messages. Kodi's log includes sanitized
+page-check diagnostics for profile browsing and rejected page requests.
+Version 1.0.10 identifies refused Following, User Feed and profile requests
+separately. Check Login and My Erome report an HTTP refusal as an unknown login
+status instead of assuming that the login expired or a security check is due.
+The saved login is preserved. Logs record page categories, Cloudflare response
+header presence and Retry-After seconds, when supplied, without logging header
+identifiers or secret values. A server refusal still needs to be resolved by
+the website; the addon does not retry denied requests automatically.
+Version 1.0.11 restores an already displayed author directory when returning
+from one of its albums. Only the listing is held in Kodi's window memory for
+up to 15 minutes; playback and new album requests still use the live session.
+New author selections, account changes, expired views and denied requests
+invalidate the old view. Right-click an album and select Refresh author list
+to load the profile again. This reduces duplicate navigation requests without
+retrying access refusals or keeping account listings in a disk cache.
+Version 1.0.12 extends the same Back navigation behavior to Following.
+Returning from a successfully opened followed profile restores the displayed
+list in memory instead of requesting the same page again. Right-click a user
+and select Refresh Following to retrieve an updated list. New profile requests
+still contact Erome. Account changes, expired views and access refusals clear
+navigation views; a rejected response is never replaced with a cached list.
+Version 1.0.13 extends Back navigation restoration to the User Feed, including
+its current filter and page. Right-click the filter or an album and select
+Refresh User Feed to load new posts. Albums with videos now open directly to
+their videos; photo-only albums remain accessible. Previously saved mixed
+album favorites open directly as well, while explicit photo favorites still
+show their photos. New album and playback requests still check the live page.
+Version 1.0.14 hides photo-only albums from the front page, searches, author
+profiles and User Feed. Albums without media counts are checked on entry;
+normal album browsing shows videos only. Explicit saved photo favorites
+remain usable. Filtering uses the existing listing, preserving pagination
+without introducing additional page requests.
+Updating this package keeps the saved Erome login from earlier versions.
+The Following list has been checked with simulated responses; its live page
+layout and the follow action need verification on your devices.
+
+Based on CuMination's Erome module, copyright 2020 Whitecream.
+GNU General Public License, version 3 or later:
+https://www.gnu.org/licenses/gpl-3.0.html

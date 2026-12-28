@@ -1,0 +1,60 @@
+TGTS Porn - Custom site for CuMination
+Author: EvelK
+Version: 1.0.3
+Website: https://tgtsporn.com/
+
+Features
+- Front-page videos appear immediately, with duplicate videos removed.
+- Main page filter: Home, New, Trending, Popular. The selection is remembered.
+- Pornstars opens with the site's popular stars, thumbnails and video counts.
+- A-Z opens the alphabetical list; letter pages retain their filter on Next Page.
+- Tags and search, with normal pagination where supplied by the website.
+- Video context menus: Lookup Info (Categories and Tags), and Related Porn Videos.
+- Related Load more is presented as Next Page.
+- Fresh playback URLs, quality selection using CuMination preferences, media
+  redirect handling, and the page's playback headers.
+- Playback mode: FFmpeg Direct (when already installed and enabled), or Standard.
+  FFmpeg Direct uses regular seekable MP4 playback, without live/timeshift mode.
+- Bundled local PNG artwork for Windows, Android / Fire TV and other Kodi platforms.
+
+Installation
+In CuMination, open Settings > Custom Sites > Import custom site.
+Select custom-tgtsporn-evelk-1.0.3.zip. Reopen the site list if needed.
+This is a CuMination custom-site import, not a standalone Kodi addon.
+
+Validation
+The supplied saved homepage, New, models and video pages were used to validate
+listing extraction, model links, metadata, related pagination and source parsing.
+Live site and CDN playback could not be verified from the build environment,
+which receives a Site Unavailable response from tgtsporn.com.
+The user confirmed successful playback and Stop with FFmpeg Direct in 1.0.2;
+the latest supplied log also confirms clean player shutdown. Version 1.0.3's
+readiness/retry change still needs a retest against the delayed-start video.
+
+Changelog
+1.0.3 - Check actual media bytes before starting the player, rather than accepting
+HTTP headers alone. Read no more than 1 KiB. On a transient error or empty media
+response, wait 2 seconds and retry once using refreshed player links. The wait
+supports Cancel and Kodi shutdown. Preserve the working FFmpeg Direct playback
+mode and lower-quality fallback; permanently missing qualities still fall back.
+The supplied log confirms a 30-second stream-open timeout and successful player
+shutdown. The precise reason for delayed first-play availability is unproven.
+
+1.0.2 - Add a site-specific FFmpeg Direct MP4 input/demux path, selected when the
+addon is already installed and enabled. Add a Playback selector for comparing
+FFmpeg Direct and Standard. Preserve HTTP headers and seeking; close progress
+before player handoff; log the chosen engine and completed resolver cleanup.
+Mark listing items playable. Preserve the 1.0.1 failed-source quality fallback.
+The new supplied log confirms software decoding and exited audio/video threads,
+followed by an incomplete native player cleanup; exact crash cause is unproven.
+
+1.0.1 - Detect HTTP errors before handing media to Kodi. Try lower advertised
+qualities when the selected file is missing or rejected, including HTTP 404.
+Retry an unsupported Range probe as a normal GET; limit each probe to 8 seconds.
+Log the failed quality and HTTP status without exposing signed URLs or cookies.
+The supplied stop-hang log ends during NVIDIA DXVA decoder-context shutdown;
+this update does not claim to fix a hardware-decoder shutdown problem.
+
+1.0.0 - Initial release: homepage videos; New / Trending / Popular filters;
+Pornstars with popular entries and A-Z navigation; Tags; Search; Lookup Info;
+Related Porn Videos with Load more pagination; playback; bundled PNG logo.

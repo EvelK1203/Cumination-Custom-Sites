@@ -1,0 +1,170 @@
+Perverzija 1.0.8 - December 13, 2026
+
+The supplied log shows approximately 30 seconds in FlareSolverr for the
+video list and 13 seconds for the player metadata. The stream handoff
+followed roughly two seconds later.
+
+32 offline checks cover the upgrade path, verified terms and the
+title-based name search, recent listing reuse and expiry, and replay
+without fetching post metadata again. The XtremeStream request and HLS
+handoff helpers match 1.0.7. Source and generated built-in variant parse
+with Python 3.8 grammar. Actual timing and menu results on Kodi still
+need a device test.
+
+HISTORICAL TESTS FOR PRIOR RELEASES ONLY
+
+Perverzija 1.0.7 - validation, December 13, 2026
+
+Source: Cumination 1.1.212, dobbelina/repository.dobbelina
+Site blob: 11e7db386fb636c8549ec7d9b9575d44d44b4b42
+The included built-in variant preserves the upstream PervTube entry.
+The installer reads the root custom module, PNG and About file only.
+
+User log on v1.0.6 confirms SASWP found the player, InputStream Adaptive
+opened audio and video, and Kodi sought successfully. Two Lookup Info
+requests were rejected with HTTP 403 while the browse cooldown was active.
+
+31 offline checks cover the listing cache, immediate lookup after a
+solver listing, uncached favorites, keeping terms scoped to the matching
+public post, and the prior playback and navigation regressions. The
+playback functions match v1.0.6. The v1.0.6 to v1.0.7 upgrade was simulated.
+Both modules parse with the Python 3.8 grammar.
+
+Tests combined actual term links from the saved video pages with the
+documented WordPress wp:term response format. A live Lookup Info test
+is still needed to see which groups the site includes in API results.
+https://developer.wordpress.org/rest-api/using-the-rest-api/linking-and-embedding/
+
+HISTORICAL TESTS FOR PRIOR RELEASES ONLY
+
+Perverzija 1.0.6 - validation, December 13, 2026
+
+Source: Cumination 1.1.212, dobbelina/repository.dobbelina
+Site blob: 11e7db386fb636c8549ec7d9b9575d44d44b4b42
+The included built-in variant preserves the upstream PervTube entry.
+The installer reads the root custom module, PNG and About file only.
+
+The follow-up log on v1.0.5 shows 64 WordPress listings. The first click
+was subject to the browse cooldown. A later click reached the posts API
+with FlareSolverr, but produced no usable player, and the direct page
+still returned HTTP 403. Playback did not reach InputStream Adaptive.
+
+The capture includes the tested video's post ID (1257110) and the
+SASWP VideoObject markup on another video. SASWP documents the metadata
+route used by this release:
+https://structured-data-for-wp.com/docs/article/how-to-use-rest-api-feature-in-schema/
+
+28 offline checks cover the first play immediately after a listing solve,
+the cooldown on repeated failures, playback from metadata derived from
+the saved HTML, post ID extraction, matching the selected permalink and
+rejecting other hosts or unrelated metadata. Both variants parse with
+the Python 3.8 grammar. The v1.0.5 to v1.0.6 installer path was simulated.
+
+The live metadata response and device playback still need verification.
+The archive contains no captures, cookies or browser data.
+
+HISTORICAL TESTS FOR PRIOR RELEASES ONLY
+
+Perverzija 1.0.5 - validation, December 13, 2026
+
+Source: Cumination 1.1.212, dobbelina/repository.dobbelina
+Site blob: 11e7db386fb636c8549ec7d9b9575d44d44b4b42
+The included built-in variant preserves the upstream PervTube entry.
+The installer reads the root custom module, PNG and About file only.
+
+The new log has four FlareSolverr calls. The cookie names on three direct
+requests do not include a clearance cookie. All three direct requests
+return HTTP 403. The WordPress listings return 64 videos. The two video
+pages have no usable player in the responses, so playback never reaches
+the stream host or InputStream Adaptive.
+
+Offline regression checks use the current HTML captures and simulate
+Kodi and network replies. They cover direct use of a saved session,
+continued access after a successful refresh, rejection with one solver
+fallback, cooldown across actions and expiry, and a disabled solver.
+Playback tests take the player from saved HTML or simulated public post
+data, reject unrelated/private results, and check the normal Adaptive
+handoff. Both module variants parse with the Python 3.8 grammar.
+
+Live access and playback still need a Kodi test. The log confirms the
+WordPress listing endpoint returned posts, but not whether an individual
+post exposes a player. The archive contains no captures or session data.
+
+HISTORICAL TESTS FOR PRIOR RELEASES ONLY
+
+Perverzija 1.0.4 - validation, December 13, 2026
+
+Source: Cumination 1.1.212, dobbelina/repository.dobbelina
+Site blob: 11e7db386fb636c8549ec7d9b9575d44d44b4b42
+The included built-in variant preserves the upstream PervTube entry.
+The installer reads the root custom module, PNG and About file only.
+
+The supplied log shows session saves after requests to /page/1/, /tags/
+and a search, without the response bodies or a Perverzija traceback.
+The previous parser also finds 64 cards and 953 tags in the browser
+exports. No single cause of the missing Kodi listings has been proved.
+
+Offline checks using current page captures:
+- 64 unique videos, titles and durations, and the next page link.
+- 953 tags and 2,024 studio entries, in A-Z order with counts.
+- 12,885 stars grouped across A-Z and #.
+- One star, two studios and 48 tags on the current video page.
+- Six related videos and six studio suggestions on that page; no star group.
+- The three earlier video pages each have three distinct six-item sections.
+- Kodi menu integration uses the actual Cumination dispatcher and list
+  helpers with the Kodi UI simulated. Simulated pages exercise missing
+  data, session refresh, WordPress pagination, search and unavailable pages.
+- Player parsing uses saved pages with simulated API, Kodi and InputStream
+  calls. Both module variants were parsed using the Python 3.8 grammar.
+
+Device checks still needed: live access, WordPress endpoint availability,
+thumbnail downloads and playback on Kodi/Fire TV. The captured browser
+images were rewritten to local paths. The archive contains no captures.
+
+HISTORICAL TESTS FOR PRIOR RELEASES ONLY
+
+Version 1.0.3 validation - 2026-11-08
+
+24 automated checks passed.
+
+- Executed Cumination's actual playvid/inputstream_check functions with Kodi
+  calls stubbed, verifying exactly one InputStream Helper check for both direct
+  playback and resolved-plugin playback, with HLS headers and metadata retained.
+- Verified a missing/disabled InputStream Adaptive stops playback with a clear
+  message. Kodi's System.AddonIsEnabled condition is supported from Kodi 19.
+- Verified valid listings retain their original names, links, thumbnails and
+  durations; malformed cards, missing optional fields and absent page labels
+  are handled safely.
+- Retained the existing playback-token, audio-group, quality-cancellation,
+  menu-icon and context-route regression checks.
+- Checked both module variants for Python 3.8 syntax compatibility.
+- Confirmed token-request and compression settings are unchanged.
+
+Kodi and Fire TV are not running in this environment; device playback was
+not exercised in this update. Earlier live-stream checks are recorded below.
+
+Validation performed 2026-10-23
+
+18 regression checks passed, including custom-site entry with missing menu
+icons, main-menu and video-list rendering, pagination, context-menu routing,
+and the three player HTML responses in
+the attached Kodi log, fresh token requests, reserved-character encoding,
+legacy player fallback, quality cancellation, audio-group preservation,
+missing/invalid responses, player headers and progress-dialog cleanup.
+
+Python 3.8 syntax compatibility checked for both module variants.
+
+Live checks:
+- pervl8: standard HLS master, 480/720/1080 variants, 280-segment VOD
+  playlist, 16-byte AES key and encrypted segment responses.
+- pervl6: standard HLS master, 480/720/1080 variants, 287-segment VOD
+  playlist and 16-byte AES key.
+- j2: an initial HTTP 403 was transient; a repeat fresh request returned
+  player HTML, a casting token and a valid HLS master.
+- Decrypted start and midpoint segments from the supplied pervl8 video
+  were inspected with ffprobe: H.264 1280x720 video and AAC audio in both.
+- The filename=stream.m3u8 query hint was accepted by the live HLS API.
+
+Limits:
+Kodi and Fire TV are not running in the build environment. Device playback,
+pause/stop behavior and full-length token expiry were not tested here.

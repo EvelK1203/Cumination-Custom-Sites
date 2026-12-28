@@ -1,0 +1,10 @@
+{
+  "name": "viralthots",
+  "author": "EvelK",
+  "version": "1.0.2",
+  "title": "[COLOR white]ViralThots[/COLOR]",
+  "url": "https://viralthots.tv/",
+  "module_name": "viralthots.py",
+  "image": "viralthots.png",
+  "about": "viralthots.txt"
+}

@@ -1,0 +1,16 @@
+{
+  "managed_by": "EvelK Archive Utility",
+  "project": "perverzija",
+  "releases": [
+    {
+      "version": "1.0.8",
+      "file": "perverzija-1.0.8.zip",
+      "sha256": "f132406dbc84be9867ba6bf88b1101aa063a8f15080bcb0a5507d13a723e1e7a",
+      "original_filename": "custom-perverzija-1.0.8.zip",
+      "title": "Perverzija",
+      "author": "EvelK"
+    }
+  ],
+  "latest": "1.0.8",
+  "title": "Perverzija"
+}

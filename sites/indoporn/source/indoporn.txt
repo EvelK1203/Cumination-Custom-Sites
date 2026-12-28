@@ -1,0 +1,104 @@
+IndoPorn (Cookie Req.)
+Author: EvelK
+Version: 1.0.5
+Website: https://indoporn.mobi/
+
+FEATURES
+- Videos appear on entry, below the navigation and current filter.
+- Categories, Models, Top, Popular, Asian, Indo, and Search.
+- Front-page filters: Newest, Best, Most Viewed, Longest, and Random.
+- Best is the initial filter, matching the website; the last choice is remembered.
+- Next Page follows the website's pagination and preserves filters/search terms.
+- Lookup Info: Actor, Category, and Tags, linked to their video listings.
+- Separate Related Porn Videos context-menu action.
+- JPEG/PNG/WebP image signatures are checked before assigning a cache extension.
+- WebP served under a JPG filename is saved with the correct .webp extension.
+- AVIF thumbnails use JPEG alternatives where available.
+- Completed thumbnail files are cached for seven days; incomplete files are never handed to Kodi.
+- Bundled standard PNG site logo for Windows, Fire TV, and other Kodi platforms.
+- Direct video and Clean Tube Player support, with ResolveURL for external embeds.
+- Browser Access: Cookie and matching User-Agent paste or TXT/JSON file import.
+- Import Cookie and User-Agent together from one TXT/JSON file, or use separate files.
+- Combined imports validate both fields before saving and preserve an existing session on failure.
+- Supports Cookie request headers, Netscape cookie files, and JSON cookie exports.
+- Accepts wrapped/nested JSON cookie exports and valid empty cookie values.
+- Reads UTF-8/UTF-16 exports up to 16 MB, including whole-browser cookie exports.
+- Local files use native binary reading; Kodi virtual/network paths have text and binary fallbacks.
+- Access checks report the tested pages, including partial access when the front page is blocked.
+- Browser sessions are used directly without FlareSolverr; clear them to use automatic access.
+- Cloudflare and FlareSolverr failures leave the menu available and show a readable message.
+
+INSTALLATION
+1. Open Cumination Settings > Custom Sites.
+2. Enable Custom Sites, then choose Install Custom Site and select the ZIP.
+3. Enable IndoPorn when prompted (or select it under Enable Custom Sites).
+
+BROWSER ACCESS WHEN THE AUTOMATIC CHECK FAILS
+1. Open https://indoporn.mobi/ in Firefox or Chrome and complete Cloudflare's check.
+2. Use the Firefox extension to export the site's cookies as Netscape TXT or JSON.
+3. In IndoPorn > Browser Access > Import Cookie TXT / JSON, select the export.
+4. Open about:support in Firefox, copy User Agent under Application Basics, then paste/import it in Browser Access.
+5. Choose Test Access, then Open IndoPorn. Keep Kodi on the same internet connection as the browser.
+6. Refresh both values if they expire or are rejected. Clear Browser Session restores automatic access.
+Browser-session reuse depends on Cloudflare accepting it; it cannot guarantee access.
+Failed imports display an error code. The Kodi log records the stage/code without cookie values.
+
+ONE FILE FOR BOTH COOKIE AND USER-AGENT
+In Browser Access, choose Import Cookie + User-Agent TXT.
+Create a plain-text file containing these two lines from the SAME browser session:
+
+Cookie: REPLACE_WITH_THE_COMPLETE_COOKIE_HEADER
+User-Agent: REPLACE_WITH_THE_EXACT_BROWSER_USER_AGENT
+
+Replace the descriptions with your actual values. Each value belongs on its own line;
+either line order is accepted. UTF-8/UTF-16 and Windows CRLF files are supported.
+You can select a local file or a Kodi-accessible network share. A placeholder file,
+browser-session-template.txt, is included in the ZIP. No pasting on the TV is required.
+
+Combined JSON is also accepted. For example, an object can contain a "cookie" header
+string and a "user_agent" string, or supported "cookies" records with "userAgent".
+Both fields are validated before the saved session is replaced. Incomplete/invalid
+files keep the previous session. Separate cookie/User-Agent file imports and paste
+options remain available.
+
+CHANGELOG
+1.0.5 - 2026-10-19
+- Changed the site title to IndoPorn (Cookie Req.), with IndoPorn in white and the suffix in red.
+
+1.0.4 - 2026-10-19
+- Added combined Cookie + User-Agent TXT/JSON import, matching the XFreeHD workflow.
+- Put file-import actions first in Browser Access for TV remote navigation.
+- Validate both combined-file values before saving, preserving the existing session on failure.
+- Added full-header User-Agent extraction, in-app guidance, and a combined-file template.
+- Kept separate file imports, paste options, and existing access-test behavior.
+
+1.0.3 - 2026-10-17
+- Added native local-file reading and independent Kodi text/binary fallbacks for cookie/User-Agent imports.
+- Verified the supplied cookie export produces the same header through file and paste paths.
+- Replaced global session-rejected messages with page-specific HTTP/challenge results.
+- Access Test also checks Categories when the filtered front page fails and keeps the imported session.
+- Accepted usable video/listing HTML even when the site returns a non-200 HTTP status.
+- Added the equivalent unfiltered Best homepage as a fallback when its query URL is blocked.
+- Added safe per-route request diagnostics without cookie values or search terms.
+
+1.0.2 - 2026-10-17
+- Fixed rejection of valid cookie exports containing empty-valued cookies.
+- Raised the import limit from 256 KB to 16 MB and added byte-based UTF-8/UTF-16 reading.
+- Added wrapped/nested JSON exports, single-cookie records, domain/path cookie maps, and host aliases.
+- Added seconds/milliseconds/ISO-date expiry handling and filtering of unrelated-site cookies.
+- Added visible import error codes, cookie-count/clearance summaries, and diagnostic logs without cookie values.
+
+1.0.1 - 2026-10-17
+- Handled the reported FlareSolverr 60-second timeout without an unhandled Kodi exception.
+- Added direct browser-session access with Cookie and matching User-Agent imports.
+- Added paste, TXT/JSON import, Netscape cookie support, access test, clear/reset, and in-app help.
+- Applied imported identity to page requests, thumbnails, and same-site video URLs.
+- Kept cookies scoped to IndoPorn HTTPS requests, including redirects.
+
+1.0.0 - 2026-10-17
+- Initial release with front-page videos, all requested sections and filters.
+- Added paginated Categories/Models, keyword search, Lookup Info, and related videos.
+- Added image-signature checks, thumbnail fallback/cache, and bundled PNG logo.
+- Added direct MP4/HLS and Clean Tube Player source handling.
+
+This is a Cumination custom-site package, not a standalone Kodi add-on.

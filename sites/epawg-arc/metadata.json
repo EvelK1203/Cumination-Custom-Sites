@@ -1,0 +1,16 @@
+{
+  "managed_by": "EvelK Archive Utility",
+  "project": "epawg-arc",
+  "releases": [
+    {
+      "version": "1.1.1",
+      "file": "epawg-arc-1.1.1.zip",
+      "sha256": "17f34f96ecf8e5fa548f5c81272d2acd95cedb6798fb35a42a7d41905d956902",
+      "original_filename": "custom-epawg-evelk-1.1.1.zip",
+      "title": "EPawg",
+      "author": "EvelK"
+    }
+  ],
+  "latest": "1.1.1",
+  "title": "EPawg"
+}

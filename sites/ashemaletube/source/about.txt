@@ -1,0 +1,30 @@
+aShemaleTube - CuMination custom site
+Author: EvelK
+Version: 1.0.2
+
+Static front-page videos are displayed immediately on entry. Live camera links are excluded.
+
+Sections: Playlists, Channels, Tags, Pornstars, Creators, and Search.
+
+Change log:
+Version 1.0.2: Fixed empty video listings inside playlists. Supports playlist titles, thumbnails, duration, resolution, and numbered Next Page links.
+Version 1.0.1: Tags now load from the site's JSON data feed, including thumbnails and video counts. This fixes an empty Tags directory when the server returns an unrendered JavaScript page. Rendered HTML remains a fallback.
+Version 1.0.0: Initial release with front-page videos, navigation, independent filters, Lookup Info, Related Porn Videos, static playback, and a bundled PNG logo.
+
+Two independent main-page filters:
+Sort: Trending (default), Date Added, Most Popular, Top Rated, Longest.
+Length: All (default), Short, Normal, Long.
+The current choices are retained during the Kodi session. Changing either filter resets to page 1. Next Page preserves both choices.
+
+Video context menus:
+Lookup Info - choose the uploader or one of the video's tags.
+Related Porn Videos - opens related static videos, with Next Page when available.
+
+Playback resolves a fresh stream URL from the video page. The site's HLS URLs can end in .mp4, so playback explicitly identifies them as HLS. InputStream Adaptive is used when available, with Kodi's native HLS playback as a fallback.
+
+The original site logo is bundled as a standard RGBA PNG for Windows, Fire TV, and other Kodi platforms.
+
+Install this ZIP through CuMination's Custom Sites import option. This is a custom-site package, not a separate Kodi add-on.
+After importing, enable the site in CuMination's Custom Sites list.
+
+Verified against the supplied October 14 and 15, 2026 saved pages. Live Kodi playback must be checked on the user's device.

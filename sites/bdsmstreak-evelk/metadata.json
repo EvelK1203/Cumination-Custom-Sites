@@ -1,0 +1,16 @@
+{
+  "managed_by": "EvelK Archive Utility",
+  "project": "bdsmstreak-evelk",
+  "releases": [
+    {
+      "version": "1.0.0",
+      "file": "bdsmstreak-evelk-1.0.0.zip",
+      "sha256": "91ae4b9cfea24b045a99a565c3219744f06e647f5090f5be43120a84a4fea187",
+      "original_filename": "custom-bdsmstreak-evelk-1.0.0.zip",
+      "title": "BDSMStreak",
+      "author": "EvelK"
+    }
+  ],
+  "latest": "1.0.0",
+  "title": "BDSMStreak"
+}

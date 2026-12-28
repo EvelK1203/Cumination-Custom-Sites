@@ -1,0 +1,45 @@
+BeMyHole - Custom site for CuMination
+Author: EvelK
+Version: 1.0.1
+Website: https://www.bemyhole.com/
+
+Features
+- Homepage videos appear immediately on entry, below the navigation folders.
+- Trending, Latest, Pornstars, Tags and Search.
+- Pornstar thumbnails and video counts, with Next Page navigation.
+- Tags are listed alphabetically.
+- Video context menu: Lookup Info, showing the selected video's Tags.
+- Separate video context menu: Related Porn Videos.
+- Homepage and other feeds retain their correct block and sort on Next Page.
+- Fresh media links are obtained when playing, with CuMination quality
+  preferences, MP4 redirect handling and the required playback headers.
+- The progress dialog closes before the video is handed to Kodi.
+- Bundled transparent PNG logo; no remote SVG or WebP artwork dependency.
+- Thumbnail extraction prefers regular JPEG/PNG sources over the data-webp
+  alternate, which can serve WebP bytes despite ending in .jpg.
+- White site title. Author and changelog are included here in About Site.
+
+Installation
+In CuMination, open Settings > Custom Sites > Import custom site.
+Select custom-bemyhole-evelk-1.0.1.zip. Reopen the site list if needed.
+This package is imported within CuMination.
+
+Validation
+The six supplied saved pages were used to check homepage, Trending, Latest,
+Pornstars, Tags, selected-video tags, related listings and player-source parsing.
+Search routing, pagination, context menus and playback handoff were checked
+with an offline Kodi harness. Windows and Fire TV use the bundled PNG artwork.
+The build environment receives a Site Unavailable response from the live site,
+so live browsing and actual video playback require an on-device Kodi test.
+
+Changelog
+1.0.1 - Fix thumbnail selection: prefer the regular image source over the
+site's data-webp alternate. Also handle an alternate copied to data-original
+when a regular source remains available. The supplied log confirms WebP
+decoding failures for the alternate URLs. Preserve listing, menu and playback
+behavior from 1.0.0.
+
+1.0.0 - Initial release. Added homepage videos, Trending, Latest, Pornstars,
+Tags, Search, Lookup Info for Tags and separate Related Porn Videos. Added
+pagination that preserves the source feed, fresh playback URLs and a local
+PNG logo for Kodi platforms including Windows and Android / Fire TV.

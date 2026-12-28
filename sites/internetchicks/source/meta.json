@@ -1,0 +1,10 @@
+{
+  "name": "internetchicks",
+  "author": "EvelK",
+  "version": "1.0.0",
+  "title": "[COLOR white]Internet Chicks[/COLOR]",
+  "url": "https://internetchicks.com/",
+  "module_name": "internetchicks.py",
+  "image": "internetchicks.png",
+  "about": "internetchicks.txt"
+}

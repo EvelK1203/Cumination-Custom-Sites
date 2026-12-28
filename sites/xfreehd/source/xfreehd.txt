@@ -1,0 +1,184 @@
+XFreeHD (Cookie Req.)
+Author: EvelK
+Version: 1.0.6
+Website: https://beta.xfreehd.com/
+
+FEATURES
+- Videos from the front page appear immediately below the navigation.
+- Trends, Categories, Search, and Login / Browser Session.
+- Trends has separate Time and Country selectors.
+- Time choices: Today, This Week, This Month, and All.
+- Country selector contains the site's 57 choices, including Worldwide.
+- Canada is the initial Trends country. Your last country and time choice are remembered.
+- Search orders match the existing site: Being Watched, Longest, Most Commented,
+  Most Recent, Most Viewed, Relevance, Top Favorited, and Top Rated.
+- Change Search Order from the main Search context menu, Search menu, or results.
+- Search results include Category: All. Choose it to narrow the same search to a category.
+- Category choices follow the search sidebar, with the main category list as a fallback.
+- Choose All Categories to remove the category restriction. New keyword searches begin with all categories.
+- Category changes preserve the search phrase and sort order, and return to page one.
+- Next Page preserves the active country, time period, search phrase, and search order.
+- Lookup Info shows all Category and Tag entries together in one selectable window.
+- Entries use Category - Name and Tag - Name labels and open their video listings directly.
+- Related Porn Videos has its own context-menu action and pagination.
+- Private videos are labelled; playback still requires an account with permission.
+- Private entries are checked with your imported browser session before being listed.
+- Hide a video only when its signed-in page explicitly requires a subscription or friendship.
+- Keep private videos that your account can play, including login-only videos and permitted friends' videos.
+- Access checks run in parallel only for PRIVATE entries without a current cached result.
+- Confirmed private-access decisions are cached for one hour for the current browser session.
+- Returning from playback reuses those decisions without another private-check dialog.
+- Login / Browser Session includes Clear Private Access Cache to recheck changed permissions.
+- No friendship requests, subscriptions, or other account changes are made by the filter.
+- Playback offers the video sources supplied by the site, including SD/HD where available.
+- Thumbnails are checked by their actual byte signature. WebP disguised as JPG is
+  cached with a .webp extension; JPEG and PNG keep their correct extensions.
+- Local thumbnail cache avoids handing incomplete images to Kodi.
+- Site logo is bundled as a standard RGBA PNG for Windows, Fire TV, and other Kodi platforms.
+- Site title: XFreeHD in white, followed by (Cookie Req.) in red.
+- Import cookies and User-Agent from separate TXT files or together from one TXT file.
+
+INSTALLATION
+1. In Cumination Settings > Custom Sites, enable Custom Sites.
+2. Choose Install Custom Site and select custom-xfreehd-evelk-1.0.6.zip.
+3. Enable the XFreeHD custom site by EvelK when prompted, or under Enable Custom Sites.
+4. Open the custom entry. It is separate from the built-in hotpink XFreeHD entry.
+
+BROWSER LOGIN
+Cloudflare Turnstile is part of XFreeHD's browser login. Kodi does not complete that
+widget. This custom site can reuse a session after you finish logging in in a browser.
+
+1. In Firefox or Chrome, open https://beta.xfreehd.com/, complete verification, and log in.
+2. Export the site's cookies AFTER logging in. Include the authenticated session
+   cookie, not just cf_clearance. The existing built-in addon uses a cookie named FX.
+3. Open Login / Browser Session > Import Cookie TXT / JSON and choose the export.
+   Netscape cookie TXT, common JSON cookie exports, and a pasted Cookie request
+   header are accepted. Unrelated domains in whole-browser exports are filtered out.
+4. Get the matching User-Agent. In Firefox open about:support and copy User Agent
+   under Application Basics. In Chrome use Developer Tools > Network > Request Headers.
+5. Paste the User-Agent, or save the exact one-line value in a TXT file and use Import
+   User-Agent TXT / JSON. Both cookies and User-Agent support file import on Fire TV.
+6. Choose Test Browsing / Account Login, then Open XFreeHD.
+
+ONE TEXT FILE FOR BOTH VALUES
+Choose Login / Browser Session > Import Cookie + User-Agent TXT.
+Create a plain .txt file with these two lines, replacing the descriptions with
+the complete values from the SAME signed-in browser session:
+
+Cookie: complete signed-in cookie header
+User-Agent: exact browser User-Agent
+
+The order of the lines does not matter. UTF-8 and UTF-16, including Windows CRLF
+line endings, are supported. You can select a local file or a Kodi-accessible
+network share. Both values are validated before replacing the saved session;
+an incomplete file keeps your existing session. A placeholder template is
+included in the ZIP as browser-session-template.txt.
+
+For separate files, Import Cookie TXT / JSON accepts a Cookie header or Netscape
+cookie export, while Import User-Agent TXT / JSON accepts the one-line browser
+User-Agent. No pasting on the TV is required with either import method.
+
+A public video listing is not proof of account login. The test reports account login
+only when XFreeHD returns a profile/logout marker. A failed account check keeps your
+imported values so public browsing can still be used.
+
+FRIENDS / SUBSCRIBERS ACCESS FILTER
+When a signed-in Cookie and matching User-Agent are configured, video listings
+check uncached PRIVATE entries against their video pages. A signed-in page showing
+"You must be subscribers or friends with ..." is hidden. A playable source takes
+priority, so login-only private videos and videos you have permission to watch stay
+visible. This applies to the front page, search, categories, Trends, and related videos.
+
+Only PRIVATE entries make these extra requests. Checks run up to four at a time with
+an eight-second request timeout and a cancellable progress dialog. They can add some
+loading time to pages containing private videos that have not been checked recently.
+Confirmed allowed and friends/subscribers-required decisions are saved for one hour,
+by video ID and the current browser identity. The cache persists across listing and
+playback invocations, so returning from a video does not repeat current checks or
+show a progress dialog when all private entries are already cached. New or expired
+entries are checked normally. Cached results do not extend their lifetime when read.
+
+Importing or pasting cookies or User-Agent, even the same values, invalidates the
+previous decisions. Clear Browser Session also clears them. For a recent friendship
+or subscription change, use Login / Browser Session > Clear Private Access Cache,
+then reopen the video list. The cache stores decisions and timestamps, not cookies,
+User-Agent text, saved video pages, or playback URLs. Only a hash identifies the session.
+
+If a check fails, your login is not detected, or you cancel the check, unverified
+entries remain visible. Inconclusive requests and unchecked entries are not cached,
+and are not treated as friendship restrictions. The filter does not automatically
+subscribe or send friend requests. Playback still fetches fresh stream URLs.
+
+Keep Kodi and the browser on the same internet connection, with matching VPN/proxy
+use. Cloudflare or XFreeHD may reject a transferred session. Refresh the cookies and
+User-Agent when required. Session lifetime is controlled by the website.
+
+Cookie and User-Agent files support UTF-8 and UTF-16. Import errors show a readable
+code. Imported credentials are stored in this custom site's Kodi profile, and cookie
+values and User-Agent values are not included in its diagnostic log.
+
+Clear Browser Session removes the values imported into this custom site; it does not
+log your browser out. Standard automatic public access is used without an imported
+session. Imported sessions use direct page requests, without a FlareSolverr round trip.
+
+VALIDATION
+Listing, category, metadata, related-video, country, filter, image signature, session
+import, and package checks use the supplied page exports and controlled fixtures.
+Authenticated login and real video playback still need verification in Kodi with
+your browser session. No authenticated account or private cookies are bundled.
+
+CHANGELOG
+1.0.6 - 2026-10-22
+- Cached confirmed private-video access decisions for one hour across listing/playback invocations.
+- Reused access by video ID and current browser session, checking only new or expired entries.
+- Skipped the private-check dialog when every private entry already has a current decision.
+- Invalidated decisions after any browser-session import, paste, or clear.
+- Added Clear Private Access Cache under Login / Browser Session for changed friend/subscriber access.
+- Kept failed, logged-out, and cancelled/unchecked results visible and uncached.
+- Kept the cache bounded and excluded credentials, HTML, and stream URLs from its contents.
+
+1.0.5 - 2026-10-21
+- Replaced the two-stage Lookup Info menu with one stacked list of Categories and Tags.
+- Prefixed entries with Category - or Tag - to identify their section in the same window.
+- Each selection opens its associated video list directly.
+
+1.0.4 - 2026-10-19
+- Added account-aware filtering of inaccessible friends/subscribers-only PRIVATE entries.
+- Used the supplied signed-in page's explicit relationship restriction as the denial marker.
+- Kept login-only and permitted private videos visible when the current account has access.
+- Checked private entries in parallel across all video-list routes, with cancellation support.
+- Refreshed decisions on every listing and discarded decisions if the browser session changed.
+- Kept inconclusive/failed checks visible and retained Next Page when a page is fully filtered.
+- Added clearer playback messages for relationship restrictions and missing account login.
+
+1.0.3 - 2026-10-19
+- Renamed the site display to XFreeHD (Cookie Req.).
+- Kept XFreeHD white and coloured (Cookie Req.) red.
+
+1.0.2 - 2026-10-18
+- Added Category filtering above search results, including an All Categories reset.
+- Read and remember sidebar category choices without an additional request when opening the selector.
+- Bundled the 48 main category choices as a fallback.
+- Preserved search phrase, sort order, and other query filters when changing category.
+- Kept the selected category when changing search order or moving to the next page.
+- Reset pagination on category changes while keeping new keyword searches unrestricted.
+
+1.0.1 - 2026-10-18
+- Added one-file TXT/JSON import for both cookies and User-Agent.
+- Moved file-import choices to the top of Login / Browser Session for TV remotes.
+- Kept separate Cookie and User-Agent TXT/JSON file imports and paste options.
+- Added full-header User-Agent extraction and a combined-file template.
+- Combined-file validation saves both values together and preserves existing
+  credentials when the selected file is incomplete or invalid.
+
+1.0.0 - 2026-10-18
+- Initial XFreeHD custom-site release by EvelK.
+- Added front-page videos, Trends with separate time/country selectors, Categories,
+  and all eight existing search orders.
+- Added paginated browsing, Lookup Info for Categories/Tags, and a separate Related
+  Porn Videos menu with the site's AJAX pagination.
+- Added SD/HD source selection, image-signature thumbnail caching, and bundled PNG logo.
+- Added browser-session cookie/User-Agent paste and file imports for Windows/Fire TV.
+- Distinguished public browsing from confirmed account login in the session test.
+
+This is a Cumination custom-site package, not a standalone Kodi addon.

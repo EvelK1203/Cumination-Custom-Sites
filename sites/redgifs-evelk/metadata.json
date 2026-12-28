@@ -1,0 +1,16 @@
+{
+  "managed_by": "EvelK Archive Utility",
+  "project": "redgifs-evelk",
+  "releases": [
+    {
+      "version": "1.0.0",
+      "file": "redgifs-evelk-1.0.0.zip",
+      "sha256": "28cb02d992658645d65db9800f752754d0613d61c84457d76511cfa3a95c8515",
+      "original_filename": "custom-redgifs-evelk-1.0.0.zip",
+      "title": "RedGIFs",
+      "author": "EvelK"
+    }
+  ],
+  "latest": "1.0.0",
+  "title": "RedGIFs"
+}

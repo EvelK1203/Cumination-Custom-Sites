@@ -1,0 +1,10 @@
+{
+  "name": "xxbrits_evelk",
+  "title": "[COLOR white]XXBrits[/COLOR]",
+  "url": "https://www.xxbrits.com/",
+  "author": "EvelK",
+  "version": "1.0.1",
+  "module_name": "xxbrits.py",
+  "image": "logo.png",
+  "about": "about.txt"
+}

@@ -1,0 +1,16 @@
+{
+  "managed_by": "EvelK Archive Utility",
+  "project": "iamsissy-evelk",
+  "releases": [
+    {
+      "version": "1.0.2",
+      "file": "iamsissy-evelk-1.0.2.zip",
+      "sha256": "19fa980fd74400147574390706148b8148a8e8bf7e99b7185d62c10f652bc2c7",
+      "original_filename": "custom-iamsissy-evelk-1.0.2.zip",
+      "title": "IamSissy",
+      "author": "EvelK"
+    }
+  ],
+  "latest": "1.0.2",
+  "title": "IamSissy"
+}

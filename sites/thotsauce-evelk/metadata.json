@@ -1,0 +1,16 @@
+{
+  "managed_by": "EvelK Archive Utility",
+  "project": "thotsauce-evelk",
+  "releases": [
+    {
+      "version": "1.0.12",
+      "file": "thotsauce-evelk-1.0.12.zip",
+      "sha256": "3310ac5de1b2bbbc0d60ea1290cfb6dcdd2e07b6d3e50a410fdcebce746b3832",
+      "original_filename": "custom-thotsauce-evelk-1.0.12.zip",
+      "title": "Thotsauce (Cookie Req.)",
+      "author": "EvelK"
+    }
+  ],
+  "latest": "1.0.12",
+  "title": "Thotsauce (Cookie Req.)"
+}

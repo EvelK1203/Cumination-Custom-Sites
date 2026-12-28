@@ -1,0 +1,16 @@
+{
+  "managed_by": "EvelK Archive Utility",
+  "project": "onlyporn",
+  "releases": [
+    {
+      "version": "1.0.0",
+      "file": "onlyporn-1.0.0.zip",
+      "sha256": "3a6eea1c6b29d9b9b75f9f836ecbb6b17982b665809a7c887da42e24884a6d65",
+      "original_filename": "custom-onlyporn-evelk-1.0.0.zip",
+      "title": "OnlyPorn",
+      "author": "EvelK"
+    }
+  ],
+  "latest": "1.0.0",
+  "title": "OnlyPorn"
+}

@@ -1,0 +1,14 @@
+JavHD Today custom site for CuMination.
+
+Entry shows videos from the Recent page. Main menu: Best Jav, Jav Sub, Uncensored,
+Reducing Mosaic, Amateur, FC2PPV, Genre, Studios, Idols AV, Search.
+The six video sections each have a Sort control. Best Jav defaults to Release Day;
+the other sections default to Recent.
+
+Video playback prompts for the available hoster. Lookup Info groups Starring,
+Studio, Label and Tags in one dialog. Related Video opens from the same context menu.
+
+Listings display the catalogue code first and keep English Sub when supplied.
+The Studios directory displays studio names only.
+
+Version 1.0.13. Author: EvelK.

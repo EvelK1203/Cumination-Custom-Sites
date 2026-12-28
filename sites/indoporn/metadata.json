@@ -1,0 +1,16 @@
+{
+  "managed_by": "EvelK Archive Utility",
+  "project": "indoporn",
+  "releases": [
+    {
+      "version": "1.0.5",
+      "file": "indoporn-1.0.5.zip",
+      "sha256": "e6b83f64b81960ac8b86aaa4a249e8b927fb4218b0eb39d81afeee1f6a0c47aa",
+      "original_filename": "custom-indoporn-evelk-1.0.5.zip",
+      "title": "IndoPorn (Cookie Req.)",
+      "author": "EvelK"
+    }
+  ],
+  "latest": "1.0.5",
+  "title": "IndoPorn (Cookie Req.)"
+}

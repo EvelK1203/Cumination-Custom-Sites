@@ -1,0 +1,16 @@
+{
+  "managed_by": "EvelK Archive Utility",
+  "project": "sheeshfans",
+  "releases": [
+    {
+      "version": "1.0.2",
+      "file": "sheeshfans-1.0.2.zip",
+      "sha256": "965e49b645aa48856797d708e0fb781081ee7bbc6aed0062a5af0a7c58b85514",
+      "original_filename": "custom-sheeshfans-evelk-1.0.2.zip",
+      "title": "SheeshFans",
+      "author": "EvelK"
+    }
+  ],
+  "latest": "1.0.2",
+  "title": "SheeshFans"
+}

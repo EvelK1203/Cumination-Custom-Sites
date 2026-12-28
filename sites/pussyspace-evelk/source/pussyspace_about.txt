@@ -1,0 +1,71 @@
+PussySpace custom site by EvelK - version 1.0.1
+https://www.pussyspace.net/
+
+INSTALLATION
+Use CuMination > Custom Sites > Install Custom Site from ZIP.
+Requires Kodi 19 or later / Python 3; intended for Kodi 21, including Fire TV.
+Restart Kodi after installing to reload custom modules and local artwork.
+
+CHANGES IN 1.0.1
+Porn Stars reads the site's directory cards and plain performer-name URLs.
+Popular and A-Z lists include performer names and their original thumbnails;
+unrelated page-navigation links are excluded. Letter lists sort by name.
+Lookup Info reads the labelled Pornstars, Tags, and Categories detail rows.
+Related Porn Videos opens the related-video grid beside its heading.
+Video URLs using the current /vid-ID-title/ format are recognized explicitly.
+The requested /style/10/img/logo.png artwork supplied in the saved pages is
+bundled as a full RGBA PNG with its original dimensions and pixels preserved.
+
+NAVIGATION
+Entry shows Best, Categories, Tags, Porn Stars, and Search, followed immediately
+by the homepage video listing. Each listing loads one website page at a time;
+Next Page uses links actually provided in the response.
+
+Best starts with the daily best-video list. By Month opens years, then months
+in descending order. October 2026 uses /best/videos/2026-10/ and September 2026
+uses /best/videos/2026-09/. The calendar updates automatically. Future months
+are omitted. Historical archive choices begin in December 2014.
+
+Tags starts with /tags/letter/bestlist/. Alphabetical (A-Z) opens letter filters
+using /tags/letter/a/, /tags/letter/b/, and so on.
+Porn Stars starts with /pornstars/. Alphabetical (A-Z) uses /pornstars/a/,
+/pornstars/b/, and so on. Letter results are sorted by name.
+Categories uses /categories/. Search uses the site's public search?q= form.
+
+Right-click or long-press a video and choose Lookup Info. Pornstar, Tag, and
+Category links share one selector; selecting one opens its videos. Related
+Porn Videos opens the related-video listing. Related entries also have Lookup
+Info. Durations and quality labels follow CuMination's display settings.
+
+PLAYBACK AND ARTWORK
+Requests use CuMination's existing network, cookie, browser-identity, and
+configured Cloudflare handling. No SSL override or extra browser dependency
+is installed. Playback obtains a fresh video page, unpacks public player data
+without executing JavaScript, and requests /get/player/xv/ when required.
+reversebuffer streams resolve one redirect using CuMination's transport.
+Referer, Origin, User-Agent, and URL-scoped cookies accompany media requests.
+Installed KVS and ResolveURL handlers cover alternative public player formats.
+No captured stream URLs, player tokens, or account data are packaged.
+
+The root-level PussySpace PNG is full RGBA, not a palette PNG, preserving the
+source pixels. meta.json references this file. A copy embedded in the module
+restores a versioned local artwork path when needed, avoiding remote-image
+loading or platform-specific filesystem paths.
+
+VALIDATION
+Saved /pornstars/, /pornstars/a/, and individual-video HTML provided by the
+user are regression cases. Checks confirm 140 popular performers, 904 names
+on the A page, and 2 performers, 10 tags, 2 categories, and 30 related videos
+on the supplied video page. The requested logo is compared pixel for pixel
+with the saved source. The current CuMination ZIP loader and URL dispatcher
+are exercised with mocked Kodi APIs. Archive integrity, Python 3.8 syntax,
+menu/filter URLs, paging, logo restoration, and player requests are checked.
+The live website is inaccessible from the development environment. Actual
+Kodi/Fire TV browsing, image display, and playback require on-device testing.
+
+LICENSE AND REFERENCES
+GPL-2.0. The complete license is included in the ZIP as LICENSE.txt.
+Public player protocol: Vashiel/repository.adulthideout.
+https://github.com/Vashiel/repository.adulthideout/blob/master/plugin.video.adulthideout/resources/websites/pussyspace.py
+CuMination API and installer: dobbelina/repository.dobbelina.
+Catalogue markup and requested site artwork: user-supplied PussySpace captures.

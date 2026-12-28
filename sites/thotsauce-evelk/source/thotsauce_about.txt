@@ -1,0 +1,287 @@
+Thotsauce custom site by EvelK - version 1.0.12
+https://thotsauce.ai/
+
+INSTALL
+CuMination > Settings > Custom sites > Install custom site > select this ZIP.
+Enable Thotsauce, then reopen CuMination. Restart Kodi if needed.
+Use the CuMination custom-site installer rather than Kodi's add-on ZIP installer.
+
+NAVIGATION
+Search and Browser Access / Login are top-level menu items. Entry lists the main-page
+videos immediately, using the site's default Hot feed and detected country.
+Next Page uses the site's opaque continuation cursor. Search and tag results
+use the site's ordered video IDs, fetching 16 video details at a time. Their
+ID order is retained locally for one hour to keep Next Page consistent.
+Titles, durations, original versioned thumbnails, favourites, and CuMination's
+normal video context options are supported. The site title shows Thotsauce
+in white and (Cookie Req.) in red.
+Right-click or long-press a video > Lookup Info shows its tags in one selector.
+Choosing a tag opens its video results, including Next Page where available.
+
+PLAYBACK AND BROWSER VERIFICATION
+The player requests a fresh token from the same endpoint used by the site.
+The resulting stream URL includes the required Referer and Origin headers.
+Without an imported session, public external hosts can use CuMination's
+installed ResolveURL integration. With an imported session, opaque external
+resolvers are blocked because they cannot guarantee the saved browser identity.
+
+Thotsauce can require its browser security check before issuing playback
+tokens. This site does not automatically solve that check. If Kodi requests
+a browser session, visit thotsauce.ai in your own browser, complete its normal
+check, then open Browser Access / Login from the main menu. The Search
+right-click/long-press shortcut also opens it.
+Its file-first import menu uses the same actions as IndoPorn and XFreeHD:
+Import Cookie + User-Agent TXT; Import Cookie TXT / JSON; Import User-Agent
+TXT / JSON; Paste Cookie header; Paste User-Agent; Test Access; Clear Browser
+Session; Help. The standard combined TXT file contains these two lines:
+Cookie: complete Cookie request header
+User-Agent: exact browser User-Agent
+Use values from the same working browser session; either line order works.
+Combined JSON and Netscape exports with a # User-Agent: comment also work.
+Separate cookie imports accept raw Cookie headers, Netscape TXT and JSON;
+they keep the saved User-Agent without opening a second picker or keyboard.
+Separate User-Agent imports keep the saved cookies. Desktop-prepared files
+can be copied to Fire TV or selected from a Kodi network source. The bundled
+browser-session-template.txt and netscape-session-template.txt are blank
+examples. Incomplete or invalid imports preserve the previous saved session.
+Cookies are retained locally in the Kodi profile and sent only to matching
+Thotsauce hosts and paths; expired cookies are ignored. Search's context menu
+also offers Clear Browser Session. Re-export if the site expires the session.
+
+ARTWORK AND COMPATIBILITY
+The supplied banner is converted to a 512 x 512 RGB PNG with its proportions
+preserved on a dark background. The ZIP and Python module both contain that
+PNG, so CuMination's installer can rename the module without losing its art.
+The runtime restores missing or damaged local artwork and updates the saved
+main-menu shortcut for this site. Windows, Android / Fire TV, Linux, and macOS
+use the same Python 3 code and standard local PNG file. No extra packages are
+required beyond CuMination's existing Kodi dependencies.
+
+VERIFICATION
+Offline checks use the supplied complete saved main, video, and search pages
+and the site's captured JavaScript contracts. They cover the main feed's 20
+server-provided records and exact cursor, the 16 rendered search cards, all
+four displayed video tags, versioned thumbnail URLs, ID-based search paging,
+fresh stream-token requests, cookie scoping, and CuMination's route registration
+after module renaming. The saved HLS master playlist is also recognized.
+Live API access and playback in Kodi could not be tested from the build
+environment, which returns Site Unavailable for this domain.
+No captured cookies, tokens, fixed video IDs, or saved pages are bundled.
+
+1.0.1 PLAYBACK FIX
+The supplied Kodi log shows UnboundLocalError while requesting playback
+tokens. API calls now use the existing HTTP helper's supported error-response
+mode, preserving JSON errors so a required browser session can be imported
+and playback retried. No shared CuMination files are modified. Regression
+checks execute the actual HTTP helper against 401, 403, and 419 JSON errors,
+including gzip responses and a successful import-to-fresh-token sequence.
+
+1.0.2 SESSION HANDLING AND DIAGNOSTICS
+The new Kodi log confirms the HTTP helper crash is resolved, but playback
+still receives a response without a token. Error handling now recognizes
+authentication, missing credentials, nested errors, and token-required
+messages. The server's error reason is shown and logged with credentials,
+cookies, signed links, and token values redacted. Token response field names
+and the active custom-site version are logged to identify a remaining
+rejection precisely. This build does not claim verified live playback.
+If playback still fails, provide the new Kodi log after one attempt.
+
+1.0.3 FIRE TV USER-AGENT IMPORT
+During cookie import, choose Import User-Agent from text file or Paste or
+type User-Agent. To change only this value, right-click or long-press Search
+and choose Set browser User-Agent. Your imported cookies are preserved.
+
+On your PC, copy the User Agent from Firefox about:support into Notepad and
+save user-agent.txt with only that value. Copy this file alongside cookies.txt
+to Fire TV, or select it from a configured Kodi network source. Choose the
+text-file option and select user-agent.txt. UTF-8, UTF-8 with BOM, and UTF-16
+with BOM are accepted, including a trailing newline. No keyboard is opened
+for the text-file option. Cancelling or selecting an invalid file preserves
+the previously saved session. Choose Keep current User-Agent or Skip
+User-Agent to finish cookie import without entering a new value.
+
+The user confirmed Windows playback works with imported browser cookies.
+New checks cover both User-Agent input methods, UTF-8/UTF-16 text files,
+request headers, cookie preservation, cancellation, and invalid-file handling.
+
+1.0.4 AUDIO PLAYBACK
+The latest supplied Windows Kodi log shows InputStream Adaptive opening the
+AAC decoder, then stalling without delivering audio. Proxy HLS streams now
+use Kodi's native player, bypassing CuMination's global HLS-to-Adaptive option
+for this site's proxy streams. The full master playlist and playback headers
+are preserved so Kodi can select video and audio together. Cloudflare Stream
+and external-host resolution keep their existing player handling.
+Cookies and the pasted or imported User-Agent are retained across the update.
+Regression checks exercise CuMination's actual playback helper with its HLS
+Adaptive setting enabled, including header preservation and normal handling
+of other streams. Audio output on the user's hardware still requires testing.
+
+1.0.5 SEEKING WITH AUDIO
+The new log confirms native playback creates a working stereo AAC stream,
+but seeking causes an unexpected end of stream. This behavior was reproduced
+locally with FFmpeg 6.1.1 and a generated fragmented MP4 HLS presentation.
+Seeking the same complete MP4 directly produces both video and audio frames.
+
+Proxy playback now inspects the fresh HLS playlists for a complete MP4 file.
+It accepts only finished, unencrypted presentations whose initialization and
+all media byte ranges cover one continuous MP4 resource. The highest quality
+eligible variant is selected. Playback uses that exact playlist-declared MP4
+URL, retaining its fresh token, browser User-Agent, and playback headers.
+No media filenames are guessed and no shared CuMination files are modified.
+Playlists with separate audio, encryption, separate segment files, or unknown
+layouts keep their HLS playback rather than dropping tracks or truncating
+the video. A credential-free log entry distinguishes complete MP4 playback
+from HLS fallback. The text-file User-Agent option and saved cookies remain.
+Offline checks include MP4 detection, rejected/incomplete layouts, headers,
+variant selection, fallback, and forward/backward audio and video decoding.
+The site's current media playlists cannot be fetched in this build environment;
+matching the layout and seeking on the user's devices still require testing.
+
+1.0.6 PLAYLIST DIAGNOSTICS
+The latest log shows both videos used HLS fallback, so the complete-MP4
+workaround did not activate. This build records the master and media playlist
+structure in the normal Kodi log to identify why. Resource URLs and audio
+groups are replaced with anonymous IDs; cookies, tokens, media filenames,
+and query strings are not included. It also records non-HLS responses without
+logging their contents. Play one affected video and provide the new Kodi log.
+
+Compatibility changes trim leading/trailing whitespace from User-Agent
+values saved by older builds, and recognize UTF-8 playlist BOMs when the
+shared HTTP helper decodes a response without a charset as Latin-1.
+This is a diagnostic build, not a confirmed fix for the remaining seek issue.
+Playback handling and cookies remain intact while the missing layout is
+captured. Tests verify diagnostic redaction and real HTTP-helper decoding.
+
+1.0.7 FRAGMENTED-VIDEO SEEKING
+The diagnostic log identifies the actual layout: a combined video/audio MP4
+initialization file followed by separate M4S fragments, without byte ranges.
+There is no complete online MP4 for the previous workaround to select.
+
+For this unencrypted, finished layout, the addon now prepares a local MP4
+from the initialization and media fragments before playback. Both audio and
+video tracks must be present. Fragment-relative offsets are validated before
+joining; incompatible or incomplete data is rejected. Four downloads run in
+parallel with bounded buffering, while the progress dialog shows preparation
+and supports cancellation. The completed file is published atomically.
+Kodi then plays the local MP4, avoiding the fragmented-HLS seek path.
+
+Playback therefore has an initial download wait and needs enough local free
+space for the chosen video. Prepared videos are reused for one hour. The
+addon retains the selected video plus one earlier video, removes stale partial
+downloads, and removes cancelled or failed preparations. Cookies and browser
+identity are preserved; segment requests use the same scoped playback headers.
+Long-press or right-click Search > Clear prepared videos removes cached videos.
+No external conversion program or additional Kodi addon is required. The
+same standard Python 3 implementation is used on Windows and Fire TV.
+Media tests use a generated 79-fragment, four-second VOD matching the logged
+layout and decode both audio and video after five forward/backward seeks,
+including near the end. Live playback still needs confirmation on the device.
+
+1.0.8 JSON COOKIE IMPORT
+Search > Import browser cookies now accepts .json, .txt and .cookies files.
+JSON cookie arrays, wrapped exports (including cookies/data/result/solution),
+and domain/path/name nested exports follow the shared browser-session format.
+JSON Cookie headers and simple cookie maps are accepted in a site-scoped
+session wrapper. Domainless cookies are scoped to thotsauce.ai. Explicit
+domains, paths, host-only/subdomain flags, secure flags and expiry are retained;
+unrelated domains, expired records and invalid values are ignored. Valid empty
+cookie values are preserved. Expiry accepts seconds, milliseconds and ISO dates.
+
+If the JSON also supplies user_agent, userAgent or User-Agent (including in
+headers or a session wrapper), both values are imported together. Otherwise
+the existing User-Agent file/paste/keep options remain. Set browser User-Agent
+also accepts a JSON file containing that value. Files use UTF-8 or UTF-16 with
+BOM, with native binary reads and Kodi file-system fallbacks for network sources.
+Failed or cancelled imports preserve the previous session. Error messages and
+logs do not contain cookie contents. Netscape cookies.txt remains supported.
+
+1.0.9 SINGLE-FILE NETSCAPE COOKIE + USER-AGENT
+Long-press or right-click Search > Import Cookie + User-Agent TXT / JSON.
+For Netscape TXT, add this comment anywhere in the existing cookie export:
+# User-Agent: exact browser User-Agent on one line
+Keep the original seven tab-separated cookie columns and #HttpOnly_ records.
+An uncommented User-Agent: line is also accepted, in either file order.
+The dedicated combined import requires both cookies and the matching User-Agent
+in the selected file, then saves both together without another picker or keyboard.
+The regular Import browser cookies action also detects a supplied User-Agent.
+Existing cookie-only TXT, JSON bundles, separate User-Agent files and paste
+options remain available. The blank browser-session-template.txt is included.
+Native and Kodi network-file imports support UTF-8/BOM and UTF-16/BOM, including
+Windows CRLF files. Missing, invalid or conflicting User-Agent values fail
+without changing the previous session; diagnostics contain no cookie/UA values.
+
+1.0.10 SHARED BROWSER-SESSION IMPORT WORKFLOW
+Browser Access / Login is available from Search's right-click/long-press menu.
+The file-first action labels and import steps match IndoPorn 1.0.4 and XFreeHD
+1.0.2. The standard one-file TXT format is Cookie: plus User-Agent:, in either
+order. Cookie-only TXT/JSON import, User-Agent-only TXT/JSON import, and both
+paste actions are available separately. Separate imports preserve the other
+saved value without extra prompts. Combined imports validate both fields
+before an atomic save and retain the existing session on failure or cancel.
+Netscape TXT plus # User-Agent: and JSON bundles remain accepted. Raw Cookie
+headers and bare clearance values can now be imported/pasted, while full
+Netscape/JSON records retain domain, path, secure and expiry metadata.
+Only Thotsauce cookies are retained and raw headers are scoped to thotsauce.ai.
+The file reader matches the shared 16 MB cap, with native and Kodi network-file
+fallbacks and UTF-8/UTF-16 support. Errors show fixed codes without logging
+imported values. Browser Access includes Help, Test Access and Clear Session.
+Access testing checks listings, including an API fallback, and never discards
+the session after a failed probe. A successful listing is not a playback test.
+The ZIP includes the standard two-line template and a Netscape template.
+
+1.0.11 COOKIE REQUIREMENT LABEL
+The custom-site display name is Thotsauce (Cookie Req.). Thotsauce is white
+and (Cookie Req.) is red.
+
+1.0.12 IMPORTED BROWSER IDENTITY AND DIRECT REQUESTS
+Browser Access / Login is now a normal top-level item, alongside Search.
+Search retains its context-menu shortcut and import actions. Existing saved
+browser_session.json files keep their schema and cookie metadata; this update
+does not migrate, rewrite or discard saved sessions. Combined TXT/JSON,
+Netscape TXT, separate imports, paste actions and both templates are retained.
+Invalid and cancelled imports preserve the previous file atomically.
+
+Once either field is configured, both cookies and the matching User-Agent are
+required before network access. Incomplete, unreadable or invalid saved sessions
+produce a clear Browser Access message and make no automatic-identity request.
+Clear Browser Session restores the normal automatic path. A completed import
+uses a separate urllib opener, bypassing the shared solver, global cookie jar
+and shared page cache. Request failures never retry through another identity.
+The existing search-ID ordering cache is retained for consistent pagination;
+authenticated HTTP page/API requests themselves always take the direct path.
+
+Each direct request chain uses one saved identity snapshot. The exact saved
+User-Agent is applied to pages, JSON APIs, HLS playlists, media fragments and
+native playback, including hosts that receive no cookies. Cookies are selected
+again at every redirect using HTTPS, domain/host-only, path and expiry checks.
+No imported cookie is sent over HTTP. The secure flag and other metadata remain
+stored intact. URL-supplied Cookie or User-Agent fields cannot override the
+saved identity. Server Set-Cookie responses are not mixed into the imported
+session or the shared automatic cookie jar.
+
+JSON POST payloads and Origin/Referer headers are preserved. Stream-token
+requests remain fresh POSTs. HTTP 401/403/419 response bodies, including gzip
+responses, are decoded and returned to the existing JSON/session-error handling.
+Redirects preserve JSON bodies for HTTP 307/308. Response reads are bounded.
+
+The current HLS-to-local-MP4 preparation, audio/video validation, parallel
+fragment downloads, cancellation and prepared-video caching remain in place.
+All preparation requests use the scoped direct transport. Native playback
+receives the saved User-Agent and never a static imported Cookie header.
+Cookie-bearing site-to-CDN redirects are resolved first through the scoped
+transport. Cookie-bound HLS is prepared locally where supported. An unprepared
+cookie-bound stream, or an opaque external resolver that cannot honor the
+saved identity, stops with a fixed message instead of delegating credentials.
+The normal resolver path remains available when no imported session is saved.
+
+Diagnostics contain fixed action/error codes, types and anonymous HLS layout
+information. Request URLs, cookie values, tokens and imported User-Agent values
+are excluded; API error text is redacted against the saved identity and tokens.
+
+Verification: 30 import/regression checks and 22 local HTTP/HTTPS integration
+checks passed. Tests inspect headers received by real HTTPS sockets, including
+domain/path/expiry redirects, HTTPS-to-HTTP stripping, off-site User-Agent reuse,
+incomplete-session blocking, fresh token POSTs, compressed 401/403/419 JSON,
+native handoff and the full page/token/HLS/fragment/local-player sequence.
+A generated fragmented MP4 retains decodable audio and video after seeking.
+Live Thotsauce playback on a Kodi/Fire TV device still needs device confirmation.

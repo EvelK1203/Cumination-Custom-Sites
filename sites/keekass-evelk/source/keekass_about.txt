@@ -1,0 +1,54 @@
+Keekass - Custom Site
+Author: EvelK
+Version: 1.0.1
+Website: https://www.keekass.com/
+
+Open the site to see front-page videos below the navigation entries.
+
+Navigation
+- Playlists
+- Categories
+- Models: most videos first, with Browse A-Z for individual letters
+- Channels
+- Search
+
+Video context menus
+- Lookup Info: choose a category, tag or model listed for that video.
+- Related Porn Videos: open the related list for that video.
+
+Next Page supports numbered pages and the site's Load more controls, including
+the video pages inside playlists. Model letters and most-videos sorting are
+retained across pages. Direct media
+links are obtained afresh at playback to avoid reusing expired video tokens.
+
+The site logo is bundled as a non-interlaced, 8-bit RGBA PNG for Kodi on
+Windows, Android/Fire TV and other platforms. No external logo download is
+needed after import.
+
+Installation
+In CuMination, open Custom Sites and choose the option to import a custom
+site from a ZIP file. Select custom-keekass-evelk-1.0.1.zip. This is a custom
+site import package, not a standalone Kodi add-on.
+
+Changelog
+1.0.1 - Playlist contents and model sorting
+- Fixed blank playlist contents by supporting the site's playlist-view block.
+- Added Next Page support for the videos inside each playlist.
+- Models now sort by total video count, highest first, for all models and
+  within every A-Z letter. The selected letter and sort persist across pages.
+
+1.0.0 - Initial release
+- Front-page video listings with thumbnails, durations and pagination.
+- Playlists, Categories, alphabetized Models, Channels and Search.
+- A-Z model browsing with server-side alphabetical ordering.
+- Lookup Info for Categories, Tags and Models.
+- Separate Related Porn Videos context action and related pagination.
+- KVS direct-video playback with fresh page tokens and request headers.
+- Bundled cross-platform PNG logo and white custom-site title.
+
+Validation
+The supplied saved pages were used to check directory parsing, metadata,
+related videos and media extraction. Kodi playback and live site responses
+must be checked on the user's device.
+
+License: GPL-3.0-or-later.

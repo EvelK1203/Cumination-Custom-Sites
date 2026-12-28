@@ -1,0 +1,33 @@
+ShesFreaky - Cumination Custom Site
+Author: EvelK
+Version: 1.0.0
+Website: https://www.shesfreaky.com/
+
+Opens the full Newest video listing on entry.
+
+Sections: Categories, Tags, Playlists, Search.
+Front page filter: Newest, Featured, Most Viewed, Top Rated, Longest, Random.
+The selected front page filter is remembered.
+Categories are read from the site's category flyout and sidebar.
+Tags support the site's A-Z letter filter and page navigation.
+Playlists open their individual video listings.
+Next Page follows the site's own links without loading the full catalogue.
+
+Video context menus:
+- Lookup Info: Category and Tags, linked to their video listings.
+- Related Porn Videos: a separate list from the video's Related Videos section.
+
+Playback requests a fresh page to obtain the current signed media URL.
+The requested site logo is bundled as a static RGBA PNG for Kodi on Windows,
+Fire TV, Android, Linux, and other platforms supported by Kodi 21.
+
+CHANGELOG
+
+1.0.0 - 2026-10-15
+- Initial release by EvelK.
+- Added immediate video listings, all requested sections and six front page filters.
+- Added category discovery, tag letter filtering, playlists, search, and pagination.
+- Added Lookup Info and a separate Related Porn Videos context menu.
+- Added fresh signed-link playback and bundled PNG logo.
+
+Module license: GPL-3.0-or-later. Site logo belongs to its respective owner.

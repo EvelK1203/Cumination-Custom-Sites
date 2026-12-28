@@ -1,0 +1,53 @@
+PornAVHD - Custom site for CuMination
+Author: EvelK
+Version: 1.0.2
+Website: https://pornavhd.com/
+
+Features
+- Homepage videos appear immediately below navigation.
+- Onlyfans, MyFans, Twitter, FC2PPV and Search.
+- Homepage and category filters: Newest, Best, Most Viewed, Longest and Random.
+- Each section remembers its own filter. Changing it returns to page one.
+- Next Page preserves the selected filter and any search keyword.
+- Original article thumbnails, video titles and durations.
+- Lookup Info: Category and Actor for the selected video.
+- Separate Related Porn Videos context menu, with the site's related results.
+- Fresh video and embed pages are fetched at playback time.
+- RecordPlay and PlayRecord player links are recognized, including lazy
+  iframes and structured video metadata. Packed scripts are read as data.
+- Stream Origin players request a fresh stream from the playback API.
+  If the advertised source fails its check, use the host's fallback when
+  available.
+- Advertised HLS alternatives are checked, including master.txt playlists.
+  CuMination quality preferences apply to simple master playlists.
+- The Kodi log records the playback stage and HTTP status when available.
+- Other embedded hosts can use the installed ResolveURL resolver.
+- A local PNG logo is bundled for Windows, Android / Fire TV and other Kodi
+  platforms. The site title is white.
+
+Installation
+In CuMination, open Settings > Custom Sites > Import custom site.
+Select custom-pornavhd-evelk-1.0.2.zip, then reopen the site list.
+
+Validation
+The supplied homepage, Onlyfans and video exports were used to validate
+listing, metadata, related results, thumbnails, pagination and embed discovery.
+The saved host page was used to check safe unpacking and all three HLS sources.
+The supplied failing video export identified the Stream Origin player.
+Its live API and HLS playlists were checked. Playback in Kodi requires a
+device test.
+
+Changelog
+1.0.2 - Resolve Stream Origin embeds through their playback API, which
+supplies the stream after the player page loads. Preserve HLS audio tracks
+and try the host's fallback if the first source fails.
+
+1.0.1 - Find current player links outside the original layout. Read signed
+embed URLs as issued, resolve relative streams after redirects, and accept
+JavaScript HLS source lists. Prefer the RecordPlay HLS2 playlist, check the
+other advertised streams if it fails, and report lookup failures in Kodi.
+
+1.0.0 - Initial release. Homepage videos; Onlyfans, MyFans, Twitter and FC2PPV;
+Search; all five homepage and category filters; saved section preferences;
+pagination retaining filters; Category / Actor lookup; separate Related Porn
+Videos; original thumbnails; fresh host resolution and HLS fallback; PNG logo.

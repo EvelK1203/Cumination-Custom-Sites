@@ -1,0 +1,16 @@
+{
+  "managed_by": "EvelK Archive Utility",
+  "project": "xxbrits-evelk",
+  "releases": [
+    {
+      "version": "1.0.1",
+      "file": "xxbrits-evelk-1.0.1.zip",
+      "sha256": "0b7b0314e250b16361dedaf0427dcd7a5031fd1a7424ecbec5fe57d87e5b70af",
+      "original_filename": "custom-xxbrits-evelk-1.0.1.zip",
+      "title": "XXBrits",
+      "author": "EvelK"
+    }
+  ],
+  "latest": "1.0.1",
+  "title": "XXBrits"
+}

@@ -1,0 +1,18 @@
+SpankBang for CuMination — RGBA site logo 1.2.17
+
+Author: EvelK
+
+Lookup Info opens Kodi's Choose item popup for uploader, performers, tags,
+related playlists, and related videos. When signed in, selecting a related
+playlist offers Open or Subscribe. Subscribing requires a control exposed by
+the signed-in playlist page and checks the page again after the request.
+Related videos in Lookup Info show the image title and duration.
+The main page has Channels and Creators directories, plus a saved Entry
+Videos choice for Recommended, Trending, New, or Popular.
+Channel and Creator directories show profile avatars as folder artwork and
+cache images locally using the current SpankBang browser session.
+Lookup Info accepts both standard video URLs and the video URLs used while
+browsing a playlist.
+Uploader, performer, and tag links in Lookup Info come from the video's
+video-tags container, excluding recommendations for other videos.
+The custom site package includes an RGBA SpankBang logo for the site menu.

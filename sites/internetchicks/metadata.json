@@ -1,0 +1,16 @@
+{
+  "managed_by": "EvelK Archive Utility",
+  "project": "internetchicks",
+  "releases": [
+    {
+      "version": "1.0.0",
+      "file": "internetchicks-1.0.0.zip",
+      "sha256": "ce428e9a7c6b649f72d25984b6158a12be19d5d8f48221d7483a06793d4f0d3f",
+      "original_filename": "custom-internetchicks-evelk-1.0.0.zip",
+      "title": "Internet Chicks",
+      "author": "EvelK"
+    }
+  ],
+  "latest": "1.0.0",
+  "title": "Internet Chicks"
+}

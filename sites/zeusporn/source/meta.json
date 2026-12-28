@@ -1,0 +1,10 @@
+{
+  "name": "zeusporn",
+  "author": "EvelK",
+  "version": "1.0.1",
+  "title": "[COLOR white]ZeusPorn[/COLOR]",
+  "url": "https://zeusporn.com/",
+  "module_name": "zeusporn.py",
+  "image": "zeusporn.png",
+  "about": "zeusporn.txt"
+}

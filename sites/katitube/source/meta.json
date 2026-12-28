@@ -1,0 +1,10 @@
+{
+  "name": "katitube",
+  "author": "EvelK",
+  "version": "1.0.0",
+  "title": "[COLOR white]KatiTube[/COLOR]",
+  "url": "https://katitube.com/",
+  "module_name": "katitube.py",
+  "image": "katitube.png",
+  "about": "katitube.txt"
+}

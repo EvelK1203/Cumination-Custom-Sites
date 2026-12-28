@@ -1,0 +1,23 @@
+X-Fetish Tube custom site for CuMination
+Author: EvelK
+Version: 1.0.9
+
+Features:
+- Full Latest Videos listing on entry, including videos normally behind Show More
+- Next Page and numbered page selection in video listings
+- Video search and models with direct model video listings
+- Fresh KVS playback resolution with session cookies and stream checks
+- Video-only navigation; no album routes
+- Cascading Lookup Info with selectable model, category, and tag entries
+- Reads actual video metadata rows, ignoring CSS and script matches
+- Separate Related Videos context action
+- Removes model/alias/upload-date prefixes from matching video titles
+
+This provider uses public pages only. Playback depends on streams exposed by the website.
+
+Changes in 1.0.8:
+- Fixed incorrect durations in listings by reading each item’s own card markup only.
+- Quality and thumbnail extraction also stay within the same card.
+
+Changes in 1.0.9:
+- Bundled the supplied logo as a standard PNG and referenced it in meta.json.

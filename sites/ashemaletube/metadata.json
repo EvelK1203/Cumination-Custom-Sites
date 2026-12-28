@@ -1,0 +1,16 @@
+{
+  "managed_by": "EvelK Archive Utility",
+  "project": "ashemaletube",
+  "releases": [
+    {
+      "version": "1.0.2",
+      "file": "ashemaletube-1.0.2.zip",
+      "sha256": "17afaecd5e798d5b9e4f2e9c605ccf5ae23273fb5e15811e07cc6d3d1af8b573",
+      "original_filename": "custom-ashemaletube-evelk-1.0.2.zip",
+      "title": "aShemaleTube",
+      "author": "EvelK"
+    }
+  ],
+  "latest": "1.0.2",
+  "title": "aShemaleTube"
+}

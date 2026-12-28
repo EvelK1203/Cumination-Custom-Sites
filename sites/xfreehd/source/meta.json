@@ -1,0 +1,10 @@
+{
+  "name": "xfreehd",
+  "author": "EvelK",
+  "version": "1.0.6",
+  "title": "[COLOR white]XFreeHD[/COLOR] [COLOR red](Cookie Req.)[/COLOR]",
+  "url": "https://beta.xfreehd.com/",
+  "module_name": "xfreehd.py",
+  "image": "xfreehd.png",
+  "about": "xfreehd.txt"
+}

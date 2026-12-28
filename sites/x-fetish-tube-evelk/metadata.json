@@ -1,0 +1,24 @@
+{
+  "managed_by": "EvelK Archive Utility",
+  "project": "x-fetish-tube-evelk",
+  "releases": [
+    {
+      "version": "1.0.9",
+      "file": "x-fetish-tube-evelk-1.0.9.zip",
+      "sha256": "1ba49d277b2bddb72f686d9e9c4ffe95705e3f4df673641340cf720df7f0db75",
+      "original_filename": "custom-x-fetish-tube-evelk-1.0.9.zip",
+      "title": "X-Fetish Tube",
+      "author": "EvelK"
+    },
+    {
+      "version": "1.0.4",
+      "file": "x-fetish-tube-evelk-1.0.4.zip",
+      "sha256": "2e483a26e1e995fe121f7815bb5c04b3a602285084389a857d9ea9d0840dc4a6",
+      "original_filename": "custom-x-fetish-tube-evelk-1.0.4.zip",
+      "title": "X-Fetish Tube",
+      "author": "EvelK"
+    }
+  ],
+  "latest": "1.0.9",
+  "title": "X-Fetish Tube"
+}

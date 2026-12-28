@@ -1,0 +1,16 @@
+{
+  "managed_by": "EvelK Archive Utility",
+  "project": "katitube",
+  "releases": [
+    {
+      "version": "1.0.0",
+      "file": "katitube-1.0.0.zip",
+      "sha256": "4d1f91c22d32c08a8195a7fc4ac2f70f3deffedf7eb6eaebea95be2911b355ea",
+      "original_filename": "custom-katitube-evelk-1.0.0.zip",
+      "title": "KatiTube",
+      "author": "EvelK"
+    }
+  ],
+  "latest": "1.0.0",
+  "title": "KatiTube"
+}

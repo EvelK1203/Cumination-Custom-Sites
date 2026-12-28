@@ -1,0 +1,26 @@
+BDSMStreak custom site by EvelK - version 1.0.0
+
+Opening the site shows Newest videos below Categories, Popular, and Search.
+Category, popular, newest, and search listings use the site's Next Page links.
+Video duration, thumbnails, favourites, and CuMination's download option are
+supported. This site has no Lookup Info context menu.
+
+Playback uses the main HTML5 player and its direct media URL, with the video
+page as the referer. Video pages are refreshed when playback starts.
+
+The original site wordmark is bundled as an opaque 512 x 512 RGB PNG, with a
+light background for visibility in both light and dark Kodi skins. An embedded
+copy repairs missing artwork using a real local file on Windows, Android /
+Fire TV, Linux, and macOS. No extra Python packages are required.
+
+INSTALL:
+CuMination > Settings > Custom sites > Install custom site > select this ZIP.
+Enable the installed BDSMStreak custom site, then reopen CuMination. Restart
+Kodi if the site does not appear immediately.
+
+VERIFICATION:
+Checked against the supplied complete saved webpages: 48 Newest videos,
+44 categories, the next-page URL, original thumbnail URLs, and the main MP4
+source. Popular and search use the same listing parser. Live playback could
+not be tested from the build environment because direct site access returns
+Site Unavailable. Please provide a Kodi log if a site change affects playback.

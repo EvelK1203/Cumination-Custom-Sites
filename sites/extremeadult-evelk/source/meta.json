@@ -1,0 +1,10 @@
+{
+  "name": "extremeadult_evelk",
+  "author": "EvelK",
+  "version": "1.0.5",
+  "title": "[COLOR white]Extreme Adult[/COLOR]",
+  "url": "https://www.extreme.adult/",
+  "module_name": "extremeadult.py",
+  "image": "extremeadult.png",
+  "about": "extremeadult.txt"
+}

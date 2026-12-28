@@ -1,0 +1,10 @@
+{
+  "name": "epawg_arc",
+  "author": "EvelK",
+  "version": "1.1.1",
+  "title": "EPawg",
+  "url": "https://epawg.com/",
+  "module_name": "epawg.py",
+  "image": "epawg.png",
+  "about": "epawg.txt"
+}

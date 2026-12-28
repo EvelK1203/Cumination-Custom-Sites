@@ -1,0 +1,49 @@
+Indian Kama Tube
+Author: EvelK
+Version: 1.0.0
+Website: https://indian.kama.tube/
+
+INSTALLATION
+In Cumination, enable Custom Sites if necessary. Open Custom Sites > Install
+from ZIP and select custom-indiankamatube-evelk-1.0.0.zip. This is a Cumination
+custom-site package, not a standalone Kodi add-on.
+
+FEATURES
+Opening the site displays the newest published videos immediately, alongside
+Tags, Search and the front-page filter. Coming-soon teasers are excluded.
+
+Front-page filter: Newest; Most Viewed > Today, This Week, This Month or All
+Time; Recently Viewed; Top Rated; Most Commented; Longest. The selection is
+remembered. Recently Viewed opens the site's /recent feed, not the Kodi watch
+history or the browser's personal localStorage history.
+
+Tags are alphabetized and include video counts where supplied by the site.
+Video lists follow the site's actual next-page link, preserving tag, search
+and sorting paths and query parameters.
+
+Right-click / long-press a video for Lookup Info (Tags) and a separate Related
+Porn Videos entry. Related results come from the video's More like this area.
+
+Playback uses the full direct HLS master with the page Referer and User-Agent.
+The master retains available audio tracks and seek information. Cumination's
+normal HLS / InputStream setting remains available.
+
+Thumbnail caching checks actual image bytes and assigns .jpg, .png, .webp or
+.gif accordingly. A WebP served with a .jpg URL is saved with .webp. The supplied
+page archives contained genuine JPEG images. The packaged PNG wordmark follows
+the site's indian.kama.tube header branding and requires no SVG or WebP support.
+No external Python packages are required by this custom site.
+
+VALIDATION
+Checked against the supplied homepage, tag-directory and video-page exports,
+with simulated Kodi/Cumination calls. Live access and playback could not be
+tested in the build environment; final playback requires a Kodi device.
+
+CHANGELOG
+1.0.0 - Initial release.
+- Published homepage video listing, Tags, Search and real next-page navigation.
+- All requested front-page filters and Most Viewed time periods.
+- Lookup Info for Tags and separate Related Porn Videos context entry.
+- Full HLS master playback with page headers.
+- Image-signature thumbnail caching for disguised WebP/JPG responses.
+- Indian Kama Tube branding in a bundled standard PNG; white labels.

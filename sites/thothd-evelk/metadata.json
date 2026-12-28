@@ -1,0 +1,16 @@
+{
+  "managed_by": "EvelK Archive Utility",
+  "project": "thothd-evelk",
+  "releases": [
+    {
+      "version": "1.0.2",
+      "file": "thothd-evelk-1.0.2.zip",
+      "sha256": "74b8b105b9096599a94ee3c19399056ec94df0883eea2f5d676f9dcaf7d0f630",
+      "original_filename": "custom-thothd-evelk-1.0.2.zip",
+      "title": "ThotHD",
+      "author": "EvelK"
+    }
+  ],
+  "latest": "1.0.2",
+  "title": "ThotHD"
+}

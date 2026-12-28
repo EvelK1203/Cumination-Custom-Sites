@@ -1,0 +1,10 @@
+{
+  "name": "easynews",
+  "module_name": "easynews.py",
+  "author": "EvelK",
+  "version": "1.0.10",
+  "title": "[COLOR white]Easynews[/COLOR]",
+  "url": "https://members.easynews.com/2.0/",
+  "image": "easynews.png",
+  "about": "easynews.txt"
+}

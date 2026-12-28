@@ -1,0 +1,10 @@
+KatiTube
+Custom site by EvelK
+
+1.0.0
+Latest videos appear when the site opens. Browse Channels, Most Discussed,
+Longest, Top Rated, and Most Viewed, or search by keyword.
+Lookup Info opens a submenu for Channels or Submitted By. Related Media is
+available from the video context menu.
+Playback fetches a fresh player page and checks its media sources before
+passing a stream to Kodi.

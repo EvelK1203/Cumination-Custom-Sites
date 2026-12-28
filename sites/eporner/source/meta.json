@@ -1,0 +1,10 @@
+{
+  "name": "eporner",
+  "author": "EvelK",
+  "version": "1.1.9",
+  "title": "[COLOR white]Eporner[/COLOR]",
+  "url": "https://www.eporner.com/",
+  "module_name": "eporner.py",
+  "image": "eporner.png",
+  "about": "eporner.txt"
+}

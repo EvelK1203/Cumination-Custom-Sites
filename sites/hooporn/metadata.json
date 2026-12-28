@@ -1,0 +1,16 @@
+{
+  "managed_by": "EvelK Archive Utility",
+  "project": "hooporn",
+  "releases": [
+    {
+      "version": "1.0.0",
+      "file": "hooporn-1.0.0.zip",
+      "sha256": "5d53f4f95f429bebb31ab900bcc33c074e1dc183e36eb1664646e17a22387f8b",
+      "original_filename": "custom-hooporn-1.0.0.zip",
+      "title": "HooPorn",
+      "author": "EvelK"
+    }
+  ],
+  "latest": "1.0.0",
+  "title": "HooPorn"
+}

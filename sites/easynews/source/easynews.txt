@@ -1,0 +1,32 @@
+Easynews 1.0.10 by EvelK
+An Easynews 2.0 custom site for CuMination on Kodi 21.
+
+Open Browser Access / Login and select Sign in and stay signed in to save your
+login on this device. Easynews uses it again after Kodi restarts or browser
+cookies expire. Windows encrypts the saved credentials for your Windows user.
+Other platforms store them in a private Kodi profile file. Select Sign out of
+Easynews to remove the saved credentials and session cookies from the custom site.
+
+You can also import a browser session. Files can contain Netscape cookies or a
+browser JSON cookie export. To include the User-Agent, place a line beginning with
+"User-Agent: " above the cookies. Paste a Cookie header or JSON export through
+the other import option. When needed, Kodi prompts separately for the User-Agent.
+A saved session can be verified or cleared from the same menu.
+
+Search uses CuMination's keyword menu. One time search runs a query, and Add
+Keyword saves a query in the shared keyword list. Completed searches appear in
+Easynews Search History. Play History is updated after playback starts. To save
+a result's newsgroups, open its context menu. Select individual groups or Add all
+groups. The search menu also works within a saved newsgroup.
+
+Select Filename Search on the Easynews main menu to toggle it. On searches the
+clickable video title and matches two- and three-character terms as whole words.
+Off uses Easynews's general search. The setting starts On and is saved between
+visits. Select Next Page at the top or bottom when another page is available.
+
+Right-click a video and choose Ignore Newsgroup to hide results from that group,
+including cross-posts. If the video appears in several groups, choose which one
+to ignore. Open Ignored Newsgroups from the Easynews menu to restore a group.
+
+The result layout and Easynews API behavior were referenced from EasyNews Kodi
+by Tetsuo. https://github.com/tetsuosoft/EasyNewsKodi

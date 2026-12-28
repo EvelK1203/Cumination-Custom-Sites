@@ -1,0 +1,10 @@
+{
+  "name": "sheeshfans",
+  "author": "EvelK",
+  "version": "1.0.2",
+  "title": "[COLOR white]SheeshFans[/COLOR]",
+  "url": "https://sheeshfans.com/",
+  "module_name": "sheeshfans.py",
+  "image": "sheeshfans.png",
+  "about": "about.txt"
+}

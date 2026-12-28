@@ -1,0 +1,19 @@
+EPawg custom site for CuMination
+
+Version 1.1.1
+
+Features:
+- Trending and latest videos on the home screen
+- Top Rated and Most Viewed listings
+- Categories and Models
+- Search and pagination
+- Lazy-loaded thumbnails and durations
+- Fresh KVS stream resolution with quality selection
+- Signed-route preservation, session cookies, and playback validation
+- Right-click Lookup Info for clickable categories and tags
+- Right-click Related Videos for the selected video
+- Automatic hiding and playback blocking for private videos
+
+This independent custom-site package is intended for Kodi 19+ / Python 3 and
+CuMination 1.1.200 or newer. The provider does not host, upload, or distribute
+any media. Content and availability are controlled by the source website.

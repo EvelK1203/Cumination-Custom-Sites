@@ -1,0 +1,32 @@
+Extreme Adult custom site for CuMination.
+Author: EvelK
+Version: 1.0.5
+
+Latest videos on entry, Top Rated, Most Viewed, Categories, Models, Search,
+pagination, thumbnails, durations, and KVS/direct stream playback.
+Menus and labels use white text. The package includes the existing 512x512
+PNG logo, suitable for Kodi on Windows, Android, and Fire TV.
+
+Playback changes in 1.0.5:
+- Follow the original detail page's actual player iframe before attempting
+  an Extreme Adult embed fallback. Preserve the iframe's own video ID.
+- Request x-x-x.tube players directly with their own host referrer, with a
+  standalone request as a fallback when no stream is returned.
+- Fetch fresh player HTML through CuMination's uncached request function,
+  retaining its cookie and configured Cloudflare handling.
+- Recognize quoted KVS keys, escaped URLs, 4K quality, and HTML video sources.
+- Pass the player referrer, user agent, origin, and matching media cookies.
+- Follow a same-video canonical watch page when the player supplies one.
+- Bound requests, respect cancellation, and log the attempted host/path
+  without logging signed query tokens or cookie values.
+
+Install using CuMination's custom-site ZIP importer. Changing author creates
+a separate site identity: disable the old Extreme Adult by ARC entry and
+use Extreme Adult by EvelK after import.
+
+Resolver behavior has been checked with simulated HTTP/player responses.
+Live streaming could not be verified from the build environment.
+
+Built for CuMination 1.1.200+ on Kodi 19+ / Python 3.
+This provider does not host or distribute media and is not affiliated with
+Extreme Adult or the CuMination project.

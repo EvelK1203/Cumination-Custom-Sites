@@ -1,0 +1,24 @@
+BaddiesOnly - CuMination custom site
+Version 1.0.0
+Author: EvelK
+Website: https://baddiesonly.tv/
+
+Home, Latest, Categories, Top Rated, Most Viewed, Tags and Search.
+Front-page videos also appear on site entry.
+Video listings include available thumbnails, durations and HD indicators.
+Next Page follows the site's public pagination links or KVS pagination data.
+Lookup Info lists the selected video's categories and tags together.
+Selecting a category or tag opens its video listing.
+Playback supports public KVS and HTML5 MP4/HLS/WebM sources, KVS URL decoding,
+CuMination quality preferences, and required Referer/User-Agent headers.
+
+Import this ZIP using CuMination's Custom Sites import function.
+This is a custom-site package, not a separate Kodi add-on.
+
+Validation: Python syntax, CuMination route/API integration, representative
+HTML parser fixtures, pagination, metadata isolation and player cleanup.
+Live site HTML and playback could not be tested because direct access from
+the development environment returned Site Unavailable. Search uses the
+standard KVS /search/terms/ route with hyphenated spaces.
+
+License: GPL-3.0-or-later.

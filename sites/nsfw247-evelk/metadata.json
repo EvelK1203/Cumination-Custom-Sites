@@ -1,0 +1,16 @@
+{
+  "managed_by": "EvelK Archive Utility",
+  "project": "nsfw247-evelk",
+  "releases": [
+    {
+      "version": "1.0.0",
+      "file": "nsfw247-evelk-1.0.0.zip",
+      "sha256": "733259c2724e41ef90ac8dffc47ac4a4055c3e2f8d9fd754a054b008dcbe77e2",
+      "original_filename": "custom-nsfw247-evelk-1.0.0.zip",
+      "title": "NSFW 24/7",
+      "author": "EvelK"
+    }
+  ],
+  "latest": "1.0.0",
+  "title": "NSFW 24/7"
+}

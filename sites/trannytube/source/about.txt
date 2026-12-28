@@ -1,0 +1,78 @@
+TrannyTube custom site by EvelK
+Version 1.0.3
+
+Shows front-page videos immediately on entry.
+Menus: New, Categories, Channels, Porn Stars, Tags, Search.
+Tags: alphabet folders and an alphabetized All Tags list.
+Video context actions: Lookup Info and Related Porn Videos.
+Lookup Info: available pornstars, categories, and tags for the selected video.
+Pagination follows the site's Next Page links.
+Logo: the supplied site SVG converted to a local RGBA PNG for Kodi on Windows and Fire TV.
+
+Installation: CuMination > Settings > Custom Sites > Install Custom Site.
+Select this ZIP through CuMination's custom-site importer.
+This is a custom-site package, rather than a standalone Kodi add-on.
+
+Requires CuMination on Kodi 19 or later (Python 3).
+Uses CuMination networking and quality settings. Playback uses Kodi's built-in
+player, with InputStream Adaptive for ordinary HLS when available.
+Playback resolves full media sources from video/player HTML and Nuxt data.
+Browser previews, advertisements, and blob URLs are excluded.
+
+Playback reads the current video's sources from fresh gallery data. Native
+MP4 is preferred, matching the site's browser player. If HLS alone carries
+the clip edits, the edited HLS stream is retained. HLS masters are recognized
+even when their URL ends in .mp4.
+
+Clipped/multi-resolution HLS uses Kodi's built-in FFmpeg HLS reader to avoid
+the empty-period errors reported by Adaptive for these streams. An explicit
+HLS media type and source duration are supplied. The complete master is
+retained, including separate audio, with the original signed URL, clip edits,
+and multi-resolution parameters unchanged. Ordinary HLS can use Adaptive,
+with native HLS as the fallback when Adaptive is unavailable.
+
+For progressive MP4s, a one-byte range probe follows the CDN redirect before
+playback. Kodi remains responsible for its own byte ranges when seeking.
+Expired provider signatures use the site's public refresh endpoint. A public
+gallery-API fallback handles pages without usable embedded video data. Older
+public video IDs are matched by their complete slug when the internal gallery
+ID differs. MP4 quality labels are also read from the source filename.
+
+No captured media URLs, cookies, browser identity, or user-specific data are
+included in this package. Signed thumbnail URLs are kept intact.
+
+Validation includes the supplied browser HAR and Kodi logs, native/adaptive
+HLS routing, CDN redirect/range handling, old-link source lookup, quality
+selection, and navigation/importer checks. Provider playback and seeking on
+Windows and Fire TV still require a device test.
+
+CHANGELOG
+
+1.0.3 - 2026-10-15
+- Restore browser-style MP4 preference while retaining HLS-only clip edits.
+- Use explicit native HLS playback for clipped/multi-resolution streams.
+- Supply the gallery duration and keep the complete audio/video master.
+- Allow native HLS playback when InputStream Adaptive is unavailable.
+- Fix older public video IDs that differ from the internal gallery ID.
+- Read MP4 quality from filenames for CuMination quality selection.
+
+1.0.2 - 2026-10-15
+- Recognize HLS URLs served under an .mp4 filename and use InputStream Adaptive.
+- Pass headers to manifests and media segments, preserving audio renditions.
+- Apply CuMination's quality setting to adaptive playback on Kodi 21+.
+- Resolve progressive MP4 CDN redirects without downloading the video body.
+- Refresh expired signatures using the site's own public endpoint.
+- Fix title slugs containing words such as stylist, list, or related.
+- Add a public gallery API fallback and clearer source diagnostics.
+
+1.0.1 - 2026-10-14
+- Match the Nuxt gallery ID-and-title cache key to fix missing video sources.
+- Fetch playback pages fresh and use the browser's cross-domain Referer.
+- Preserve signed thumbnail URLs to avoid missing original JPEGs.
+
+1.0.0 - 2026-10-14
+- Initial custom site with front-page videos, menus, pagination, and search.
+- Add alphabetized tags, Lookup Info, and Related Porn Videos.
+- Include a local PNG logo for Windows and Fire TV.
+
+GPL-3.0-or-later.

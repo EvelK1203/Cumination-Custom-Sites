@@ -1,0 +1,16 @@
+{
+  "managed_by": "EvelK Archive Utility",
+  "project": "extremeadult-evelk",
+  "releases": [
+    {
+      "version": "1.0.5",
+      "file": "extremeadult-evelk-1.0.5.zip",
+      "sha256": "2ac520ec9f2b509e1684ae1714a9516c442f9b3c8c1bc8596fa0033a54fc29f7",
+      "original_filename": "custom-extremeadult-evelk-1.0.5.zip",
+      "title": "Extreme Adult",
+      "author": "EvelK"
+    }
+  ],
+  "latest": "1.0.5",
+  "title": "Extreme Adult"
+}

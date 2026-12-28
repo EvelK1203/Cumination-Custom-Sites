@@ -1,0 +1,11 @@
+# Thotsauce browser session - same format as IndoPorn and XFreeHD
+# Fill both lines below with values from the SAME working browser session.
+# Use the Cookie REQUEST header, not a Set-Cookie response header.
+# Keep each value on one line. Either line order is accepted.
+# Save as UTF-8 or UTF-16 with BOM. This blank template cannot be used as-is.
+# In Kodi, long-press/right-click Search > Browser Access / Login, then:
+# Import Cookie + User-Agent TXT
+
+Cookie:
+User-Agent:
+

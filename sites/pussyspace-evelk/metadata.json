@@ -1,0 +1,16 @@
+{
+  "managed_by": "EvelK Archive Utility",
+  "project": "pussyspace-evelk",
+  "releases": [
+    {
+      "version": "1.0.1",
+      "file": "pussyspace-evelk-1.0.1.zip",
+      "sha256": "2971a03ecde5dd00120a4907282fae2315200dc64fcc92fa25287c21d8ebed36",
+      "original_filename": "custom-pussyspace-evelk-1.0.1.zip",
+      "title": "PussySpace",
+      "author": "EvelK"
+    }
+  ],
+  "latest": "1.0.1",
+  "title": "PussySpace"
+}

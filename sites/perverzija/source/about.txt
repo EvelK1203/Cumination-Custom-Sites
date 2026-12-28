@@ -1,0 +1,65 @@
+Perverzija
+Author: EvelK
+Version: 1.0.8
+Site: https://tube.perverzija.com/
+
+CHANGELOG
+
+1.0.8 - 2026-12-13
+- Use named performer searches when the listing omits verified Stars terms.
+- Reuse recent WordPress listings for five minutes and successful player links for 20 minutes.
+- Keep stream tokens fresh on each playback.
+
+1.0.7 - 2026-12-13
+- Include Stars, Studios and Tags with WordPress listings when those terms are published.
+- Open Lookup Info from saved listing terms without loading the video page again.
+- Fetch terms for a single post when opening Lookup Info on an uncached video.
+- Keep Lookup Info retries separate from listing and playback retries.
+
+1.0.6 - 2026-12-13
+- Keep the first play attempt available after a listing uses FlareSolverr.
+- Retain post IDs and check the site's published video metadata for a player.
+- Give the single playback fallback to the metadata endpoint or actual video page.
+
+1.0.5 - 2026-12-13
+- Try direct requests using Cumination's saved user agent and cookies first.
+- Share one FlareSolverr fallback across listing, post and API requests per action.
+- Pause new automatic solver calls for 75 seconds after a fallback starts.
+- Try the public WordPress post for the selected video's published player.
+- Separate missing player or access failures from errors opening a stream.
+
+1.0.4 - 2026-12-13
+- Open the canonical home page and validate the returned listings.
+- Retry incomplete responses once with Cumination's saved session when available.
+- Try the site's WordPress collections for missing listings and report access problems.
+- Keep search terms on Next Page and remove tracking parameters from links.
+- Use the alphabetical studio index and group Stars by letter.
+- Add grouped Lookup Info for Stars, Studios and Tags, plus more videos when listed.
+- Open Related Porn Videos separately from the same-star and studio recommendations.
+- Use the XtremeStream session setup from Cumination 1.1.212.
+
+1.0.3 - 2026-11-08
+- Remove the duplicate full InputStream Helper check from playback startup.
+- Keep Cumination's normal playback path with a fast missing/disabled-addon guard.
+- Use guarded first-match searches for video-card fields and page labels.
+- Skip incomplete cards; use the site icon when a thumbnail is missing.
+- Keep Next Page working when the current-page label is absent.
+
+1.0.2 - 2026-11-01
+- Rename the displayed site title to Perverzija.
+
+1.0.1 - 2026-10-23
+- Fix the entry crash on Cumination versions without the img_star icon.
+- Add safe fallbacks for all top-level menu icons and the Next Page icon.
+- Check the packaged custom site's complete entry and video-listing flow.
+
+1.0.0 - 2026-10-23
+- Fix playback after XtremeStream's move to the XSFTK player.
+- Use freshly requested player and casting tokens with standard AES-128 HLS.
+- Use InputStream Adaptive for playback, audio and VOD seeking.
+- Preserve Cumination quality selection and the legacy player format.
+- Preserve separate audio groups if declared by an HLS master playlist.
+- Handle missing player data and failed stream responses without IndexError.
+- Include a PNG site icon for Windows and Fire TV.
+
+Requires Kodi with InputStream Adaptive and InputStream Helper.

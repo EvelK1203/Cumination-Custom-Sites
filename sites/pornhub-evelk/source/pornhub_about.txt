@@ -1,0 +1,52 @@
+Pornhub 1.1.8
+Author: EvelK
+
+Version 1.1.8 uses the DuckDuckGo playlist path search with Canada
+(English) and Moderate Safe Search.
+
+Version 1.1.7 adds DuckDuckGo playlist search in Kodi using the saved
+SerpApi key and Cumination search terms. Next Page loads more results.
+
+Version 1.1.6 recovers playlist links from Google's /goto redirects
+without using additional SerpApi searches.
+
+Version 1.1.5 offers a broader playlist search in Kodi and opens the
+full Favourites list by default from Profile, Playlists.
+
+Version 1.1.4 searches with Canadian English settings and improves
+playlist result paging inside Kodi.
+
+Version 1.1.3 uses Cumination's saved keywords for playlist searches
+and supports importing a SerpApi key from a text file.
+
+Version 1.1.2 adds Search Playlists. Use a SerpApi key to see Google's
+indexed playlist results in Kodi, or search in a browser and open a
+playlist by its link or ID.
+
+Version 1.1.1 adds Add to Favourites (Pornhub) and Like to playlist
+context menus for signed-in accounts.
+
+Version 1.1 adds Browser Access / Login and a signed-in Profile with
+Playlists, Subscriptions, Favourites and Liked. Profile listings show
+the website's sort options where available. Lookup Info adds Add to
+Favourites, Like, Dislike and Subscribe for signed-in accounts.
+
+Version 1.0.3 adds a local HLS relay and corrects playlist session, token and
+response handling based on the supplied logs and saved playlist page.
+
+Version 1.0.2 adds current playlist chunk pagination, retains validated CDN
+redirect destinations, and retries temporary HLS preparation failures.
+
+Reworked Cumination custom site with front-page videos, four orientations,
+persistent Production and Sort by filters, Categories, Pornstars, Channels,
+Playlists, Popular Homemade, Search and Included Categories.
+
+Lookup Info presents Model, Categories and Tags together in one selectable
+window. A separate context menu opens Related Videos, Recommended Videos
+and Playlists. Pagination includes Jump to page where available.
+
+Artwork is the front-page logo, bundled as one standard PNG and installed
+by Cumination through meta.json.
+
+Based on the original Cumination Pornhub integration by Whitecream,
+anton40 and Team Cumination. GPL-3.0-or-later.

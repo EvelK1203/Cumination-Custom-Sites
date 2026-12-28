@@ -1,0 +1,10 @@
+{
+  "name": "hooporn",
+  "author": "EvelK",
+  "version": "1.0.0",
+  "title": "[COLOR white]HooPorn[/COLOR]",
+  "url": "https://hooporn.com/",
+  "module_name": "hooporn.py",
+  "image": "hooporn.png",
+  "about": "hooporn.txt"
+}

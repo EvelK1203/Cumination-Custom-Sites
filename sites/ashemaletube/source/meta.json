@@ -1,0 +1,10 @@
+{
+  "name": "ashemaletube",
+  "author": "EvelK",
+  "version": "1.0.2",
+  "title": "[COLOR white]aShemaleTube[/COLOR]",
+  "url": "https://www.ashemaletube.com/",
+  "module_name": "ashemaletube.py",
+  "image": "ashemaletube.png",
+  "about": "about.txt"
+}

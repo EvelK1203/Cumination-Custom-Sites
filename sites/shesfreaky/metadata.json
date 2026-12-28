@@ -1,0 +1,16 @@
+{
+  "managed_by": "EvelK Archive Utility",
+  "project": "shesfreaky",
+  "releases": [
+    {
+      "version": "1.0.0",
+      "file": "shesfreaky-1.0.0.zip",
+      "sha256": "da8d7a70f15fd61411d26a7cf432309f3ad44e61a895ac3d187d8d22d611d19f",
+      "original_filename": "custom-shesfreaky-evelk-1.0.0.zip",
+      "title": "ShesFreaky",
+      "author": "EvelK"
+    }
+  ],
+  "latest": "1.0.0",
+  "title": "ShesFreaky"
+}

@@ -1,0 +1,39 @@
+RedGIFs custom site by EvelK - 1.0.0
+https://www.redgifs.com/
+
+Main page: Gifs, Creators, Niches, Search, followed immediately by the
+public front-page video feed. Use Next Page... to load more videos.
+
+Search sections: Niches, Creators, Tags, All. Tags and All use the same
+GIF-search page, matching the supplied RedGIFs URLs. Each section supports
+CuMination's existing saved keywords and one-time search.
+
+Right-click a video (or hold Select on Fire TV), then choose Lookup Info.
+Select Creator to open their videos, or a Niche to open its video feed.
+Only niches returned for that specific video are shown.
+
+Photo posts are excluded from video listings. Photo-only niche pages are
+skipped automatically up to four pages; Next Page remains available when
+more content exists. Video titles include the creator and available caption
+or tags. Duration is supplied to CuMination's standard duration display.
+
+Public browsing uses RedGIFs' anonymous temporary API token. Tokens renew
+automatically and do not require entering a username, cookie, or password.
+Listing responses are cached for 90 seconds to speed up returning to menus.
+Playback and Lookup Info always request current video details.
+Playback prefers the original HD video, with SD or HLS used when HD is absent.
+The packaged 512 x 512 RGB PNG is converted from the supplied official SVG
+logo and installs locally through CuMination for Windows and Fire TV.
+
+INSTALLATION
+In CuMination, open Custom Sites and choose Install from ZIP. Select
+custom-redgifs-evelk-1.0.0.zip, then open RedGIFs from Custom Sites.
+This is a CuMination custom-site ZIP, not a separate Kodi add-on.
+
+VALIDATION
+Package layout, routing, search query encoding, API response handling,
+temporary-token renewal, pagination, metadata lookup, video source selection,
+and PNG format are checked locally. API response tests use representative
+responses based on the uploaded snapshots and current public client models.
+Live RedGIFs requests from the build environment return Site Unavailable;
+end-to-end browsing and playback need confirmation on the Kodi device.

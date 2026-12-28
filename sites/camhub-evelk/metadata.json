@@ -1,0 +1,16 @@
+{
+  "managed_by": "EvelK Archive Utility",
+  "project": "camhub-evelk",
+  "releases": [
+    {
+      "version": "1.0.2",
+      "file": "camhub-evelk-1.0.2.zip",
+      "sha256": "08152642b9fc793c12b0615b13af343223095e6c932e98b08f5eeddc1588d109",
+      "original_filename": "custom-camhub-evelk-1.0.2.zip",
+      "title": "CamHub",
+      "author": "EvelK"
+    }
+  ],
+  "latest": "1.0.2",
+  "title": "CamHub"
+}

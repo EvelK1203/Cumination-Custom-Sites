@@ -1,0 +1,26 @@
+OnlyPorn custom site for CuMination
+Version 1.0.0
+Author: EvelK
+
+On entry, Home displays the recommended and latest video sections from /xxx/.
+Use Filter to switch between Home, Latest, Top Rated, and Most Viewed.
+The selected filter is remembered across Kodi restarts.
+
+Top-level menus: Categories, Pornstars, Search.
+Video context menus: Lookup Info and Related Porn Videos.
+Lookup Info lists categories, tags, and pornstars supplied by each video page.
+Some pages do not publish separate tags.
+
+Includes an embedded PNG logo for Windows, Android, and Fire TV.
+Uses CuMination's existing networking, favourites, downloads, and player.
+Requires a Python 3 version of Kodi (19 or newer) and CuMination.
+
+Install with CuMination > Settings & Tools > Custom Sites > Install custom site
+from ZIP (the exact menu wording may vary). This is a custom-site package,
+not a standalone Kodi add-on.
+
+Validation: supplied home, sorting, category, pornstar, and video-page captures;
+pagination and search query handling; metadata; encoded playback URL extraction;
+custom-site installer metadata; PNG compatibility.
+Live page access returned Site Unavailable in the build environment, so actual
+video playback must be confirmed in Kodi.

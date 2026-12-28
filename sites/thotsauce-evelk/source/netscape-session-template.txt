@@ -1,0 +1,10 @@
+# Netscape HTTP Cookie File
+# User-Agent:
+# Add your exact browser User-Agent after the colon above, on one line.
+# Paste the real thotsauce.ai Netscape cookie records below these comments.
+# Keep all seven columns and their TAB separators, including empty values.
+# Export cookies and the User-Agent from the same working browser session.
+# Save as UTF-8 or UTF-16 TXT. This blank template cannot be imported as-is.
+# In Kodi, long-press/right-click Search, then choose:
+# Browser Access / Login > Import Cookie + User-Agent TXT
+

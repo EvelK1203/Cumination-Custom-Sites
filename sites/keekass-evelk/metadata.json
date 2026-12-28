@@ -1,0 +1,16 @@
+{
+  "managed_by": "EvelK Archive Utility",
+  "project": "keekass-evelk",
+  "releases": [
+    {
+      "version": "1.0.1",
+      "file": "keekass-evelk-1.0.1.zip",
+      "sha256": "8e9bdfe28370d3571a003781423a95acc971a9d2062c051fa6c000ff5074bdb9",
+      "original_filename": "custom-keekass-evelk-1.0.1.zip",
+      "title": "Keekass",
+      "author": "EvelK"
+    }
+  ],
+  "latest": "1.0.1",
+  "title": "Keekass"
+}

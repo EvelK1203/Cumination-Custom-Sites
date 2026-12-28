@@ -1,0 +1,10 @@
+{
+  "name": "ultrathots",
+  "author": "EvelK",
+  "version": "1.0.3",
+  "title": "[COLOR white]Ultrathots[/COLOR]",
+  "url": "https://ultrathots.com/",
+  "module_name": "ultrathots.py",
+  "image": "ultrathots.png",
+  "about": "ultrathots.txt"
+}

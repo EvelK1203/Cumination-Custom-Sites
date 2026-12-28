@@ -1,0 +1,40 @@
+SheeshFans 1.0.2
+Author: EvelK
+
+Displays the site's latest videos immediately on entry.
+
+Menus: Latest, Top Rated, Most Viewed, Categories, Models, Playlists, Tags and Search.
+Top Rated and Most Viewed: All Time, This Week and Today.
+Categories: Alphabetically, Most Viewed, Top Rated and Most Videos.
+Models: separate Search Models button.
+Tags: A-Z and # selector, with 150 tags per page.
+
+Video context menus:
+- Lookup Info: Model, Tags and Categories together in one grouped window.
+  Select a metadata item to browse its videos.
+- Related Porn Videos: opens the video's related listing.
+
+Pagination preserves selected filters and model searches.
+Playback fetches fresh stream tokens and retains the video's required Referer.
+Playback requires InputStream FFmpeg Direct to be installed and enabled in
+Kodi. Version 1.0.2 explicitly uses its FFmpeg open mode for on-demand MP4
+playback and seeking. This changes the playback backend used by 1.0.0/1.0.1.
+It retains the original stream quality and supports download actions as before.
+
+Media preparation resolves MP4 redirects before playback, follows the site's
+player cache-buster behavior, and uses uncompressed HTTP requests. It verifies
+nonzero byte ranges and supplies only cookies matching the final destination.
+If the server demonstrably ignores byte ranges, the stream is marked with
+seeking disabled and a message appears. An unavailable probe keeps the normal
+seek detection. Normal logs include the selected playback engine and transport
+results without signed URLs or cookie values. Live seeking still needs
+verification on the user's device.
+Thumbnails are cached with the extension matching their actual image data,
+including WebP images disguised as JPG files. Downloads use up to four workers.
+The included PNG uses the site's own vector wordmark, without embedded image data
+in the Python module or a dependency on SVG support in Kodi.
+
+Install this ZIP through Cumination's custom-site installer.
+Designed for Kodi 21 on Windows and Fire TV. Saved-page and mocked-runtime
+checks are included in development validation. Playback on a running Kodi
+installation still requires device testing.

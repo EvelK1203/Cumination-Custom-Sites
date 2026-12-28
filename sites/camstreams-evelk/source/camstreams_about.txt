@@ -1,0 +1,45 @@
+CamStreams custom site by EvelK - version 1.0.1
+https://camstreams.tv/
+
+Install this ZIP with CuMination's Custom Sites installer. Restart Kodi after
+installation to load the new site.
+
+Top-level sections: Latest, Top Rated, Most Viewed, Categories, Models, Search.
+All front-page video entries are listed below these sections on site entry.
+Next Page follows ordinary links or KVS AJAX pagination, including model and
+category directories. The entire catalogue is not downloaded at once.
+
+1.0.1: Show More / Load More controls also appear as Next Page entries in Kodi.
+Each click requests one further batch using the control's own page parameters,
+including buttons outside numbered pagination. Existing search and sort values
+are retained. Disabled, hidden, stale, comment, and recommendation controls are
+excluded. The website must advertise the next batch; its controls are not run
+as JavaScript inside Kodi.
+
+Video entries include their thumbnail, duration, quality when present, and
+CuMination's normal playback, favorites, and download actions.
+Right-click / long-press a video and choose Lookup Info. Its Tags and Models
+appear together in one selector. Selecting a tag or model lists its videos.
+Related-video and site navigation links are excluded from that selector.
+
+The exact original logo is requested from:
+https://camstreams.tv/static/images/logo.png
+The first site opening validates and caches its original PNG bytes locally.
+The cached PNG uses platform-neutral Kodi profile paths and refreshes this
+site's saved shortcut artwork. An unavailable or HTML response is never saved
+as a logo. Until caching succeeds, the site uses the original image URL.
+No substitute logo is bundled: the supplied URL was inaccessible from the
+build environment, so the original image must be downloaded on the device.
+
+No additional Python packages or platform-specific paths are required.
+HTML requests and artwork downloads use CuMination's installed transport and
+cookie handling. Existing Fire TV transport fixes are reused.
+Playback supports standard KVS sources (including the installed KVS decoder),
+HTML5 MP4/HLS sources, quality selection, and ResolveURL-supported embeds.
+Stream URLs are retrieved fresh for playback; none are included in the ZIP.
+
+Validation: the package format and routing are checked against CuMination
+1.1.202. Offline checks cover representative KVS markup, pagination, tag/model
+selection, thumbnails, source extraction, and logo caching. CamStreams returned
+Site Unavailable for all requested live pages and the logo in the build
+environment. Its actual current markup and Kodi playback remain unverified.

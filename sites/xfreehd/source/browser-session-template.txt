@@ -1,0 +1,6 @@
+# XFreeHD browser session
+# Replace the descriptions below with the actual values from the SAME signed-in browser session.
+# Export the Cookie header AFTER completing the browser login and Cloudflare verification.
+
+Cookie: REPLACE_WITH_THE_COMPLETE_SIGNED_IN_COOKIE_HEADER
+User-Agent: REPLACE_WITH_THE_EXACT_BROWSER_USER_AGENT

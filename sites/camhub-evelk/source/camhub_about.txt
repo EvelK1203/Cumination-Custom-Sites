@@ -1,0 +1,71 @@
+CamHub - Custom site for CuMination
+Author: EvelK
+Version: 1.0.2
+Website: https://www.camhub.cc/
+
+Features
+- Homepage public videos appear immediately below the navigation folders.
+- Latest, Top Rated, Most Viewed, Sites, Playlists and Search.
+- The homepage includes both Videos Being Watched and New Videos, with
+  duplicate video IDs removed. Next Page continues the main New Videos feed.
+- Private video cards are excluded from every feed, search, playlist and
+  related listing. A video title containing the word Private is not itself
+  treated as a privacy marker.
+- Playlist folders open their individual public video listings.
+- Lookup Info context menu: Sites, Models and Tags for the selected video.
+- A separate Related Porn Videos context menu, with private videos removed.
+- Next Page supports the site's AJAX pagination and preserves its feed,
+  sort order and search query. Fully private pages retain their Next Page.
+- Playback obtains fresh KVS media URLs, respects CuMination's quality
+  preference, and passes the page referrer, user agent and scoped cookies.
+- MP4 token redirects are resolved before playback to support seeking on
+  the final media address. Playback progress closes before handing to Kodi.
+- Local PNG logo converted from the supplied site's logo.svg, compatible
+  with Windows, Android and Fire TV. No remote SVG artwork is required.
+- Thumbnail selection prefers native JPEG/PNG sources over the data-webp
+  alternate, including when the alternate was copied into data-original.
+- Thumbnail bytes are checked before use. WebP files are decoded through
+  Kodi's built-in native image cache and saved as local JPEG/PNG artwork.
+  This avoids mislabeled .jpg responses and skin helpers without WebP
+  support. Conversion needs no Pillow installation or external image service.
+- Images are fetched in parallel, reused locally on subsequent visits, and
+  the cache retains up to 2,000 recently used thumbnails. Cache results are
+  recorded in the Kodi log. Private video cards are filtered before caching.
+- Search matches the site's encoding of hyphens and special characters,
+  falls back to the site's standard GET form, and retries transient HTTP
+  failures once. HTTP status codes are recorded for troubleshooting.
+- White site title, EvelK author and version history in About Site.
+
+Installation
+Open CuMination Settings > Custom Sites > Import custom site.
+Select custom-camhub-evelk-1.0.2.zip, then reopen the sites list if needed.
+Import this package inside CuMination.
+
+Validation
+Validated against the four supplied browser exports: homepage, selected
+video, playlists index and an individual playlist. Offline integration
+checks use the current CuMination custom-site importer and dispatcher.
+The supplied WebP image bytes are decoded to JPEG in a native FFmpeg test
+harness, and local artwork, cache reuse and invalid-response handling are
+checked. Kodi's image:// API is modeled in that harness; the exact on-device
+VFS call must still be verified in Kodi.
+Sites catalog structure and additional feeds are checked with representative
+KVS fixtures. The live site returns Site Unavailable in the build environment,
+so live navigation and actual video playback require an on-device Kodi test.
+
+Changelog
+1.0.2 - Replace remote thumbnail fallbacks with a verified local JPEG/PNG
+cache. Detect WebP by its actual bytes, save it with the correct extension,
+and decode it through Kodi's native image:// VFS. Feed local artwork to
+video and playlist listings, fetch in parallel, reuse existing files, and
+log conversion results. This also gives artwork a fresh local cache key.
+
+1.0.1 - Prefer native thumbnail sources over WebP alternates disguised as
+.jpg files, including alternates copied to data-original by browser-rendered
+pages. Correct search encoding to match the website, add a GET-form fallback
+and a bounded retry for transient HTTP errors, and log HTTP failure codes.
+
+1.0.0 - Initial release. Added homepage public videos, Latest, Top Rated,
+Most Viewed, Sites, Playlists, Search, Lookup Info (Sites, Models, Tags),
+separate Related Porn Videos, private-video filtering, AJAX pagination,
+fresh playback URLs and a bundled PNG logo for Windows and Fire TV.

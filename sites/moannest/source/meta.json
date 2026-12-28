@@ -1,0 +1,10 @@
+{
+  "name": "moannest",
+  "author": "EvelK",
+  "version": "1.0.1",
+  "title": "[COLOR white]Moannest[/COLOR]",
+  "url": "https://moannest.com/",
+  "module_name": "moannest.py",
+  "image": "moannest.png",
+  "about": "moannest.txt"
+}

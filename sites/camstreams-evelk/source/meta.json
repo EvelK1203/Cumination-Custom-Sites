@@ -1,0 +1,9 @@
+{
+  "name": "camstreams_evelk",
+  "module_name": "camstreams_evelk.py",
+  "author": "EvelK",
+  "version": "1.0.1",
+  "title": "CamStreams",
+  "url": "https://camstreams.tv/",
+  "about": "camstreams_about.txt"
+}

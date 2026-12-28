@@ -1,0 +1,11 @@
+EroThots for CuMination
+
+The site opens on its front-page videos, with Videos, Categories, and Search
+navigation. A Next Page entry follows the site's Load More control when the
+next page contains new videos.
+Right-click a video and choose Lookup Info to see its tags. Selecting a tag
+opens its video listing when the site supplies a tag link.
+
+The target site was unavailable to the development browser on 2026-09-26.
+Listing selectors and playback must be checked in Kodi against live pages.
+Only public HTML5 video sources are resolved. No login or access bypass.

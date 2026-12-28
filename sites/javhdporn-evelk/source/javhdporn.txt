@@ -1,0 +1,13 @@
+Custom JavHD Porn site for CuMination. Author: EvelK.
+
+Version 1.0.11 gives relayed HLS segments a media extension and processes
+PNG wrappers even when Kodi probes a full segment with a Range request.
+The title is white in the install metadata. Opening this site refreshes
+its cached logo when the bundled PNG changes.
+
+Version 1.0.10 routes .txt HLS master and variant playlists through the local
+proxy, so image-wrapped segments can be cleaned before Kodi reads them.
+Image-only responses now produce a clear host error instead of silent PNG
+playback. The logo is the site's requested image packaged as an ordinary
+8-bit RGBA PNG, and site labels are white. Censored front page, Pornstars
+pagination, and flat Lookup Info remain. Existing JavHD Porn is separate.

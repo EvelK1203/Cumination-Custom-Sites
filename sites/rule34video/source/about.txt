@@ -1,0 +1,84 @@
+Rule34 Video - Custom Site
+Author: EvelK
+Version: 1.1.3
+Website: https://rule34video.com/
+
+Custom rework using Cumination's shared player and custom-site installer.
+
+Features
+- Front-page videos on entry, with Newest, Most Viewed, Top Rated, Longest and Random sorting.
+- Categories: A-Z with a letter selector, Most Viewed, Top Rated and Most Videos.
+- Artists: Top Artists shows ten; A-Z opens the full paginated artist directory with a letter selector.
+- Tags: Most Used/A-Z, all eleven sidebar groups and an optional A-Z letter picker.
+- Characters: franchise directory and character lists, Biggest/A-Z with a letter selector and Next Page.
+- Search: Cumination's keyword/search history, result sorting, Type, Date Added, Duration, Quality and Uploader filters.
+- Lookup Info: Artist, Uploaded By, Characters, Categories and Tags together in one selectable window.
+- Separate Related Videos context-menu action.
+- Page-at-a-time pagination with Jump to Page, preserving active letters, sorting and filters.
+- Content-signature thumbnail caching: WebP, JPEG, PNG and GIF retain their actual formats.
+- Original homepage logo packaged as a standard PNG for Windows and Android/Fire TV.
+- Login/Logout with persistent account cookies and no saved password.
+- Server-verified saved login on entry, with stale-session detection and a retry check when verification is unavailable.
+- Account Favourites, Playlists and Subscriptions; Members is the default subscription view.
+- New Videos subscription filters: Newest, Oldest, Most Viewed, Top Rated, Longest, A-Z/letter and five duration choices.
+- Add to Favourites in Lookup Info writes to the site account; Artist and Uploaded By offer Browse Videos/Subscribe.
+- Public Playlists in the main menu, with Recently Updated, Most Viewed, Top Rated, Most Commented and Most Videos sorting.
+
+Changelog
+1.1.3 - 2026-10-28
+- Reused each authenticated page's parsed HTML for both login validation and content extraction.
+- Checked thumbnail cache hits before creating worker threads; only downloads use the worker pool.
+- Retained session-expiry detection, actual image formats, atomic thumbnail writes and the six-download limit.
+
+1.1.2 - 2026-10-24
+- Added a fresh, uncached server login check before showing logged-in menus on every site entry.
+- Added validation before account pages and writes; saved cookies alone are no longer treated as proof of login.
+- Detected signed-out HTTP 200 fallback pages, login redirects/forms, HTTP 401 and explicit session-expiry responses.
+- Cleared confirmed stale sessions locally and restored Login without sending a server logout request.
+- Preserved saved sessions during network errors, browser challenges and unconfirmed responses; hid account menus and offered Check Login.
+- Prevented account pages from displaying unverified public fallback responses and stopped writes when the session was revoked.
+- Reused successful verification briefly within an operation; verification is not persisted across Kodi runs.
+
+1.1.1 - 2026-10-24
+- Added public Playlists as a top-level category, available without login.
+- Added Recently Updated, Most Viewed, Top Rated, Most Commented and Most Videos sort choices.
+- Added public playlist-card parsing, thumbnails, video browsing, Next Page and Jump to Page with the selected sort retained.
+- Labelled the account playlist section My Playlists to distinguish it from public Playlists.
+
+1.1.0 - 2026-10-24
+- Added native username/email and password login using a fresh form, its remember-me token, and verification of the authenticated account page.
+- Saved the site session and User-Agent independently of Cumination's shared page cache; passwords are not saved.
+- Added Favourites, Playlists, playlist videos and Subscriptions after login.
+- Made Members the default subscription view; sort, duration and optional A-Z letter controls appear only in New Videos.
+- Added account favourite and artist/member subscription writes using POST and a fresh X-Playlist-CSRF token from the site's security endpoint.
+- Preserved pagination/Jump to Page and active subscription filters, including letter ranges.
+- Added HTTPS cookie scope, verified TLS, redirect checks, session-expiry handling and logout cleanup.
+- Retained the working 1.0.x navigation, sorting, logo, thumbnail handling and shared KVS playback.
+
+1.0.2 - 2026-10-24
+- Added All/A-Z letter selectors to Categories, Artists and Characters when A-Z sorting is selected.
+- Changed Artists A-Z to use the complete artist directory with the site's letter filter and pagination; Top Artists remains limited to ten.
+- Added a numeric Jump to Page control and a Jump to Page context action on every Next Page entry.
+- Retained jump controls on the last page of a multi-page listing.
+- Kept letter and filter state when paging or jumping, including tag API offsets and pages within a selected letter.
+- Located category/character letter ranges through sorted-page lookups without loading the complete directory.
+
+1.0.1 - 2026-10-24
+- Fixed the entry crash on Cumination builds without the img_star menu-icon attribute.
+- Added fallbacks for all menu icons, including filter icons, using the bundled site logo when needed.
+
+1.0.0 - 2026-10-24
+- Initial custom-site rework by EvelK.
+- Added the navigation, filters and context actions listed above.
+- Replaced the old tag-directory parser with the current tag-wiki API, retaining its first-page HTML fallback.
+- Added the current franchise/character interface and isolated Top Artists from unrelated page sections.
+- Added safe hashed thumbnail filenames and format detection for WebP data served under JPG names.
+- Retained fresh playback-page requests and Cumination's shared KVS quality selection and playback handling.
+
+Validation
+Checked against the supplied public and account-page archives, with simulated login, protected account writes, cookie persistence, pagination, filters and Kodi routing checks.
+Live credentials and account changes were not exercised during the build. Login, account writes and Kodi/Fire TV playback must be verified on the device.
+The requested search screenshot was not attached; search filters follow the current saved-site controls.
+
+Copyright (C) 2026 EvelK. Distributed under GNU GPL version 3 or later, without warranty.
+Cumination integration and original built-in site credited to Team Cumination.

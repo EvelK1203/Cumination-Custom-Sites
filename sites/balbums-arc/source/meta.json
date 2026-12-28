@@ -1,0 +1,10 @@
+{
+  "name": "balbums_arc",
+  "author": "EvelK",
+  "version": "1.2.1",
+  "title": "Bunkr Albums",
+  "url": "https://balbums.st/",
+  "module_name": "balbums.py",
+  "image": "bunkr.png",
+  "about": "balbums.txt"
+}

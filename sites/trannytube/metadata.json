@@ -1,0 +1,16 @@
+{
+  "managed_by": "EvelK Archive Utility",
+  "project": "trannytube",
+  "releases": [
+    {
+      "version": "1.0.3",
+      "file": "trannytube-1.0.3.zip",
+      "sha256": "d275f0de1fccc25dda08f1d3dd1b84c7bfdd72d772a5d2fecaa38caa7c08c3ed",
+      "original_filename": "custom-trannytube-evelk-1.0.3.zip",
+      "title": "TrannyTube",
+      "author": "EvelK"
+    }
+  ],
+  "latest": "1.0.3",
+  "title": "TrannyTube"
+}

@@ -1,0 +1,10 @@
+{
+  "name": "thothd_evelk",
+  "module_name": "thothd_evelk.py",
+  "author": "EvelK",
+  "version": "1.0.2",
+  "title": "ThotHD",
+  "url": "https://thothd.com/",
+  "about": "thothd_about.txt",
+  "image": "thothd_evelk_logo.png"
+}

@@ -1,0 +1,36 @@
+HooPorn custom site
+Author: EvelK
+Version: 1.0.0
+Website: https://hooporn.com/
+
+Shows the front-page videos on entry. Browse Studios, Pornstars, Categories,
+or Search. Listings follow the site's Next Page links.
+
+Video context menus:
+Lookup Info: Pornstar, Channel, Category (when supplied by the video page).
+Related Porn Videos: opens the related-video list separately.
+
+The original HooPorn logo is bundled as a standard PNG for Kodi platforms,
+including Windows and Fire TV. Lazy-load image URLs are used for thumbnails;
+the supplied saved-page JPGs were verified to contain JPEG data.
+
+Change log
+1.0.0 - 2026-10-17
+- Initial release by EvelK.
+- Front-page videos, Studios, Pornstars, Categories and Search.
+- Next Page navigation follows the actual page links.
+- Lookup Info for Pornstar, Channel and Category.
+- Separate Related Porn Videos context menu.
+- Fluid Player video/source extraction and supported external-host fallback.
+- Fresh player requests and media request headers.
+- Bundled PNG logo and JPEG/PNG thumbnail request headers.
+
+Install
+In Cumination Settings, enable Custom Sites. Select Install Custom Site,
+choose the custom-hooporn-1.0.0.zip file, then enable HooPorn in Custom Sites.
+Use Cumination's custom-site installer for this package.
+
+Validation
+The supplied saved pages were used to verify listing counts, image URLs,
+lookup entries and related videos. Live access to the player was unavailable
+in the build environment; actual Kodi playback remains unverified.

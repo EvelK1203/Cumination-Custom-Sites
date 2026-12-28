@@ -1,0 +1,27 @@
+Ultrathots 1.0.3 by EvelK
+
+1.0.3 checks MP4 byte ranges at a later position and uses the validated media
+URL for streaming. If FFmpeg Direct is enabled, verified MP4 streams use it for
+seeking. A video that still stalls can be opened with Play from temporary copy
+in its context menu. It downloads the complete MP4 before starting playback.
+Older temporary videos are cleared the next time a copy is prepared.
+
+1.0.2 uses CuMination's preferred maximum video quality for Ultrathots streams.
+The quality picker opens only in Ask mode when multiple qualities are available.
+
+1.0.1 fixes a Models listing error caused by unescaped artwork URLs.
+If an individual thumbnail request fails, the Models listing can still load.
+
+1.0.0
+
+Opens directly to Latest Updates. Includes Categories (alphabetical by default),
+Models with sort and A–Z filters, Countries, Trending, Top Rated, Most Viewed,
+and Search. Trending uses the site's Most Viewed periods if the Trending page
+does not offer its own period controls.
+
+Video menus include Lookup Info (Actress and Categories), Related Porn Videos,
+and More From Model. Playback offers the public video sources supplied by the
+page. Third-party sources use the installed ResolveURL version.
+
+Video and model thumbnail bytes are checked and cached with their actual file
+extension to support WebP images served as JPG. The logo is bundled as a PNG.

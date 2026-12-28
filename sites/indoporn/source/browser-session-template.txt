@@ -1,0 +1,6 @@
+# IndoPorn browser session
+# Replace the descriptions below with the actual values from the SAME browser session.
+# Copy the Cookie header after completing the site's browser verification.
+
+Cookie: REPLACE_WITH_THE_COMPLETE_COOKIE_HEADER
+User-Agent: REPLACE_WITH_THE_EXACT_BROWSER_USER_AGENT

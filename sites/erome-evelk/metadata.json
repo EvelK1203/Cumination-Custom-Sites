@@ -1,0 +1,16 @@
+{
+  "managed_by": "EvelK Archive Utility",
+  "project": "erome-evelk",
+  "releases": [
+    {
+      "version": "1.0.14",
+      "file": "erome-evelk-1.0.14.zip",
+      "sha256": "354cc242e6e5fdbab612e854dedb9d64c76b631ec9a36a11ba50ccc7b6f3cc37",
+      "original_filename": "custom-erome-evelk-1.0.14.zip",
+      "title": "Erome",
+      "author": "EvelK"
+    }
+  ],
+  "latest": "1.0.14",
+  "title": "Erome"
+}

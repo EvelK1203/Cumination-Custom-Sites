@@ -1,0 +1,16 @@
+{
+  "managed_by": "EvelK Archive Utility",
+  "project": "javhdtoday-evelk",
+  "releases": [
+    {
+      "version": "1.0.13",
+      "file": "javhdtoday-evelk-1.0.13.zip",
+      "sha256": "789462a7807f1098b2036dfcbaff502dcc3e4361df2b7918371844d81d1fd342",
+      "original_filename": "custom-javhdtoday-evelk-1.0.13.zip",
+      "title": "JavHD Today",
+      "author": "EvelK"
+    }
+  ],
+  "latest": "1.0.13",
+  "title": "JavHD Today"
+}

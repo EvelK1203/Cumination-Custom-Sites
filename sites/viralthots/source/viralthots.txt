@@ -1,0 +1,10 @@
+ViralThots 1.0.2 by EvelK
+https://viralthots.tv/
+
+The front page opens to This Week, with All, HD, and Full HD quality filters. New, Creators, Categories, Tags, and Search are available above the video list.
+
+Right-click or long-press a video to open Lookup Info or Related Porn Videos. Lookup Info displays Model, Categories, and Tags in one window with clickable links beneath each heading.
+
+Video thumbnails prefer JPEG or PNG. When the site serves WebP, the add-on detects the format and uses Kodi to prepare a local JPEG or PNG where available.
+
+MP4 playback checks whether the video server can read from a later position. If seeking still stalls, right-click or long-press the video and select Play from temporary copy. Playback starts after the complete file has been saved locally. On a later temporary playback, the add-on clears copies more than a day old.

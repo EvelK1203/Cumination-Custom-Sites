@@ -1,0 +1,44 @@
+IamSissy custom site by EvelK - version 1.0.2
+
+Opening the site shows Categories, Tags, Porn Stars, Search, and the homepage
+videos. Popular is the initial homepage filter. Select Filter to switch to
+Newest, Most Viewed, or Longest. The last selection is remembered. Next Page
+retains the active sort, search, and actor filters.
+
+Every video has two additional context actions:
+Lookup Info - choose its category or tag, including the video labels above
+the article.
+Related Porn Videos - browse the related videos on that individual page.
+Standard CuMination favourites and downloads are supported.
+
+PLAYBACK UPDATE
+The supplied v1.0.1 log shows Python receiving HTTP 206 from the video host,
+followed immediately by Kodi's direct HTTP client receiving HTTP 403. NoSO
+MP4 playback now uses that Python request path throughout. Kodi receives a
+seekable MP4 URL from an automatically started helper on the same device.
+The helper forwards the requested byte positions using bounded upstream GETs,
+including forward, backward, and tail reads. It keeps the accepted browser
+headers and signed URL, answers HEAD locally, and stays alive during playback.
+The helper stops after idle time or when Kodi exits. It requires no extra
+add-on installation and uses only Kodi plus the Python standard library.
+Other detected media formats use CuMination playback and resolver support.
+
+The original site logo is bundled as a non-interlaced 512 x 512 RGB PNG on a
+dark background. Local artwork and an embedded recovery copy support Windows,
+Android / Fire TV, Linux, and macOS.
+
+INSTALL
+CuMination > Settings > Custom sites > Install custom site > select this ZIP.
+Replace the previous version, keep favourites when prompted, and restart Kodi.
+This is a custom-site ZIP, not a separate Kodi add-on.
+
+VERIFICATION
+Saved pages yield 47 homepage videos, 81 categories, 42 porn stars, 839 tags,
+and 1 category, 17 tags, and 17 related videos on the saved individual page.
+Tests cover menus, filtering, pagination, search, and context actions.
+The embedded helper was started through the actual launcher logic and checked
+end to end with 5.12 MB of test data, full playback reads, forward and backward
+seeks, suffix reads, concurrent reads, invalid ranges, service reuse, plugin
+resolution, and clean shutdown. Both scripts pass Python 3.8 syntax checks.
+The portable PNG and actual custom-site importer were checked. Final playback
+with the live CDN still requires confirmation on the Kodi device.

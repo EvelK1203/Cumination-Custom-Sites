@@ -1,0 +1,11 @@
+Free PornFun 1.0.6 by EvelK
+
+Install the ZIP from Cumination settings under Custom Sites, then open Free PornFun in the site list.
+
+All Videos opens with Recent, All Time, and All Durations. Open Front Page Filter to change any of the three selections. Search uses Cumination's shared keyword menu.
+
+Actors, Studios, and Categories support keyword search, sorting, and A–Z across their full directories, with 30 results per page.
+
+Open a video's context menu for Lookup Info or Related Porn Videos. Lookup Info shows Studio, Actor, and Categories in one popup. Select an entry beneath its heading to see its videos. Playback passes the page's public hoster links to Cumination's ResolveURL player.
+
+Site and logo: https://freepornfun.com/

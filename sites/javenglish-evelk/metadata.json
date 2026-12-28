@@ -1,0 +1,16 @@
+{
+  "managed_by": "EvelK Archive Utility",
+  "project": "javenglish-evelk",
+  "releases": [
+    {
+      "version": "1.0.2",
+      "file": "javenglish-evelk-1.0.2.zip",
+      "sha256": "f0bcac1502460b4fbc7b6a5418e9a7f113b64d74e5495c4e5be24a7b74a2e28b",
+      "original_filename": "custom-javenglish-evelk-1.0.2.zip",
+      "title": "JAVEnglish",
+      "author": "EvelK"
+    }
+  ],
+  "latest": "1.0.2",
+  "title": "JAVEnglish"
+}

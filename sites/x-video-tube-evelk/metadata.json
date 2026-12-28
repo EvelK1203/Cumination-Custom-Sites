@@ -1,0 +1,16 @@
+{
+  "managed_by": "EvelK Archive Utility",
+  "project": "x-video-tube-evelk",
+  "releases": [
+    {
+      "version": "1.0.13",
+      "file": "x-video-tube-evelk-1.0.13.zip",
+      "sha256": "c161d02877a3d8aa271bdca478fd3ca830368bab3e8e6636544039941892fa32",
+      "original_filename": "custom-x-video-tube-evelk-1.0.13.zip",
+      "title": "X-Video Tube",
+      "author": "EvelK"
+    }
+  ],
+  "latest": "1.0.13",
+  "title": "X-Video Tube"
+}

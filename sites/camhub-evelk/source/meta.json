@@ -1,0 +1,10 @@
+{
+  "name": "camhub_evelk",
+  "module_name": "camhub_evelk.py",
+  "author": "EvelK",
+  "version": "1.0.2",
+  "title": "[COLOR white]CamHub[/COLOR]",
+  "url": "https://www.camhub.cc/",
+  "about": "camhub_about.txt",
+  "image": "camhub.png"
+}

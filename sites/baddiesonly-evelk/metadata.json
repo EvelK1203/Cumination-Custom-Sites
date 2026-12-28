@@ -1,0 +1,16 @@
+{
+  "managed_by": "EvelK Archive Utility",
+  "project": "baddiesonly-evelk",
+  "releases": [
+    {
+      "version": "1.0.0",
+      "file": "baddiesonly-evelk-1.0.0.zip",
+      "sha256": "df65a6715d46ce4bffc21933a69ae8a08d445dfc6cd20f09d6590154dd2833bb",
+      "original_filename": "custom-baddiesonly-evelk-1.0.0.zip",
+      "title": "BaddiesOnly",
+      "author": "EvelK"
+    }
+  ],
+  "latest": "1.0.0",
+  "title": "BaddiesOnly"
+}

@@ -1,0 +1,9 @@
+ZeusPorn
+Custom site by EvelK
+
+1.0.1
+Fetch a fresh player page for playback and reuse the request session. Check stream availability and report the video server's HTTP response when playback fails.
+
+1.0.0
+Browse the latest videos, sidebar Channels, Most Discussed, Longest, Top Rated, and Most Viewed. Search uses the site's video search.
+Lookup Info groups clickable Channels and Submitted By links. Related Media opens the site's related video list.

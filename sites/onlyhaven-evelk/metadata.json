@@ -1,0 +1,16 @@
+{
+  "managed_by": "EvelK Archive Utility",
+  "project": "onlyhaven-evelk",
+  "releases": [
+    {
+      "version": "1.0.8",
+      "file": "onlyhaven-evelk-1.0.8.zip",
+      "sha256": "aeea6423c03446a1cef7a721b876eafa9e664cdc5268731538b2627c02218246",
+      "original_filename": "custom-onlyhaven-evelk-1.0.8.zip",
+      "title": "OnlyHaven",
+      "author": "EvelK"
+    }
+  ],
+  "latest": "1.0.8",
+  "title": "OnlyHaven"
+}

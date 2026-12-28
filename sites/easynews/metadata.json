@@ -1,0 +1,16 @@
+{
+  "managed_by": "EvelK Archive Utility",
+  "project": "easynews",
+  "releases": [
+    {
+      "version": "1.0.10",
+      "file": "easynews-1.0.10.zip",
+      "sha256": "01fb9c326d93a769f5198bf85f603e6825ce10f9f3c02dc31cecfa55bf08aa9d",
+      "original_filename": "custom-easynews-evelk-1.0.10.zip",
+      "title": "Easynews",
+      "author": "EvelK"
+    }
+  ],
+  "latest": "1.0.10",
+  "title": "Easynews"
+}

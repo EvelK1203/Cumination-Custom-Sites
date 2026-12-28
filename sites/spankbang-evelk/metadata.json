@@ -1,0 +1,16 @@
+{
+  "managed_by": "EvelK Archive Utility",
+  "project": "spankbang-evelk",
+  "releases": [
+    {
+      "version": "1.2.17",
+      "file": "spankbang-evelk-1.2.17.zip",
+      "sha256": "84aff8aff9d968e5fd6ca6f7acc5d2e8774eb81018f7d1c27aa62375fcac54f7",
+      "original_filename": "custom-spankbang-evelk-1.2.17.zip",
+      "title": "SpankBang",
+      "author": "EvelK"
+    }
+  ],
+  "latest": "1.2.17",
+  "title": "SpankBang"
+}

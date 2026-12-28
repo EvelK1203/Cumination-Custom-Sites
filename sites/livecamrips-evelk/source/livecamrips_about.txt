@@ -1,0 +1,81 @@
+LiveCamRips custom site by EvelK - version 1.0.4
+https://livecamrips.to/index.php
+
+Install this ZIP using CuMination's Custom Sites installer.
+
+Main menu: Latest, Models, Search, Tags, Toggle Filters, Categories, Websites.
+The front-page videos are also listed below the menus.
+Followed and Liked are omitted because they require an account.
+
+Models opens Featured, # (nonalphabetic names), and A-Z. Each selection loads
+one page of models, using the website's Next Page links. Opening a model lists
+its recordings with the same pagination.
+
+Categories, Websites, and Tags come from their corresponding filter panels.
+Toggle Filters shows or hides the Categories and Websites menus for the current
+Kodi session. Filters start visible. Tags remains available.
+
+Search submits the website's public Search Model form with a fresh session
+token, using CuMination's existing cookie handling. No login is needed.
+
+Video entries include model, website, recording date, thumbnail, and duration.
+Duration display follows CuMination's duration setting.
+Right-click a video for:
+  Lookup Info - model, website, category when present in the listing, and the
+                video's own tags in one selector. Selecting an entry browses it.
+  Related Videos - recommendations plus a From <model> option.
+
+Playback detects ordinary, lazy-loaded, script-defined, and inline embedded
+players, and uses CuMination's ResolveURL integration. Bare Vidara links are
+normalized to the resolver's embed route. If Vidara resolution fails, a fresh
+JSON request to the player's API retrieves the stream with its required headers.
+UPNS embeds (videosh.upns.live) use their fragment file IDs to request fresh
+video metadata. Player options such as &ua=1 are excluded from the file ID.
+Encrypted responses use ResolveURL's installed AES library and the public
+KinoGer player protocol. Streams include the host's Origin and Referer headers.
+Other failed hosts use one fresh HTML5 or packed-player fallback.
+Signed paths and existing stream headers are preserved. No advertising scripts
+are executed. Keep ResolveURL updated for UQLoad.
+This version records video IDs, host names, and resolution stages in the Kodi
+log to identify remaining unsupported or unavailable videos.
+The site's original 512 x 512 PNG logo is embedded in the module and restored
+to a new local artwork path. Existing LiveCamRips site shortcuts are refreshed
+automatically, including shortcuts retained from older versions. Video
+thumbnails and the installer's original image metadata are preserved.
+Restart Kodi after replacing the custom site to reload its menus and artwork.
+Network requests use
+CuMination's existing transport and cookie handling, including its installed
+Fire TV fixes. No new SSL handler or browser dependency is added.
+No saved stream URLs, browser session tokens, or account data are included.
+
+Validation: navigation, 16 homepage videos, 16 model entries, 16 related videos,
+pagination, filters, video metadata, search form handling, and the embedded
+UQLoad player were checked against the supplied captured pages. Live browsing
+and playback in Kodi could not be tested from this environment because the
+website returns Site Unavailable here.
+
+Playback checks also cover the saved packed UQLoad player, lazy iframe
+loading, alternate embeds, preserved headers, fallback success/failure,
+cancellation, and diagnostic logging. The latest supplied Kodi log identifies
+bare Vidara links as unsupported and shows UQLoad resolving successfully.
+Vidara's current player request and live API are checked for the failed files.
+Video 16080788 resolves to an HLS manifest that returns HTTP 200. Video 16063625
+returns a stream URL, but the host responds HTTP 404 for its manifest across
+the advertised formats and mirror. That file's availability depends on the host.
+The user has confirmed playback for available videos in Kodi.
+
+1.0.3 addresses the four unsupported UPNS links in the latest Kodi log.
+The API provides streams for videos 15005719, 15005209, and 14975217, and their
+HLS playlists and initial video segment access were verified. Video 15003435
+returns HTTP 404 with "Video not found or deleted"; this error is handled
+without the older core's uninitialized-response failure.
+Existing Vidara, UQLoad, and other resolved-host playback and the JPEG logo
+are retained. The resolver contains no fixed video IDs, saved stream URLs,
+or captured API responses.
+
+1.0.4 fixes artwork only; playback functions are unchanged from 1.0.3.
+Replacement installation, local PNG decoding, the complete site list, Latest,
+and retained main-menu shortcut artwork are checked against CuMination's
+actual installer and list-loading code. Missing or corrupt local logo copies
+are restored from the module. Choose Keep favorites when replacing the site,
+then restart Kodi so its saved shortcuts can use the new artwork path.

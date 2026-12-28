@@ -1,0 +1,101 @@
+XVideos RED (Acct + Cookie Req.) custom site for CuMination
+
+Version 1.1.7
+Author: EvelK
+
+CHANGES IN 1.1.7
+
+- Rename the site to XVideos RED (Acct + Cookie Req.).
+- Display the entire site name in red.
+
+CHANGES IN 1.1.6
+
+- Cache parsed front-page results for five minutes. Returning to the main menu
+  or entering the site again during that period avoids reloading the homepage
+  and feed. The category menu can reuse the cached category names too.
+- Add Refresh videos to the main menu for an immediate fresh load.
+- Parse each page once and reuse its HTML tree and configuration during the
+  current invocation. Memory reuse is limited to two recent pages.
+- Request gzip/deflate compression for page and feed responses.
+- Reuse the final page returned by a native preference switch when its route,
+  orientation, country, and authentication are confirmed, avoiding an extra GET.
+- Clear home results when orientation, country, feed selection, or an explicitly
+  imported session changes. Automatic same-site cookie updates preserve a valid
+  snapshot without extending its original expiry. Detected session expiry and
+  rejected feed responses clear the snapshot.
+- Preserve the listing, thumbnail, orientation, Best Videos, and Related Videos
+  fixes, red site label, existing PNG logo, and saved browser session.
+
+PERFORMANCE
+
+The first load, a manual refresh, or a load after five minutes still contacts
+the website. Recent returns and re-entry reuse the parsed video list on disk;
+Kodi continues to manage image loading. Playback resolves a fresh authenticated
+video page each time. The home cache contains browsing metadata and a session
+digest, with no cookie values, raw account configuration, or playback streams.
+
+FEATURES
+
+- Front-page videos load from the site's asynchronous Custom Homepage feed.
+- Both legacy and current video-card layouts are supported.
+- Best Videos has separate year and month filters using published site dates.
+  The initial month is September 2026, as requested.
+- Categories retains the existing directory behavior.
+- Tags has All Tags, 0-9, and A-Z menus.
+- Channels has Straight/Gay/Trans, RED/Free, and Recommended/New filters.
+- Pornstars has models by location, model type, and ranking filters.
+- Global orientation defaults to Straight. Country defaults to Canada.
+  These use the site's own browsing preferences and persist in Kodi.
+- Video Lookup Info includes the Studio, Performers, Tags, and Categories
+  when the source page provides them. Profile links load the native video tab.
+- Feed, monthly, channel, model, and profile-video pagination is supported.
+- Related Videos opens its directory in the active Kodi container.
+- The custom-site label is red. The existing cross-platform PNG logo is retained.
+- Imported Netscape cookie files may include #HttpOnly_ records.
+
+INSTALL / UPDATE
+
+CuMination -> Settings -> Custom Sites -> Install Custom Site
+
+Select custom-xvideos-red-evelk-1.1.7.zip to update EvelK's XVideos Red provider.
+The author and package identity are unchanged. The existing browser-session
+file is preserved, so a valid session does not need to be imported again.
+
+LOGIN / COOKIE IMPORT
+
+Sign in to https://www.xvideos.red/ in your browser with an active subscription.
+Export that site's cookies with Firefox's cookies.txt extension, or copy the
+complete Cookie request-header value. In this provider use Import session from
+file, Import/replace session from file, or Set/Replace browser session.
+
+Accepted formats:
+- Netscape cookies.txt, including HttpOnly cookies.
+- A plain-text file containing one raw Cookie header value.
+- A plain-text line starting with Cookie: followed by the header value.
+
+For Fire TV, transfer the text file to a location visible to Kodi and use the
+file-import option. Kodi stores the session in CuMination's local profile;
+the transfer file can then be deleted. The session cookie acts like a password.
+Do not share it, upload it, include it in logs, or put it in an installation ZIP.
+If the session expires or the website signs out, export and import a new file.
+This version continues to use CuMination's standard User-Agent.
+
+VALIDATION
+
+Offline tests verify two page/feed requests on the initial homepage load and
+zero on a cached return, including a fresh provider import. Cache expiry, manual
+refresh, preference changes, session replacement/clearing, automatic cookie
+rotation, invalid cache files, and fresh playback resolution are checked.
+The saved homepage extraction uses one HTML parser pass instead of four.
+
+Reference-page, Related Videos navigation, metadata-card artwork, tag/orientation,
+captured Best page, homepage feed, profile-tab, cookie, and compression checks
+pass. The stream resolver, playback method, and media headers remain unchanged.
+No account data, saved page configuration, or imported session enters the ZIP.
+Live device timing and navigation still need confirmation in Kodi.
+
+COMPATIBILITY
+
+Kodi 19+ / Python 3; CuMination 1.1.200 or newer; Windows and Fire TV.
+Uses Python's standard library and the existing CuMination interfaces.
+All authentication and subscription access remain controlled by the website.

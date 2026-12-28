@@ -1,0 +1,38 @@
+JAVPog custom site for CuMination.
+Version 1.0.3 - Author: EvelK
+
+1.0.3: hide Stream PO/MaxStream from the chooser while embedding is disabled.
+List streaming options first and Rapidgator debrid options last.
+
+1.0.2: add Rapidgator download links to the hoster chooser, decode JAVPog's
+download redirects, and enable ResolveURL's debrid resolvers for that choice.
+Remove the poster query before resolving DS so it is not filtered as an image.
+Read Stream SB's current packed HLS configuration with player Referer headers.
+Show a clear message when Stream PO's hoster reports embeds disabled.
+
+1.0.1: white site/navigation/context labels. Convert the encoded searcho display
+parameters dd/cd into reversed dr/cr hoster lookups before following redirects.
+Keep the selected player's iframe fallback and log the hoster handoff for diagnosis.
+
+Entry: the site's front-page videos, with the seven navigation folders above them.
+Folders: JAV, FC2, Uncensored, Actress, Tags, Labels, Search.
+Pagination: follows the site's Next Page links, including the actress index.
+Lookup Info: categories, tags, and actresses for the selected video in one chooser.
+Playback: choose a stream hoster or Rapidgator (debrid), then resolve only that
+source. Rapidgator uses the debrid account configured in ResolveURL. Handles
+Base64 player configurations, encoded JAVPog searcho hoster
+lookups, and HTTP redirects without guessing the current hoster domain.
+Cancelling the hoster chooser cancels playback.
+Artwork: bundled PNG rasterization of the site's text wordmark, using its saved
+Open Sans font, light lettering, and dark header background. No remote-logo or
+SVG decoding requirement. Online thumbnails carry Referer and User-Agent headers.
+
+Install through CuMination's custom-site ZIP importer, not Kodi's add-on importer.
+Requires CuMination and its normal ResolveURL/ResolveURL XXX dependencies.
+Kodi 19 or later (Python 3), including Windows, Linux, macOS, Android, and Fire TV.
+
+Validation: checked against the five saved JAVPog pages supplied for this request.
+Navigation, source extraction, cancellation, wrapper traversal, debrid handoff,
+and package import are checked locally. Stream SB's live master and media HLS
+playlists loaded successfully. Live Kodi playback and the user's debrid account
+could not be verified here; hoster availability depends on the external providers.

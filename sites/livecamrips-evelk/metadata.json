@@ -1,0 +1,16 @@
+{
+  "managed_by": "EvelK Archive Utility",
+  "project": "livecamrips-evelk",
+  "releases": [
+    {
+      "version": "1.0.4",
+      "file": "livecamrips-evelk-1.0.4.zip",
+      "sha256": "01f19c989319b464157854d1ff65479e40a89b403803c4fc8e311796c52160c4",
+      "original_filename": "custom-livecamrips-evelk-1.0.4.zip",
+      "title": "LiveCamRips",
+      "author": "EvelK"
+    }
+  ],
+  "latest": "1.0.4",
+  "title": "LiveCamRips"
+}

@@ -1,0 +1,16 @@
+{
+  "managed_by": "EvelK Archive Utility",
+  "project": "ultrathots",
+  "releases": [
+    {
+      "version": "1.0.3",
+      "file": "ultrathots-1.0.3.zip",
+      "sha256": "bbbdea83d313e53d24f31b434af354aea450782268cc786bfe92d2dba8b26616",
+      "original_filename": "custom-ultrathots-evelk-1.0.3.zip",
+      "title": "Ultrathots",
+      "author": "EvelK"
+    }
+  ],
+  "latest": "1.0.3",
+  "title": "Ultrathots"
+}

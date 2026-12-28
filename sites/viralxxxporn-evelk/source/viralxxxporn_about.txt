@@ -1,0 +1,69 @@
+ViralXXXPorn - CuMination custom site
+Version 1.0.3
+Author: EvelK
+Website: https://viralxxxporn.com/
+
+Import this ZIP using CuMination's Custom Sites installer, then restart Kodi.
+This is a custom-site package, not a separate Kodi add-on.
+
+On entry, Categories, Pornstars, Playlists and Search appear above the videos
+from https://viralxxxporn.com/latest-updates/.
+Video pages, categories, models and playlists use the site's public URLs.
+Next Page follows regular links or advertised KVS AJAX/load-more controls.
+Separate recommendations, sidebar links and album pagination are excluded.
+Available thumbnails, durations and quality labels use normal CuMination
+formatting. The site title uses white text.
+
+Right-click a video on Windows or long-press it on Fire TV and choose
+Lookup Info. Models, Categories and Tags for that video appear together in
+one selector. Selecting an entry opens its video listing.
+
+Playback retrieves sources afresh, supports the installed KVS decoder,
+HTML5 MP4/HLS/WebM sources, quality selection and supported external embeds.
+Requests first use CuMination's installed networking and cookie handling.
+If that page loader fails (including the reported UnboundLocalError), one
+fresh request is made using CuMination's installed requests dependency,
+with its cookies and saved browser User-Agent when available. HTTPS
+certificate checks remain enabled. No empty response is accepted as content.
+No additional Python packages or Windows-specific paths are required.
+
+Version 1.0.2: The supplied log confirms thumbnail URLs are extracted, and
+the saved page confirms the CDN serves WebP images under .jpg URLs. Kodi 21
+can select the wrong decoder for those URLs. All video, category, model and
+playlist artwork now downloads to a dedicated local cache, with extensions
+selected from the actual WebP/JPEG/PNG/GIF bytes. Completed files are published
+only after validation and atomic writing. Downloads run in a bounded pool,
+reuse the site's cookies and browser identity, and enforce size/time limits.
+The first visit downloads missing artwork; later visits reuse cached files.
+Images expire after seven days. Only this custom site's cache is maintained;
+Kodi's global thumbnails and texture database are untouched.
+The site's data-webp attribute is now preferred for original image URLs.
+
+ARTWORK AND VALIDATION LIMITS
+Direct website/CDN requests returned Site Unavailable in the build environment.
+Version 1.0.1's listing fixes were confirmed by the user. Version 1.0.2 is
+checked against the supplied Latest Updates HTML and all 20 associated saved
+WebP thumbnails, in addition to representative metadata and playback fixtures.
+The user confirmed thumbnails work with version 1.0.2. Live playback and
+Fire TV device display remain unverified in the build environment.
+
+Version 1.0.3: The supplied ViralXXXPorn logo is bundled unchanged as a
+262 x 36, noninterlaced, 8-bit RGBA PNG. Its original colours, dimensions
+and pixels are preserved. The same file format works with Kodi on Windows,
+Android and Fire TV. Remote logo retrieval is disabled so the supplied
+artwork remains in use. Installation and encoded PNG properties are checked;
+display on a physical Fire TV device has not been tested here.
+
+Version 1.0.1 changes: content scopes must contain actual matching entries,
+so sorting-only and empty companion blocks cannot hide categories, playlists
+or tag results. Card extraction includes sibling thumbnails, responsive
+picture/srcset images, extra lazy-loading fields and CSS backgrounds.
+Artwork headers use a site-root Referer, correctly percent-encoded spaces
+and applicable cookies. Listing/request counts are logged for diagnosis.
+
+Validated against CuMination's public CustomSite, URL_Dispatcher, installer
+and player APIs. All 22 checks passed, including the actual saved-page
+thumbnail URLs, format detection, complete local files, cache reuse, and
+rejection of error pages and incomplete images.
+
+License: GPL-3.0-or-later.

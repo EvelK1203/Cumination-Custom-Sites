@@ -1,0 +1,7 @@
+Internet Chicks
+Custom site by EvelK
+
+1.0.0
+Browse the latest posts, Trending by Today, Week or Month, Actresses, Categories, and Search.
+Video context menus offer Lookup Info, Related Porn Videos, and Recent Videos.
+Playback uses the selected video host through the installed ResolveURL.

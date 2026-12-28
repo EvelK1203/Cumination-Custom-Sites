@@ -1,0 +1,10 @@
+{
+  "name": "livecamrips_evelk",
+  "module_name": "livecamrips_evelk.py",
+  "author": "EvelK",
+  "version": "1.0.4",
+  "title": "LiveCamRips",
+  "url": "https://livecamrips.to/index.php",
+  "about": "livecamrips_about.txt",
+  "image": "livecamrips.jpg"
+}

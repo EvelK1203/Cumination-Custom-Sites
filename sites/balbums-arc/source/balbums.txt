@@ -1,0 +1,66 @@
+Bunkr Albums custom site for CuMination.
+
+Features: latest albums on the main screen (100 per page by default), album
+search, video-only album listings, thumbnails, file sizes, and direct Bunkr
+playback using the host's current short-lived CDN signing flow.
+
+Right-click an album to change search results per page (20, 40, 60, 100) or
+sort (latest/oldest), and the album view (advanced/paginated) or file sort
+(date/name/size). The choices persist in the CuMination profile. Right-click
+a video inside an album to change its view and sort as well. Advanced View
+tries the site's advanced URL first; if its contents require browser scripts,
+the provider combines up to ten regular pages into each Kodi listing.
+
+1.2.1 - Optional browser cookies and Bunkr logo
+Cookie login is optional. Browser cookies are Off by default, including after
+upgrading from 1.2.0. When the site has no CAPTCHA, browse without importing a
+session. The public index is fetched fresh so a cached checkpoint cannot keep
+blocking access after protection is removed.
+
+Under Browser Access / Login, the first option enables or disables browser
+cookies. Disabling keeps the saved session; it can be enabled again without
+reimporting. A successful new import enables cookies automatically. Testing a
+saved session does not change this setting. When cookies are enabled, the
+saved User-Agent and cookies are used together and errors are reported without
+an anonymous fallback. Turn cookies Off to browse without that session.
+
+The supplied Bunkr SVG logo is converted to a standard 512 x 512, 8-bit RGBA,
+non-interlaced PNG. Its proportions, colours and transparency are preserved.
+The ordinary custom-site installer loads the bundled bunkr.png through the
+metadata image field; no SVG loader or runtime image generation is required.
+
+1.2.0 - Browser Access / Login
+Complete the Sentinel CAPTCHA at https://balbums.st/ in a browser, then export
+that site's cookies and record the matching browser User-Agent. Import them
+from the main menu's Browser Access / Login entry or Search's context menu.
+
+Accepted cookie formats: Netscape TXT, JSON cookie list, combined JSON with
+"userAgent" and "cookies", or a pasted Cookie request header. A combined TXT
+may include a comment line "# User-Agent: <complete browser User-Agent>".
+If the User-Agent is not included, paste it or select a separate TXT file.
+On Fire TV, copy the export files to local storage and use the file picker.
+The built-in help describes how to read headers in Firefox Network tools.
+
+Both cookies and User-Agent are required when using a browser session.
+Import validates the album index
+before saving, and failure or cancellation preserves the previous session.
+The menu can retest or clear the saved session. A broken or expired imported
+session reports an error instead of falling back to anonymous browsing.
+
+Browser-session requests bypass CuMination's GET cache and FlareSolverr. The
+cookies keep their expiry, domain, path, Secure and HttpOnly flags and are
+limited to HTTPS on balbums.st; they are never sent to a Bunkr/CDN host.
+The session is stored separately in the CuMination profile, not in the ZIP.
+Do not share exported session files, cookies or session tokens in support logs.
+
+Keep browser and Kodi on the same public IP / VPN exit for the first test.
+Sentinel may still reject a transferred session or require a fresh CAPTCHA
+when the cookie expires. The user confirmed that the combined cookie and
+User-Agent file successfully restored browsing after Sentinel verification.
+
+1.1.2: Recognizes the Sentinel checkpoint. The Windows prompt can open the
+affected page in the default browser; Fire TV shows the browser address.
+
+Built for CuMination 1.1.200+ on Kodi 19+ / Python 3.
+This provider does not host or distribute media and is not affiliated with
+Bunkr, Bunkr Album Archive, or the CuMination project.

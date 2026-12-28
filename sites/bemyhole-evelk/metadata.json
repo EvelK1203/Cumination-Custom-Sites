@@ -1,0 +1,16 @@
+{
+  "managed_by": "EvelK Archive Utility",
+  "project": "bemyhole-evelk",
+  "releases": [
+    {
+      "version": "1.0.1",
+      "file": "bemyhole-evelk-1.0.1.zip",
+      "sha256": "94decff07210eba000b74caac77dd185ff4bb976c4fa420d816cc4fa5bd7f9d4",
+      "original_filename": "custom-bemyhole-evelk-1.0.1.zip",
+      "title": "BeMyHole",
+      "author": "EvelK"
+    }
+  ],
+  "latest": "1.0.1",
+  "title": "BeMyHole"
+}

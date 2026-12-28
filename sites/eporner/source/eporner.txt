@@ -1,0 +1,301 @@
+Eporner - EvelK
+Version 1.1.9 - 14 November 2026
+
+Changes in 1.1.9
+- Start playback with CuMination's public Eporner resolver, even when the
+  custom site is signed in. The site page and MP4 request use CuMination's
+  normal HTTP helper and the same request fields as the built-in site.
+- Pass the selected public MP4 directly to Kodi without a connection check.
+  The Fire TV log showed 1.1.8 stopping at this check before Kodi opened the
+  video. The built-in site opened other videos directly on the same device.
+- Keep account browsing signed in. When there is no public MP4, the custom
+  site can still resolve playback with the saved account and try its existing
+  fallback sources.
+- Compare the requests and media handoff against the built-in implementation
+  in offline tests. Live playback of the affected video still needs testing.
+
+Changes in 1.1.8
+- Handle null video API responses during playback recovery. The Fire TV log
+  showed a null MP4 fallback response causing a Python exception before any
+  alternate stream could be tried.
+- Retain the DASH manifests supplied with the original video response. When
+  the MP4 attempts fail, check DASH first if InputStream Adaptive is enabled,
+  then try HLS. Kodi selects the quality for the adaptive stream.
+- Log when the API supplies no alternate manifest. Video playback still
+  requires a source reachable from the device. Live Fire TV recovery needs
+  verification.
+
+Changes in 1.1.7
+- The Fire TV log showed MP4 connection failures before Kodi started playback.
+  The fallback MP4 request usually returned the same media server.
+- If both MP4 checks fail, request HLS from Eporner using the current session.
+  Check the supplied HLS playlist and its alternate URL when available.
+- Kodi's built-in player handles HLS with automatic quality. An account's
+  saved User-Agent follows the stream. Account cookies stay on the site.
+- Verified the recovery flow offline. The supplied log is from version 1.1.6,
+  so live recovery on the affected Fire TV still needs testing.
+
+Changes in 1.1.6
+- Profile > Playlist Subs opens the Playlist subscriptions section of
+  Eporner's account Subscriptions page.
+- Next Page follows the section's own links. Jump to page sets the same
+  account query parameter, so playlists beyond the first page are accessible.
+- Each row opens its playlist and shows its video count when available.
+
+Changes in 1.1.5
+- The Fire TV log showed intermittent connection failures to Eporner's MP4
+  servers. The same video opened later on the same server.
+- Check the selected MP4 with a small byte-range request through Kodi before
+  playback. If the check fails, ask Eporner's video API for its fallback
+  source once using the same video and session. The test checks the MP4
+  header and closes the request before playback starts.
+- Prefer the selected quality on the fallback response. If that quality is
+  unavailable, use the closest available quality at or below it, or the
+  lowest available quality if all are higher.
+- Show a connection message when neither source opens. The extra request
+  can add a short pause at startup. Live Windows and Fire TV testing is pending.
+
+Changes in 1.1.4
+- Fixed the signed-in playback token parser. Logged-in pages define an
+  EP.user.hash in the shared page header before EP.video.player.hash. The
+  optional player prefix let the parser select the account hash instead of
+  the video's hash, producing an invalid request and the na.mp4 notice.
+- Require the exact EP.video.player.vid and EP.video.player.hash assignments.
+  Account hashes, unrelated hash/vid variables and unqualified lookalikes
+  cannot be used to construct the video API request.
+- Reproduced the error in the 1.1.3 parser by adding the captured account
+  header structure to a supplied video capture. Confirmed CuMination's
+  existing resolver selects the video's token for that same page.
+- Added realistic account-hash fields to the signed-in HTTP fixtures and
+  validate the API request token against the video, for native login and
+  imported sessions. Actual account hash values are not logged or packaged.
+- Retained the session, Profile, favourites, subscriptions, public resolver,
+  quality selection and warning-clip protection. Live signed-in playback
+  still requires device verification.
+
+Changes in 1.1.3
+- Corrected the signed-in playback request after the user confirmed logging
+  out restores playback. The authenticated path was still using embed=true
+  and omitting the video-page Referer. Eporner's own page supplies embed=false
+  to its video API for the on-site player.
+- Signed-in playback now reads EP.video.player.embed from the fresh page and
+  uses the native player URL as the API Referer. A missing embed flag defaults
+  to the on-site player; external or insecure player URLs are ignored.
+- Use normal HTML Accept headers for the signed-in video page and */* for
+  its player XHR, retaining the same cookie jar and exact saved User-Agent.
+- Account menus, favourites and subscriptions remain signed in. No logout,
+  credential reset, anonymous retry or solver fallback is performed.
+- Public playback retains the built-in-compatible request path verified in
+  1.1.2. The warning-clip guard and safe quality selection remain in place.
+- Added concise playback-stage logging available with normal Kodi logging,
+  including a warning-only API response. Logs exclude credentials, cookies,
+  raw page data and signed media URLs.
+- Checked native-player request fields against the supplied HTML/JavaScript
+  and intercepted signed-in HTTP flows. Live device verification is pending.
+
+Changes in 1.1.2
+- The supplied Kodi log shows the custom resolver opening Eporner's na.mp4
+  warning clip, while the built-in site opens actual CDN video URLs. The
+  1.1.1 number-parsing change handled a symptom of that response.
+- Aligned public playback requests with the current built-in Eporner resolver:
+  the page and video API use the same standard request headers, no forced
+  Referer, and supportedFormats=dash,mp4. Public media URLs are passed directly
+  to Kodi as in the built-in resolver. Both page/API fetches remain fresh.
+- Retained the isolated authenticated request path when a session is present.
+  Page/API requests keep the saved cookies and exact User-Agent; playback
+  keeps that User-Agent without forwarding account cookies to media hosts.
+- Reject Eporner's na.mp4 warning source before quality selection, including
+  a warning source mixed with genuine video sources. A warning-only response
+  gives a clear notification instead of playing the replacement clip.
+- Retained the safe quality handling introduced in 1.1.1. Request parity and
+  warning rejection are checked offline; live Windows/Fire TV playback has
+  not been verified here.
+
+Changes in 1.1.1
+- Fixed playback quality selection raising "invalid literal for int() with
+  base 10: ''". The original helper assumes both a valid numeric quality
+  setting and a numeric resolution in every source label.
+- Safely handle Auto, blank and MP4 labels, and a missing or invalid saved
+  quality setting. Invalid settings open the normal quality picker.
+- Retained CuMination's maximum-quality choices (4K, 1080p, 720p, 576p) and
+  Ask behaviour. Prefer the highest available resolution within the limit;
+  use the lowest available resolution if every known source exceeds it.
+- Preserve 1080p60/4K source labels, and allow an unlabelled-only MP4 response
+  to play. Cancelling the picker closes progress without starting playback.
+- Reproduced the reported exception with CuMination's actual quality helper
+  and checked the replacement through fresh-page/token playback fixtures.
+  Windows and Fire TV playback still require device testing.
+
+Changes in 1.1.0
+- Added Browser Access / Login as a normal top-level entry and as a Search
+  context shortcut. Log in using an Eporner username/password, or import an
+  already signed-in browser session from TXT/JSON or pasted Cookie + User-Agent.
+- Added Profile when the signed-in session is valid, containing exactly:
+  Liked, Playlist Subs, User Subs and Favourites. No other account sections.
+- Profile links use the actual signed-in username, not a fixed account name.
+- Playlist Subs uses the account's /playlists/ page as requested. User Subs
+  isolates the user-subscriptions section and excludes playlist subscriptions.
+- Added Add to Favourites and Subscribe/Unsubscribe from Uploader inside the
+  existing single stacked Lookup Info window. These actions update Eporner's
+  account rather than CuMination's separate local favourites.
+- Added playlist subscription controls inside playlists and a Subscribe to
+  Playlist context menu on playlist listings. The playlist owner's profile
+  can also be subscribed to through its Uploader link or public profile.
+- Account actions read the page's real numeric IDs, use Eporner's native
+  /manage-list/ and /manage-subscribe/ actions, and send the current CSRF token.
+- Saved sessions are checked before private pages and account changes. Expired
+  sessions cannot fall back to unrelated public video results or account writes.
+- Passwords are entered in Kodi, used only for login and are not saved. The
+  verified cookies and exact User-Agent are stored for subsequent sessions.
+- Login and imported sessions use an isolated authenticated request path;
+  private pages bypass the public page cache. Account switching cannot display
+  another user's cached Profile links or private listings.
+- Cookie domain/path/secure/expiry metadata is retained. Account cookies are
+  limited to matching HTTPS requests; authenticated redirects stay on Eporner.
+  Playback uses the same User-Agent without copying account cookies into
+  Kodi's media redirect headers.
+- Failed/cancelled logins and browser imports preserve the prior saved session.
+  Logout removes this custom site's saved session without logging out browsers.
+
+Login instructions
+1. Open Browser Access / Login, then Log in with Username / Password.
+2. After login is verified, return to the main page and open Profile.
+3. For browser-session import, use the Cookie and User-Agent from the same
+   browser session. A Netscape file can include a line such as:
+   # User-Agent: your exact browser User-Agent
+   JSON may contain {"user_agent":"...", "cookies":[...]}.
+4. Use Validate Session or log in again if the website expires the session.
+   If the website asks for browser verification, finish it in your browser
+   and import the resulting signed-in session.
+
+1.1 validation
+- Account flows checked offline against the five newly supplied page captures
+  and their actual login, CSRF, favourites and subscription JavaScript.
+- Cookie delivery, native login fields, CSRF headers, favourites writes,
+  user/playlist subscribe and unsubscribe, failure handling, expiry, account
+  switching and private-cache exclusion are covered with intercepted HTTP
+  responses. No real account writes were performed by these tests.
+- Live login, account changes and new Windows/Fire TV device testing are still
+  required. The 1.0 public browsing features reported stable by the user remain.
+
+Changes in 1.0.3
+- Fixed Uploaded By being blank on community-uploaded videos. Read the
+  video's vit-uploader badge alongside the existing channel uploader support.
+- Added a fallback to the Author profile link inside the video description
+  when no uploader is otherwise supplied. Related-video uploaders and comment
+  authors are excluded from that fallback.
+- Verified Frank_Thomas is listed once and its selectable lookup entry opens
+  the correct profile using the newly supplied page capture.
+
+Changes in 1.0.2
+- Fixed CuMination's Alphabetical saved-keyword search failing with
+  "mode utils.alphabeticalSearch requested argument url but it was not provided."
+- Supply a non-empty base URL to the standard video and playlist search
+  menus. It is retained through the alphabet, letter and saved-keyword links.
+- Verified the full menu-to-letter-to-keyword route using CuMination's actual
+  searchDir, alphabeticalSearch and URL dispatcher with a keyword database.
+
+Changes in 1.0.1 - 30 October 2026
+- Removed Production from playlists, channels, pornstars, uploader profiles,
+  and the corresponding search-result types. It remains available on the
+  main page, category pages and video searches, with the saved choice intact.
+- Prevented Production URL modifiers from being added to those unsupported
+  sections, including links saved by version 1.0.0 and Next Page links.
+- Added an Uploader link above a playlist's videos. It opens the uploader's
+  public profile with its native playlist, shared-list and favourites links
+  where supplied, plus public recent activity.
+- Replaced GET-query video searches with Eporner's actual POST search form.
+  Live hidden form fields, including CSRF fields where supplied, are retained.
+- Read the returned tag URL and its generated identifier from the result page.
+  A failed search cannot silently display general front-page videos.
+- Search submission and the form fetch bypass both page caches. Fresh page
+  requests also bypass CuMination's outer getHtml cache.
+- Added checks against the supplied Indians, Sary, playlist and profile pages.
+
+Rework of the existing CuMination Eporner site, packaged as an independent
+custom site. Author: EvelK. Site title: white.
+
+Main page
+- Videos appear immediately on entry.
+- Sort: Newest, Best, Top Rated, Most Viewed.
+- Production: All, Professional, Homemade. Saved between visits and applied
+  to the main video listings, categories and video search results only.
+- Categories, Pornstars, Channels, Playlists and Search.
+- Pornstars A-Z picker.
+- Playlists: Top Rated, Most Recent, Most Viewed; separate playlist search.
+
+Search
+- Videos (default), Pornstars and Playlists result selector.
+- Video sorting: Most Recent, Weekly Top, Monthly Top, Most Viewed,
+  Top Rated, Longest and Shortest.
+- Tags popup with related-search tags supplied by the result page.
+- Categories popup with the result page's selectable sidebar categories;
+  selecting All clears the category. Sort/page navigation retain selection.
+- The actual site-generated tag identifier is read from the returned page.
+
+Video context menus
+- Lookup Info: Uploaded By, Categories, Tags and Pornstars in one stacked,
+  selectable popup. Select an entry to browse its videos.
+- Related Video: videos from the page's related-video section.
+- Playlists: playlists containing that video.
+
+Pagination and artwork
+- Native Next Page links and a Jump to page selector.
+- Thumbnail bytes checked for JPEG, PNG, WebP and AVIF. JPEG URLs returning
+  WebP are cached with the .webp extension. AVIF is not advertised in image
+  requests; unexpected AVIF responses trigger a JPEG-only retry.
+- Thumbnail downloads run in a bounded worker pool; cache expires after
+  eight hours. The custom site's browsing cache is short-lived.
+- Original front-page logo converted to a normal PNG. The standard custom
+  site installer and CustomSite image property handle artwork registration.
+- No logo Base64, custom artwork database writes or extra dependencies.
+
+Playback
+- Retains the original Eporner video-ID/hash-to-base36 resolver.
+- Uses CuMination's public requests and direct MP4 handoff first. Account
+  playback recovery uses fresh video and source data.
+- Respects CuMination's quality setting with safe Eporner source selection,
+  uses its standard picker when requested, and follows the built-in public
+  resolver's request headers. Signed-in recovery retains the saved User-Agent.
+
+Validation
+- Parsers and menu routing checked offline against all seven supplied HTML
+  captures from 1.0.0 and all four additional captures supplied for 1.0.1,
+  using CuMination's actual CustomSite and URL dispatcher code.
+- Installer checked against CuMination's process_custom_site_zip function.
+- Checks cover saved/cancelled filter choices, search result switching,
+  category/sort/pagination URL preservation, image signatures and MP4 setup.
+- The new search fixtures contain 66 playable Indians results and 58 playable
+  Sary results. Offline routing checks preserve their complete video order.
+- This is a test release. Live server acceptance of combined Production
+  routes (particularly Best and tag searches), actual CDN thumbnail delivery
+  and end-to-end playback still require testing in Kodi.
+- No new Windows or Fire TV device testing has been performed here.
+
+Installation
+Open CuMination's custom-site installer and select the ZIP. This is a custom
+site package, not a Kodi addon to install through Kodi's Install from ZIP.
+The built-in Eporner entry remains a separate site.
+
+Version history
+1.1.9 - Use CuMination's direct public MP4 path for signed-in and signed-out playback.
+1.1.8 - Handle empty fallback responses and use DASH when available.
+1.1.7 - Try Eporner's HLS sources when the MP4 connection checks fail.
+1.1.6 - Open the account's playlist subscriptions and follow its pagination.
+1.1.5 - Check the selected media server and request Eporner's fallback on failure.
+1.1.4 - Select only the video's playback hash; ignore the logged-in account hash.
+1.1.3 - Use Eporner's native player request when signed in; add safe stage logging.
+1.1.2 - Align playback requests with the built-in resolver; reject na.mp4 warnings.
+1.1.1 - Fix playback quality parsing for missing settings/non-resolution labels.
+1.1.0 - Login, four-section Profile, account favourites and subscriptions.
+1.0.3 - Read community uploader badges and the description's Author fallback.
+1.0.2 - Fix the standard Alphabetical saved-keyword menu in video/playlist search.
+1.0.1 - Production scope, playlist uploader profiles and POST search correction.
+1.0.0 - Initial custom-site rework, filters, search selectors, stacked lookup,
+        related videos, containing playlists, thumbnail checks and PNG logo.
+
+Credits and license
+Playback derived from the original Ultimate Whitecream/CuMination Eporner
+module, Copyright (C) 2016 Whitecream. GNU GPL version 3 or later.
+Source reference:
+https://github.com/dobbelina/repository.dobbelina/blob/master/plugin.video.cumination/resources/lib/sites/eporner.py

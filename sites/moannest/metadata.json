@@ -1,0 +1,16 @@
+{
+  "managed_by": "EvelK Archive Utility",
+  "project": "moannest",
+  "releases": [
+    {
+      "version": "1.0.1",
+      "file": "moannest-1.0.1.zip",
+      "sha256": "65f94b8bc5632ebf5b5829fbbaa9db18c138c779605780c397d5147408d71021",
+      "original_filename": "custom-moannest-evelk-1.0.1.zip",
+      "title": "Moannest",
+      "author": "EvelK"
+    }
+  ],
+  "latest": "1.0.1",
+  "title": "Moannest"
+}

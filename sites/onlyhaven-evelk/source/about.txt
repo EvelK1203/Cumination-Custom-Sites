@@ -1,0 +1,15 @@
+OnlyHaven creator browser for CuMination.
+
+Opens with Creators, Search, Recent and Random. Creator pages list videos only.
+Video length leads the title when runtime metadata is available.
+
+Change log
+1.0.0 - Added OnlyHaven, creator navigation, video filtering and playback.
+1.0.1 - Switched listings to the public JSON API to fix empty results.
+1.0.2 - Added platform and video counts to creator labels; moved length first.
+1.0.3 - Use account usernames without @ instead of localized display names.
+1.0.4 - Remove unsupported characters from labels; read video length from post media metadata.
+1.0.5 - Page through video posts without empty photo-only pages; correct video thumbnail URLs.
+1.0.6 - Restore playback by using the new cdn.cum.st media server.
+1.0.7 - Add a Tags context menu to each creator showing the complete community tag list and scores.
+1.0.8 - Make all creator tags selectable links to matching creators and preserve the tag filter through pagination.

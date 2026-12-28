@@ -1,0 +1,16 @@
+{
+  "managed_by": "EvelK Archive Utility",
+  "project": "viralthots",
+  "releases": [
+    {
+      "version": "1.0.2",
+      "file": "viralthots-1.0.2.zip",
+      "sha256": "38f2888acbd5bde0411ddf82487a5410eaa6c97f77e83793ffc4c2f900c85b3e",
+      "original_filename": "custom-viralthots-evelk-1.0.2.zip",
+      "title": "ViralThots",
+      "author": "EvelK"
+    }
+  ],
+  "latest": "1.0.2",
+  "title": "ViralThots"
+}

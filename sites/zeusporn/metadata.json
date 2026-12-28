@@ -1,0 +1,16 @@
+{
+  "managed_by": "EvelK Archive Utility",
+  "project": "zeusporn",
+  "releases": [
+    {
+      "version": "1.0.1",
+      "file": "zeusporn-1.0.1.zip",
+      "sha256": "957026acb99e05b2f2fc4f6807500fdc832413557f6f36f011123f0fc2f91f52",
+      "original_filename": "custom-zeusporn-evelk-1.0.1.zip",
+      "title": "ZeusPorn",
+      "author": "EvelK"
+    }
+  ],
+  "latest": "1.0.1",
+  "title": "ZeusPorn"
+}

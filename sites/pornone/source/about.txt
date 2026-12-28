@@ -1,0 +1,50 @@
+PornOne - Cumination custom site
+Author: EvelK
+Version: 1.1.1
+Website: https://pornone.com/
+Requires: Cumination on Kodi 19 or newer (Python 3).
+
+CHANGELOG
+
+1.1.1 - 2026-10-25
+- Removed PornOne Shorts from all video listings, including the front page and authenticated account views.
+- Kept regular videos, account features, filters, quality selection and pagination.
+
+1.1.0 - 2026-10-25
+- Added Login and Logout with an isolated saved cookie session; passwords are not saved.
+- Derive the account username and numeric ID from authenticated profile links.
+- Added account Favourites, Playlists and Subscriptions on the main menu after login.
+- Subscriptions switch between Users, Videos and Pornstars.
+- Added Add to / Remove from Favourites and Subscribe to / Unsubscribe from Uploader inside Lookup Info, with changes written to the PornOne account.
+- Revalidate sessions before account views and writes; clear expired logins and hide stale account menus.
+- Failed or cancelled login attempts preserve an existing saved session.
+- Account pages use fresh authenticated requests, with matching cookie domain, path, expiry and HTTPS restrictions.
+- Added Go to Page entries and context actions on Next Page for paginated public, catalog, search, account and related-video views.
+- Preserve orientation, sort, time range, search terms, catalog letters and account IDs during page changes.
+- Playlist video metadata is requested in batches of 25, with Next Page and Go to Page controls.
+- Retained the existing public browsing, sorting, preferred-quality selection, thumbnails and bundled PNG logo.
+
+1.0.0 - 2026-10-25
+- Reworked the existing PornOne site as an independently installable custom site.
+- Front page videos on entry, including Shorts; PornOne Cams and external ads excluded.
+- Straight, Trans and Gay front page filters.
+- Newest, Views, Rating, Favorites, Comments, Votes and Longest video sorts.
+- All Time, Last Month, Last Week and Last 24h time filters.
+- Video sort and time filters on searches and category, pornstar, channel and uploader listings.
+- Categories with an A-Z selector, including the # group.
+- Pornstars with Popular, Views, number of videos, Subscribed and Alphabetic sorts plus an A-Z selector.
+- Channels with Popular, Views, number of videos, Subscribed and Alphabetic sort controls.
+- Lookup Info in one grouped window: Uploaded By, Categories, Tags and Pornstars.
+- Separate Related Videos action with Shorts and PornOne Cams excluded, plus load-more pagination.
+- Quality options respect Cumination's preferred quality; Select Quality can override it per video.
+- Playback resolves a fresh signed stream URL and includes User-Agent, Referer and Origin headers.
+- Lazy-loaded thumbnails, pagination, duplicate removal and a bundled PNG logo.
+
+NOTES
+- Pornstars A-Z uses the site's alphabetic routes. Selecting another sort returns to that sort's unfiltered catalog, matching the website.
+- The supplied JPG, PNG and WebP samples had matching file signatures; no WebP-disguised-as-JPG files were found.
+- Version 1.1.0 passed 37 automated checks, including the previous public browsing checks and simulated login, session expiry, account writes, playlist batches, subscription views and page selection. No live account writes were made during the build.
+- The new account-page exports were empty. Populated playlist and subscription layouts were tested with simulated entries based on the site's markup and JavaScript. Live login and account operations still require Kodi verification.
+
+Based on Cumination's PornOne integration (Copyright 2015 Whitecream).
+License: GNU General Public License v3 or later.

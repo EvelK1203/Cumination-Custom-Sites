@@ -1,0 +1,51 @@
+XXBrits - Custom Site
+Author: EvelK
+Version: 1.0.1
+Website: https://www.xxbrits.com/
+
+INSTALLATION
+Cumination > Settings > Custom Sites > Install Custom Site.
+Select the original ZIP, then enable XXBrits under Custom Sites if requested.
+This ZIP is a Cumination custom site, not a standalone Kodi add-on.
+
+FEATURES
+Latest homepage videos appear immediately on entry.
+Videos: Latest, Most Viewed, Top Rated, Longest, Most Commented,
+and Most Favourited. Select the Filter row inside Videos.
+Categories, Pornstars, Search, and Next Page navigation.
+Video context menu: Lookup Info lists Models and Tags. Select a model
+or tag to open its videos.
+Video context menu: Related Porn Videos opens a separate video listing.
+Fresh player sources are resolved when a video is selected.
+Qualities that require login are excluded from the free-source choices.
+Original JPEG thumbnail URLs are preferred. Downloaded image signatures
+are checked so WebP data is never saved with a JPG extension.
+If Pillow with WebP support is available, WebP thumbnails are converted
+to JPEG; otherwise their correct .webp extension is retained for Kodi 21.
+Images are cached before their local paths are added to a listing.
+The supplied site SVG logo is included as a standard PNG for Kodi
+on Windows, Fire TV, and other platforms.
+
+VALIDATION
+Checked against the six supplied browser exports. Live streaming and
+server requests require a final check in Kodi because this build
+environment receives a Site Unavailable response from XXBrits.
+
+CHANGELOG
+1.0.1 - 2026-10-17
+Fixed repeated first-page results in category and pornstar listings.
+Pagination follows the site's actual numbered page links and preserves
+sorting and section parameters. Async requests include the browser's
+XMLHttpRequest header, and category/model pages prioritize their own
+video block over any recent-video recommendations.
+Corrected encoding of thumbnail filenames with
+non-ASCII characters, including the pound sign.
+
+1.0.0 - 2026-10-17
+Initial release: homepage videos, Videos sorting, categories, pornstars,
+search, pagination, model and tag lookup, separate related-video context menu,
+KVS playback source extraction, image-format detection, and PNG logo.
+
+LICENSE
+Provider code: GPL-3.0-or-later.
+The site logo belongs to its respective owner.

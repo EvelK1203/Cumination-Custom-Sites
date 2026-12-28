@@ -1,0 +1,10 @@
+{
+  "name": "pornone",
+  "author": "EvelK",
+  "version": "1.1.1",
+  "title": "[COLOR white]PornOne[/COLOR]",
+  "url": "https://pornone.com/",
+  "module_name": "pornone.py",
+  "image": "pornone.png",
+  "about": "about.txt"
+}

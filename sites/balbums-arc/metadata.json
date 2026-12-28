@@ -1,0 +1,16 @@
+{
+  "managed_by": "EvelK Archive Utility",
+  "project": "balbums-arc",
+  "releases": [
+    {
+      "version": "1.2.1",
+      "file": "balbums-arc-1.2.1.zip",
+      "sha256": "a3c62690c26fd5b0db5310ab90b81542cc906f62b9710bda7f15b3885374e2ac",
+      "original_filename": "custom-balbums-evelk-1.2.1.zip",
+      "title": "Bunkr Albums",
+      "author": "EvelK"
+    }
+  ],
+  "latest": "1.2.1",
+  "title": "Bunkr Albums"
+}

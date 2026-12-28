@@ -1,0 +1,10 @@
+{
+  "name": "spankbang_evelk",
+  "module_name": "spankbang_evelk.py",
+  "author": "EvelK",
+  "version": "1.2.17",
+  "title": "SpankBang",
+  "url": "https://spankbang.com/",
+  "image": "spankbang.png",
+  "about": "about.txt"
+}

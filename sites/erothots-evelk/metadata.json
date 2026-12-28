@@ -1,0 +1,16 @@
+{
+  "managed_by": "EvelK Archive Utility",
+  "project": "erothots-evelk",
+  "releases": [
+    {
+      "version": "1.0.1",
+      "file": "erothots-evelk-1.0.1.zip",
+      "sha256": "fb8b1527898b17b92089580e63b1d19a3b6c973f630f662475a4ada043d41940",
+      "original_filename": "custom-erothots-evelk-1.0.1.zip",
+      "title": "EroThots",
+      "author": "EvelK"
+    }
+  ],
+  "latest": "1.0.1",
+  "title": "EroThots"
+}

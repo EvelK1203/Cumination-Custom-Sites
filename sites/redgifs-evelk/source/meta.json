@@ -1,0 +1,10 @@
+{
+  "name": "redgifs_evelk",
+  "module_name": "redgifs_evelk.py",
+  "author": "EvelK",
+  "version": "1.0.0",
+  "title": "[COLOR white]RedGIFs[/COLOR]",
+  "url": "https://www.redgifs.com/",
+  "about": "redgifs_about.txt",
+  "image": "redgifs_logo.png"
+}
