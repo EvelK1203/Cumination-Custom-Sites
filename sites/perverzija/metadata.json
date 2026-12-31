@@ -12,5 +12,10 @@
     }
   ],
   "latest": "1.0.8",
-  "title": "Perverzija"
+  "title": "Perverzija",
+  "site_status": {
+    "state": "discontinued",
+    "reason": "Fixed in Cumination",
+    "checked": "2026-12-31"
+  }
 }

@@ -361,19 +361,6 @@
         "checked": ""
       },
       "author": "EvelK",
-      "name": "perverzija",
-      "title": "Perverzija",
-      "version": "1.0.8",
-      "sha256": "f132406dbc84be9867ba6bf88b1101aa063a8f15080bcb0a5507d13a723e1e7a",
-      "path": "sites/perverzija/releases/perverzija-1.0.8.zip"
-    },
-    {
-      "site_status": {
-        "state": "untested",
-        "reason": "",
-        "checked": ""
-      },
-      "author": "EvelK",
       "name": "pornavhd_evelk",
       "title": "PornAVHD",
       "version": "1.0.3",
@@ -706,6 +693,19 @@
       "version": "1.0.13",
       "sha256": "789462a7807f1098b2036dfcbaff502dcc3e4361df2b7918371844d81d1fd342",
       "path": "sites/javhdtoday-evelk/releases/javhdtoday-evelk-1.0.13.zip"
+    },
+    {
+      "site_status": {
+        "state": "discontinued",
+        "reason": "Fixed in Cumination",
+        "checked": "2026-12-31"
+      },
+      "author": "EvelK",
+      "name": "perverzija",
+      "title": "Perverzija",
+      "version": "1.0.8",
+      "sha256": "f132406dbc84be9867ba6bf88b1101aa063a8f15080bcb0a5507d13a723e1e7a",
+      "path": "sites/perverzija/releases/perverzija-1.0.8.zip"
     },
     {
       "site_status": {
