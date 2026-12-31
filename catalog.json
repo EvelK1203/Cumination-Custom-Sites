@@ -29,9 +29,9 @@
     },
     {
       "site_status": {
-        "state": "untested",
+        "state": "working",
         "reason": "",
-        "checked": ""
+        "checked": "2026-12-31"
       },
       "author": "EvelK",
       "name": "bdsmstreak_evelk",

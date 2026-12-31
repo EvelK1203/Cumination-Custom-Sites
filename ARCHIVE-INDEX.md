@@ -6,7 +6,7 @@
 | [aShemaleTube](sites/ashemaletube/README.md) | 1.0.2 | 1 | Untested | — | — |
 | [BaddiesOnly](sites/baddiesonly-evelk/README.md) | 1.0.0 | 1 | Untested | — | — |
 | [Bunkr Albums](sites/balbums-arc/README.md) | 1.2.1 | 1 | Untested | — | — |
-| [BDSMStreak](sites/bdsmstreak-evelk/README.md) | 1.0.0 | 1 | Untested | — | — |
+| [BDSMStreak](sites/bdsmstreak-evelk/README.md) | 1.0.0 | 1 | Working | 2026-12-31 | — |
 | [BeMyHole](sites/bemyhole-evelk/README.md) | 1.0.1 | 1 | Untested | — | — |
 | [CamHub](sites/camhub-evelk/README.md) | 1.0.2 | 1 | Untested | — | — |
 | [CamStreams](sites/camstreams-evelk/README.md) | 1.0.1 | 1 | Untested | — | — |
