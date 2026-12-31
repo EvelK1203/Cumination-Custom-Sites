@@ -76,19 +76,6 @@
         "checked": ""
       },
       "author": "EvelK",
-      "name": "camhub_evelk",
-      "title": "CamHub",
-      "version": "1.0.2",
-      "sha256": "08152642b9fc793c12b0615b13af343223095e6c932e98b08f5eeddc1588d109",
-      "path": "sites/camhub-evelk/releases/camhub-evelk-1.0.2.zip"
-    },
-    {
-      "site_status": {
-        "state": "untested",
-        "reason": "",
-        "checked": ""
-      },
-      "author": "EvelK",
       "name": "camstreams_evelk",
       "title": "CamStreams",
       "version": "1.0.1",
@@ -669,6 +656,19 @@
     }
   ],
   "unavailable": [
+    {
+      "site_status": {
+        "state": "broken",
+        "reason": "Needs Fix",
+        "checked": "2026-12-31"
+      },
+      "author": "EvelK",
+      "name": "camhub_evelk",
+      "title": "CamHub",
+      "version": "1.0.2",
+      "sha256": "08152642b9fc793c12b0615b13af343223095e6c932e98b08f5eeddc1588d109",
+      "path": "sites/camhub-evelk/releases/camhub-evelk-1.0.2.zip"
+    },
     {
       "site_status": {
         "state": "offline",

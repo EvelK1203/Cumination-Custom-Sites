@@ -12,5 +12,10 @@
     }
   ],
   "latest": "1.0.2",
-  "title": "CamHub"
+  "title": "CamHub",
+  "site_status": {
+    "state": "broken",
+    "reason": "Needs Fix",
+    "checked": "2026-12-31"
+  }
 }
