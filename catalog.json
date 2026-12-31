@@ -504,9 +504,9 @@
     },
     {
       "site_status": {
-        "state": "untested",
+        "state": "working",
         "reason": "",
-        "checked": ""
+        "checked": "2026-12-31"
       },
       "author": "EvelK",
       "name": "ultrathots",
@@ -517,9 +517,9 @@
     },
     {
       "site_status": {
-        "state": "untested",
+        "state": "working",
         "reason": "",
-        "checked": ""
+        "checked": "2026-12-31"
       },
       "author": "EvelK",
       "name": "viralthots",

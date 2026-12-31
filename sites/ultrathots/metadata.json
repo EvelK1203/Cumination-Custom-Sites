@@ -12,5 +12,10 @@
     }
   ],
   "latest": "1.0.3",
-  "title": "Ultrathots"
+  "title": "Ultrathots",
+  "site_status": {
+    "state": "working",
+    "reason": "",
+    "checked": "2026-12-31"
+  }
 }

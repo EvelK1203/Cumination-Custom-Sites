@@ -12,5 +12,10 @@
     }
   ],
   "latest": "1.0.2",
-  "title": "ViralThots"
+  "title": "ViralThots",
+  "site_status": {
+    "state": "working",
+    "reason": "",
+    "checked": "2026-12-31"
+  }
 }

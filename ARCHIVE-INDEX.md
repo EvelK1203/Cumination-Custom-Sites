@@ -48,8 +48,8 @@
 | [ThotHD](sites/thothd-evelk/README.md) | 1.0.3 | 2 | Working | 2026-12-31 | — |
 | [Thotsauce (Cookie Req.)](sites/thotsauce-evelk/README.md) | 1.0.12 | 1 | Broken | 2026-12-31 | Needs investigation |
 | [TrannyTube](sites/trannytube/README.md) | 1.0.3 | 1 | Broken | 2026-12-31 | No Listing |
-| [Ultrathots](sites/ultrathots/README.md) | 1.0.3 | 1 | Untested | — | — |
-| [ViralThots](sites/viralthots/README.md) | 1.0.2 | 1 | Untested | — | — |
+| [Ultrathots](sites/ultrathots/README.md) | 1.0.3 | 1 | Working | 2026-12-31 | — |
+| [ViralThots](sites/viralthots/README.md) | 1.0.2 | 1 | Working | 2026-12-31 | — |
 | [ViralXXXPorn](sites/viralxxxporn-evelk/README.md) | 1.0.3 | 1 | Untested | — | — |
 | [X-Fetish Tube](sites/x-fetish-tube-evelk/README.md) | 1.0.9 | 2 | Untested | — | — |
 | [X-Video Tube](sites/x-video-tube-evelk/README.md) | 1.0.13 | 1 | Untested | — | — |
