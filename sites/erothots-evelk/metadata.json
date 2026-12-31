@@ -12,5 +12,10 @@
     }
   ],
   "latest": "1.0.1",
-  "title": "EroThots"
+  "title": "EroThots",
+  "site_status": {
+    "state": "offline",
+    "reason": "",
+    "checked": "2026-12-31"
+  }
 }
