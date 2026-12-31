@@ -15,6 +15,7 @@
 | [Eporner](sites/eporner/README.md) | 1.1.9 | 1 | Untested | — | — |
 | [Erome](sites/erome-evelk/README.md) | 1.0.14 | 1 | Untested | — | — |
 | [EroProfile](sites/eroprofile-arc/README.md) | 1.0.2 | 1 | Untested | — | — |
+| [EroProfile](sites/eroprofile-evelk/README.md) | 1.0.3 | 1 | Untested | — | — |
 | [EroThots](sites/erothots-evelk/README.md) | 1.0.1 | 1 | Site offline | 2026-12-31 | — |
 | [Extreme Adult](sites/extremeadult-evelk/README.md) | 1.0.7 | 3 | Untested | — | — |
 | [Free PornFun](sites/freepornfun/README.md) | 1.0.6 | 1 | Untested | — | — |

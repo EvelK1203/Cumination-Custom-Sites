@@ -1,0 +1,11 @@
+EroProfile custom site for CuMination, by EvelK.
+
+Version 1.0.3
+- Albums with video counts and pagination.
+- Niche selector in Albums and Popular Videos, preserving section and search.
+- Separate Search Albums.
+- Eporner-style grouped Lookup Info: Uploaded By, Album, Niche.
+- Uploader opens video albums directly; private users display a message.
+- White menu text. Existing playback retained.
+
+Kodi 19+ / Python 3; CuMination custom-site support required.

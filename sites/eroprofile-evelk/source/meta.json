@@ -1,0 +1,10 @@
+{
+  "name": "eroprofile_evelk",
+  "author": "EvelK",
+  "version": "1.0.3",
+  "title": "EroProfile",
+  "url": "https://www.eroprofile.com/",
+  "module_name": "eroprofile.py",
+  "image": "eroprofile.png",
+  "about": "eroprofile.txt"
+}

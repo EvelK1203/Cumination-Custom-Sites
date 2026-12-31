@@ -1,0 +1,16 @@
+{
+  "managed_by": "EvelK Archive Utility",
+  "project": "eroprofile-evelk",
+  "releases": [
+    {
+      "version": "1.0.3",
+      "file": "eroprofile-evelk-1.0.3.zip",
+      "sha256": "4fca33f08317407c6fa3d75cbc0e2a3e5a2a72e53374effddca6c19ce20118af",
+      "original_filename": "custom-eroprofile-1.0.3.zip",
+      "title": "EroProfile",
+      "author": "EvelK"
+    }
+  ],
+  "latest": "1.0.3",
+  "title": "EroProfile"
+}
