@@ -11,7 +11,7 @@
 | [CamHub](sites/camhub-evelk/README.md) | 1.0.2 | 1 | Broken | 2026-12-31 | Needs Fix |
 | [CamStreams](sites/camstreams-evelk/README.md) | 1.0.1 | 1 | Needs optimization | 2026-12-31 | Context menu |
 | [Easynews](sites/easynews/README.md) | 1.0.10 | 1 | Working | 2026-12-31 | — |
-| [EPawg](sites/epawg-arc/README.md) | 1.1.1 | 1 | Untested | — | — |
+| [EPawg](sites/epawg-arc/README.md) | 1.1.1 | 1 | Needs optimization | 2026-12-31 | Context Menu |
 | [Eporner](sites/eporner/README.md) | 1.1.9 | 1 | Working | 2026-12-31 | — |
 | [Erome](sites/erome-evelk/README.md) | 1.0.14 | 1 | Working | 2026-12-31 | — |
 | [EroProfile](sites/eroprofile-evelk/README.md) | 1.0.4 | 2 | Working | 2026-12-31 | — |
