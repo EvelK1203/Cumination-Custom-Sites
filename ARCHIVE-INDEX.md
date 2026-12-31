@@ -22,7 +22,7 @@
 | [IamSissy](sites/iamsissy-evelk/README.md) | 1.0.2 | 1 | Needs optimization | 2026-12-31 | Context menu and constant cloudflare |
 | [Indian Kama Tube](sites/indiankamatube/README.md) | 1.0.0 | 1 | Site offline | 2026-12-31 | — |
 | [IndoPorn (Cookie Req.)](sites/indoporn/README.md) | 1.0.5 | 1 | Broken | 2026-12-31 | — |
-| [Internet Chicks](sites/internetchicks/README.md) | 1.0.0 | 1 | Untested | — | — |
+| [Internet Chicks](sites/internetchicks/README.md) | 1.0.0 | 1 | Working | 2026-12-31 | — |
 | [JAVEnglish](sites/javenglish-evelk/README.md) | 1.0.2 | 1 | Needs optimization | 2026-12-31 | Front page change, context menu, kodi site colour |
 | [JavHD Porn (Custom)](sites/javhdporn-evelk/README.md) | 1.0.11 | 1 | Needs optimization | 2026-12-31 | Context Menu |
 | [JavHD Today](sites/javhdtoday-evelk/README.md) | 1.0.13 | 1 | Broken | 2026-12-31 | Resolvers the site now uses are not supported by ResolveURL |
