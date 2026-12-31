@@ -50,7 +50,7 @@
 | [TrannyTube](sites/trannytube/README.md) | 1.0.3 | 1 | Broken | 2026-12-31 | No Listing |
 | [Ultrathots](sites/ultrathots/README.md) | 1.0.3 | 1 | Working | 2026-12-31 | — |
 | [ViralThots](sites/viralthots/README.md) | 1.0.2 | 1 | Working | 2026-12-31 | — |
-| [ViralXXXPorn](sites/viralxxxporn-evelk/README.md) | 1.0.3 | 1 | Untested | — | — |
+| [ViralXXXPorn](sites/viralxxxporn-evelk/README.md) | 1.0.3 | 1 | Needs optimization | 2026-12-31 | Context Menu |
 | [X-Fetish Tube](sites/x-fetish-tube-evelk/README.md) | 1.0.9 | 2 | Untested | — | — |
 | [X-Video Tube](sites/x-video-tube-evelk/README.md) | 1.0.13 | 1 | Untested | — | — |
 | [XFreeHD (Cookie Req.)](sites/xfreehd/README.md) | 1.0.6 | 1 | Untested | — | — |
