@@ -14,7 +14,7 @@
 | [EPawg](sites/epawg-arc/README.md) | 1.1.1 | 1 | Untested | — | — |
 | [Eporner](sites/eporner/README.md) | 1.1.9 | 1 | Untested | — | — |
 | [Erome](sites/erome-evelk/README.md) | 1.0.14 | 1 | Untested | — | — |
-| [EroProfile](sites/eroprofile-arc/README.md) | 1.0.2 | 1 | Untested | — | — |
+| [EroProfile](sites/eroprofile-arc/README.md) | 1.0.2 | 1 | Discontinued | 2026-12-31 | Superseded |
 | [EroProfile](sites/eroprofile-evelk/README.md) | 1.0.4 | 2 | Untested | — | — |
 | [EroThots](sites/erothots-evelk/README.md) | 1.0.1 | 1 | Site offline | 2026-12-31 | — |
 | [Extreme Adult](sites/extremeadult-evelk/README.md) | 1.0.7 | 3 | Untested | — | — |
