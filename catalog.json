@@ -191,9 +191,10 @@
     },
     {
       "site_status": {
-        "state": "untested",
-        "reason": "",
-        "checked": ""
+        "state": "partial",
+        "reason": "Context menu and constant cloudflare",
+        "checked": "2026-12-31",
+        "category": "optimization"
       },
       "author": "EvelK",
       "name": "iamsissy_evelk",

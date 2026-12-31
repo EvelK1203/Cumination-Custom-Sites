@@ -19,7 +19,7 @@
 | [Extreme Adult](sites/extremeadult-evelk/README.md) | 1.0.7 | 3 | Working | 2026-12-31 | — |
 | [Free PornFun](sites/freepornfun/README.md) | 1.0.6 | 1 | Working | 2026-12-31 | — |
 | [HooPorn](sites/hooporn/README.md) | 1.0.0 | 1 | Needs optimization | 2026-12-31 | Context menu |
-| [IamSissy](sites/iamsissy-evelk/README.md) | 1.0.2 | 1 | Untested | — | — |
+| [IamSissy](sites/iamsissy-evelk/README.md) | 1.0.2 | 1 | Needs optimization | 2026-12-31 | Context menu and constant cloudflare |
 | [Indian Kama Tube](sites/indiankamatube/README.md) | 1.0.0 | 1 | Untested | — | — |
 | [IndoPorn (Cookie Req.)](sites/indoporn/README.md) | 1.0.5 | 1 | Untested | — | — |
 | [Internet Chicks](sites/internetchicks/README.md) | 1.0.0 | 1 | Untested | — | — |

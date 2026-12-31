@@ -12,5 +12,11 @@
     }
   ],
   "latest": "1.0.2",
-  "title": "IamSissy"
+  "title": "IamSissy",
+  "site_status": {
+    "state": "partial",
+    "reason": "Context menu and constant cloudflare",
+    "checked": "2026-12-31",
+    "category": "optimization"
+  }
 }
