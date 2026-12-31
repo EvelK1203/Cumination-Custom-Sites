@@ -32,12 +32,12 @@
 | [LiveCamRips](sites/livecamrips-evelk/README.md) | 1.0.4 | 1 | Needs optimization | 2026-12-31 | Context Menu |
 | [Moannest](sites/moannest/README.md) | 1.0.1 | 1 | Working | 2026-12-31 | — |
 | [NSFW 24/7](sites/nsfw247-evelk/README.md) | 1.0.0 | 1 | Needs optimization | 2026-12-31 | Context Menu |
-| [OnlyHaven](sites/onlyhaven-evelk/README.md) | 1.0.8 | 1 | Untested | — | — |
+| [OnlyHaven](sites/onlyhaven-evelk/README.md) | 1.0.8 | 1 | Working | 2026-12-31 | — |
 | [OnlyPorn](sites/onlyporn/README.md) | 1.0.0 | 1 | Needs optimization | 2026-12-31 | Context Menu |
 | [Perverzija](sites/perverzija/README.md) | 1.0.8 | 1 | Discontinued | 2026-12-31 | Fixed in Cumination |
-| [PornAVHD](sites/pornavhd-evelk/README.md) | 1.0.3 | 2 | Untested | — | — |
-| [Pornhub](sites/pornhub-evelk/README.md) | 1.1.8 | 1 | Untested | — | — |
-| [PornOne](sites/pornone/README.md) | 1.1.1 | 1 | Untested | — | — |
+| [PornAVHD](sites/pornavhd-evelk/README.md) | 1.0.3 | 2 | Working | 2026-12-31 | — |
+| [Pornhub](sites/pornhub-evelk/README.md) | 1.1.8 | 1 | Working | 2026-12-31 | — |
+| [PornOne](sites/pornone/README.md) | 1.1.1 | 1 | Working | 2026-12-31 | — |
 | [PussySpace](sites/pussyspace-evelk/README.md) | 1.0.1 | 1 | Untested | — | — |
 | [RedGIFs](sites/redgifs-evelk/README.md) | 1.0.0 | 1 | Untested | — | — |
 | [Rule34 Video](sites/rule34video/README.md) | 1.1.3 | 1 | Untested | — | — |

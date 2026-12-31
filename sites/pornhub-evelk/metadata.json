@@ -12,5 +12,10 @@
     }
   ],
   "latest": "1.1.8",
-  "title": "Pornhub"
+  "title": "Pornhub",
+  "site_status": {
+    "state": "working",
+    "reason": "",
+    "checked": "2026-12-31"
+  }
 }
