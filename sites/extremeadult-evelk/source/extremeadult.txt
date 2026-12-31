@@ -1,12 +1,16 @@
 Extreme Adult custom site for CuMination.
 Author: EvelK
-Version: 1.0.6
+Version: 1.0.7
 
 Latest videos on entry, Top Rated, Most Viewed, Categories, Models, Search,
 pagination, thumbnails, durations, KVS/direct stream playback, cascading
 Lookup Info for Models and Tags, and a separate Related Videos menu.
 Menus and labels use white text. The package includes the existing 512x512
 PNG logo, suitable for Kodi on Windows, Android, and Fire TV.
+
+Changes in 1.0.7:
+- Correct Lookup Info to match Eporner: one dialog with Models and Tags
+  headings and indented clickable entries. No separate group submenus.
 
 Changes in 1.0.6:
 - Add Lookup Info to each video: choose Models or Tags, then a linked entry.

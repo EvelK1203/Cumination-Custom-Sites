@@ -515,26 +515,25 @@ def LookupInfo(url):
     if not any(links for _, links in groups):
         utils.notify('Extreme Adult', 'No models or tags listed for this video')
         return
-    dialog = xbmcgui.Dialog()
-    headings = ['[COLOR white]{} ({}) >[/COLOR]'.format(heading, len(links))
-                for heading, links in groups]
-    while True:
-        choice = dialog.select('Extreme Adult - Lookup Info', headings)
-        if choice < 0:
-            return
-        heading, links = groups[choice]
+    labels, destinations = [], []
+    for heading, links in groups:
+        labels.append('[B]' + heading + '[/B]')
+        destinations.append(None)
+        for label, target in links:
+            labels.append('    ' + label)
+            destinations.append(target)
         if not links:
-            utils.notify('Extreme Adult', 'No {} listed for this video'.format(heading.lower()))
-            continue
-        selected = dialog.select(
-            'Extreme Adult - Lookup Info > {}'.format(heading),
-            [label for label, target in links],
-        )
+            labels.append('    None listed')
+            destinations.append(None)
+    dialog = xbmcgui.Dialog()
+    while True:
+        selected = dialog.select('Extreme Adult - Lookup Info', labels)
         if selected < 0:
-            # Back from a group's entries returns to Models / Tags.
-            continue
-        xbmc.executebuiltin(_plugin_command('List', links[selected][1], update=True, page=1))
-        return
+            return
+        target = destinations[selected]
+        if target:
+            xbmc.executebuiltin(_plugin_command('List', target, update=True, page=1))
+            return
 
 
 @site.register()
