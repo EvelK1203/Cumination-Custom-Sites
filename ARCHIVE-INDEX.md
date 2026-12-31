@@ -9,7 +9,7 @@
 | [BDSMStreak](sites/bdsmstreak-evelk/README.md) | 1.0.0 | 1 | Working | 2026-12-31 | — |
 | [BeMyHole](sites/bemyhole-evelk/README.md) | 1.0.1 | 1 | Needs optimization | 2026-12-31 | Context Menu |
 | [CamHub](sites/camhub-evelk/README.md) | 1.0.2 | 1 | Broken | 2026-12-31 | Needs Fix |
-| [CamStreams](sites/camstreams-evelk/README.md) | 1.0.1 | 1 | Untested | — | — |
+| [CamStreams](sites/camstreams-evelk/README.md) | 1.0.1 | 1 | Needs optimization | 2026-12-31 | Context menu |
 | [Easynews](sites/easynews/README.md) | 1.0.10 | 1 | Working | 2026-12-31 | — |
 | [EPawg](sites/epawg-arc/README.md) | 1.1.1 | 1 | Untested | — | — |
 | [Eporner](sites/eporner/README.md) | 1.1.9 | 1 | Working | 2026-12-31 | — |
@@ -18,7 +18,7 @@
 | [EroThots](sites/erothots-evelk/README.md) | 1.0.1 | 1 | Site offline | 2026-12-31 | — |
 | [Extreme Adult](sites/extremeadult-evelk/README.md) | 1.0.7 | 3 | Working | 2026-12-31 | — |
 | [Free PornFun](sites/freepornfun/README.md) | 1.0.6 | 1 | Working | 2026-12-31 | — |
-| [HooPorn](sites/hooporn/README.md) | 1.0.0 | 1 | Untested | — | — |
+| [HooPorn](sites/hooporn/README.md) | 1.0.0 | 1 | Needs optimization | 2026-12-31 | Context menu |
 | [IamSissy](sites/iamsissy-evelk/README.md) | 1.0.2 | 1 | Untested | — | — |
 | [Indian Kama Tube](sites/indiankamatube/README.md) | 1.0.0 | 1 | Untested | — | — |
 | [IndoPorn (Cookie Req.)](sites/indoporn/README.md) | 1.0.5 | 1 | Untested | — | — |

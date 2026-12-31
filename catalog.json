@@ -71,9 +71,10 @@
     },
     {
       "site_status": {
-        "state": "untested",
-        "reason": "",
-        "checked": ""
+        "state": "partial",
+        "reason": "Context menu",
+        "checked": "2026-12-31",
+        "category": "optimization"
       },
       "author": "EvelK",
       "name": "camstreams_evelk",
@@ -175,9 +176,10 @@
     },
     {
       "site_status": {
-        "state": "untested",
-        "reason": "",
-        "checked": ""
+        "state": "partial",
+        "reason": "Context menu",
+        "checked": "2026-12-31",
+        "category": "optimization"
       },
       "author": "EvelK",
       "name": "hooporn",
