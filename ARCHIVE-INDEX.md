@@ -24,9 +24,9 @@
 | [IndoPorn (Cookie Req.)](sites/indoporn/README.md) | 1.0.5 | 1 | Broken | 2026-12-31 | — |
 | [Internet Chicks](sites/internetchicks/README.md) | 1.0.0 | 1 | Untested | — | — |
 | [JAVEnglish](sites/javenglish-evelk/README.md) | 1.0.2 | 1 | Needs optimization | 2026-12-31 | Front page change, context menu, kodi site colour |
-| [JavHD Porn (Custom)](sites/javhdporn-evelk/README.md) | 1.0.11 | 1 | Untested | — | — |
+| [JavHD Porn (Custom)](sites/javhdporn-evelk/README.md) | 1.0.11 | 1 | Needs optimization | 2026-12-31 | Context Menu |
 | [JavHD Today](sites/javhdtoday-evelk/README.md) | 1.0.13 | 1 | Broken | 2026-12-31 | Resolvers the site now uses are not supported by ResolveURL |
-| [JAVPog](sites/javpog-evelk/README.md) | 1.0.3 | 1 | Untested | — | — |
+| [JAVPog](sites/javpog-evelk/README.md) | 1.0.3 | 1 | Needs optimization | 2026-12-31 | Context Menu |
 | [KatiTube](sites/katitube/README.md) | 1.0.0 | 1 | Untested | — | — |
 | [Keekass](sites/keekass-evelk/README.md) | 1.0.1 | 1 | Untested | — | — |
 | [LiveCamRips](sites/livecamrips-evelk/README.md) | 1.0.4 | 1 | Untested | — | — |
