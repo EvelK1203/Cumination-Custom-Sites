@@ -54,6 +54,6 @@
 | [X-Fetish Tube](sites/x-fetish-tube-evelk/README.md) | 1.0.9 | 2 | Untested | — | — |
 | [X-Video Tube](sites/x-video-tube-evelk/README.md) | 1.0.13 | 1 | Untested | — | — |
 | [XFreeHD (Cookie Req.)](sites/xfreehd/README.md) | 1.0.6 | 1 | Untested | — | — |
-| [XVideos RED (Acct + Cookie Req.)](sites/xvideos-red/README.md) | 1.1.7 | 1 | Untested | — | — |
+| [XVideos RED (Acct + Cookie Req.)](sites/xvideos-red/README.md) | 1.1.7 | 1 | Discontinued | 2026-12-31 | May still work, no account to test with |
 | [XXBrits](sites/xxbrits-evelk/README.md) | 1.0.1 | 1 | Untested | — | — |
 | [ZeusPorn](sites/zeusporn/README.md) | 1.0.1 | 1 | Untested | — | — |

@@ -645,19 +645,6 @@
         "checked": ""
       },
       "author": "EvelK",
-      "name": "xvideos_red",
-      "title": "XVideos RED (Acct + Cookie Req.)",
-      "version": "1.1.7",
-      "sha256": "9ca42c8d5119baabd263ea9c0767de7a46d75bf0fbec3cfcfe4b0c99cd1e4f60",
-      "path": "sites/xvideos-red/releases/xvideos-red-1.1.7.zip"
-    },
-    {
-      "site_status": {
-        "state": "untested",
-        "reason": "",
-        "checked": ""
-      },
-      "author": "EvelK",
       "name": "xxbrits_evelk",
       "title": "XXBrits",
       "version": "1.0.1",
@@ -704,6 +691,19 @@
       "version": "1.0.13",
       "sha256": "789462a7807f1098b2036dfcbaff502dcc3e4361df2b7918371844d81d1fd342",
       "path": "sites/javhdtoday-evelk/releases/javhdtoday-evelk-1.0.13.zip"
+    },
+    {
+      "site_status": {
+        "state": "discontinued",
+        "reason": "May still work, no account to test with",
+        "checked": "2026-12-31"
+      },
+      "author": "EvelK",
+      "name": "xvideos_red",
+      "title": "XVideos RED (Acct + Cookie Req.)",
+      "version": "1.1.7",
+      "sha256": "9ca42c8d5119baabd263ea9c0767de7a46d75bf0fbec3cfcfe4b0c99cd1e4f60",
+      "path": "sites/xvideos-red/releases/xvideos-red-1.1.7.zip"
     }
   ],
   "errors": []

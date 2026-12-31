@@ -12,5 +12,10 @@
     }
   ],
   "latest": "1.1.7",
-  "title": "XVideos RED (Acct + Cookie Req.)"
+  "title": "XVideos RED (Acct + Cookie Req.)",
+  "site_status": {
+    "state": "discontinued",
+    "reason": "May still work, no account to test with",
+    "checked": "2026-12-31"
+  }
 }
