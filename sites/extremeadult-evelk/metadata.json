@@ -3,6 +3,14 @@
   "project": "extremeadult-evelk",
   "releases": [
     {
+      "version": "1.0.6",
+      "file": "extremeadult-evelk-1.0.6.zip",
+      "sha256": "5c502167b5788a9bbd3d489e1861c4a66303a9bda49d81dee05472a45f7105d7",
+      "original_filename": "custom-extremeadult-evelk-1.0.6.zip",
+      "title": "Extreme Adult",
+      "author": "EvelK"
+    },
+    {
       "version": "1.0.5",
       "file": "extremeadult-evelk-1.0.5.zip",
       "sha256": "2ac520ec9f2b509e1684ae1714a9516c442f9b3c8c1bc8596fa0033a54fc29f7",
@@ -11,6 +19,6 @@
       "author": "EvelK"
     }
   ],
-  "latest": "1.0.5",
+  "latest": "1.0.6",
   "title": "Extreme Adult"
 }

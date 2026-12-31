@@ -1,11 +1,20 @@
 Extreme Adult custom site for CuMination.
 Author: EvelK
-Version: 1.0.5
+Version: 1.0.6
 
 Latest videos on entry, Top Rated, Most Viewed, Categories, Models, Search,
-pagination, thumbnails, durations, and KVS/direct stream playback.
+pagination, thumbnails, durations, KVS/direct stream playback, cascading
+Lookup Info for Models and Tags, and a separate Related Videos menu.
 Menus and labels use white text. The package includes the existing 512x512
 PNG logo, suitable for Kodi on Windows, Android, and Fire TV.
+
+Changes in 1.0.6:
+- Add Lookup Info to each video: choose Models or Tags, then a linked entry.
+- Back from an entry list returns to the Models / Tags selection.
+- Add a separate Related Videos context menu, limited to the site's related
+  block rather than its recommended-video sidebar.
+- Keep both context menus on model/tag results and related-video listings.
+- Check extraction and menu navigation against the supplied saved video page.
 
 Playback changes in 1.0.5:
 - Follow the original detail page's actual player iframe before attempting

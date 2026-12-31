@@ -5,8 +5,11 @@ Target: CuMination 1.1.200+ on Kodi 19+ / Python 3.
 
 import html
 import re
+import sys
+from html.parser import HTMLParser
 
 from six.moves import urllib_parse, urllib_request
+from kodi_six import xbmc, xbmcgui
 
 from resources.lib import utils
 from resources.lib.customsite import CustomSite
@@ -24,6 +27,68 @@ SEARCH_URL = urllib_parse.urljoin(BASE_URL, 'search/')
 site = CustomSite(AUTHOR, SITE_NAME)
 
 
+class _SectionParser(HTMLParser):
+    """Read one HTML section without including adjacent recommendation blocks."""
+    VOID_TAGS = frozenset(('area', 'base', 'br', 'col', 'embed', 'hr', 'img',
+                           'input', 'link', 'meta', 'param', 'source', 'track', 'wbr'))
+
+    def __init__(self, element_id=None, css_class=None):
+        HTMLParser.__init__(self, convert_charrefs=False)
+        self.element_id = element_id
+        self.css_class = css_class
+        self.stack = []
+        self.parts = []
+        self.found = False
+        self.done = False
+
+    def handle_starttag(self, tag, attrs):
+        if self.done:
+            return
+        attributes = dict(attrs)
+        matches = (
+            self.element_id and attributes.get('id') == self.element_id
+        ) or (
+            self.css_class and self.css_class in attributes.get('class', '').split()
+        )
+        if not self.stack and not matches:
+            return
+        self.found = True
+        self.parts.append(self.get_starttag_text())
+        if tag not in self.VOID_TAGS:
+            self.stack.append(tag)
+
+    def handle_startendtag(self, tag, attrs):
+        if self.stack and not self.done:
+            self.parts.append(self.get_starttag_text())
+
+    def handle_endtag(self, tag):
+        if not self.stack or self.done:
+            return
+        self.parts.append('</{}>'.format(tag))
+        if tag in self.stack:
+            index = len(self.stack) - 1 - self.stack[::-1].index(tag)
+            del self.stack[index:]
+        if not self.stack:
+            self.done = True
+
+    def handle_data(self, data):
+        if self.stack and not self.done:
+            self.parts.append(data)
+
+    def handle_entityref(self, name):
+        self.handle_data('&{};'.format(name))
+
+    def handle_charref(self, name):
+        self.handle_data('&#{};'.format(name))
+
+
+def _section_html(page_html, element_id=None, css_class=None):
+    parser = _SectionParser(element_id, css_class)
+    parser.feed(page_html or '')
+    parser.close()
+    return ''.join(parser.parts) if parser.found else ''
+
+
 def _absolute(value, base=BASE_URL):
     return urllib_parse.urljoin(base, html.unescape(value or '').strip())
 
@@ -31,6 +96,60 @@ def _absolute(value, base=BASE_URL):
 def _clean(value):
     value = re.sub(r'<[^>]+>', ' ', value or '')
     return re.sub(r'\s+', ' ', html.unescape(value)).strip()
+
+
+def _plugin_command(mode, url, update=False, **extra):
+    parameters = {'mode': site.get_full_mode(mode), 'url': url}
+    parameters.update(extra)
+    target = '{}?{}'.format(sys.argv[0], urllib_parse.urlencode(parameters))
+    return '{}({})'.format('Container.Update' if update else 'RunPlugin', target)
+
+
+def _video_context(url):
+    return [
+        ('[COLOR white]Lookup Info[/COLOR]', _plugin_command('LookupInfo', url)),
+        ('[COLOR white]Related Videos[/COLOR]', _plugin_command('Related', url, update=True)),
+    ]
+
+
+def _add_videos(videos):
+    for video in videos:
+        site.add_download_link(
+            video['label'], video['url'], 'Playvid', video['thumb'], video['title'],
+            duration=video['duration'], quality=video['quality'],
+            contextm=_video_context(video['url']),
+        )
+
+
+def _lookup_groups(page_html):
+    # Metadata belongs to this video. Header navigation, related cards and
+    # sidebar recommendations must not supply extra model/tag links.
+    details = _section_html(page_html, css_class='buttons-row')
+    if not details:
+        details = _section_html(page_html, css_class='top-options')
+    groups = {'Models': [], 'Tags': []}
+    seen = {'Models': set(), 'Tags': set()}
+    for match in re.finditer(
+        r'<a\b[^>]*\bhref\s*=\s*["\']([^"\']+)["\'][^>]*>([\s\S]*?)</a>',
+        details, re.IGNORECASE,
+    ):
+        target = _absolute(match.group(1))
+        parsed = urllib_parse.urlsplit(target)
+        if parsed.scheme not in ('http', 'https') or _host(target) != _host(BASE_URL):
+            continue
+        route = re.fullmatch(r'/(models|tags)/([^/]+)/?', parsed.path, re.IGNORECASE)
+        if not route:
+            continue
+        group = 'Models' if route.group(1).lower() == 'models' else 'Tags'
+        key = parsed.path.rstrip('/').lower()
+        if key in seen[group]:
+            continue
+        label = _clean(match.group(2))
+        if not label:
+            label = urllib_parse.unquote(route.group(2)).replace('-', ' ').title()
+        seen[group].add(key)
+        groups[group].append((label, target))
+    return [('Models', groups['Models']), ('Tags', groups['Tags'])]
 
 
 def _fetch(url, referer=BASE_URL):
@@ -373,16 +492,7 @@ def List(url, page=1):
     if not videos:
         utils.notify('Extreme Adult', 'No videos found')
 
-    for video in videos:
-        site.add_download_link(
-            video['label'],
-            video['url'],
-            'Playvid',
-            video['thumb'],
-            video['title'],
-            duration=video['duration'],
-            quality=video['quality'],
-        )
+    _add_videos(videos)
 
     next_page = _extract_next_page(page_html, page)
     if next_page:
@@ -393,6 +503,50 @@ def List(url, page=1):
             site.img_next,
             page=next_page,
         )
+    utils.eod()
+
+
+@site.register()
+def LookupInfo(url):
+    page_html = _fetch(url)
+    if not page_html:
+        return
+    groups = _lookup_groups(page_html)
+    if not any(links for _, links in groups):
+        utils.notify('Extreme Adult', 'No models or tags listed for this video')
+        return
+    dialog = xbmcgui.Dialog()
+    headings = ['[COLOR white]{} ({}) >[/COLOR]'.format(heading, len(links))
+                for heading, links in groups]
+    while True:
+        choice = dialog.select('Extreme Adult - Lookup Info', headings)
+        if choice < 0:
+            return
+        heading, links = groups[choice]
+        if not links:
+            utils.notify('Extreme Adult', 'No {} listed for this video'.format(heading.lower()))
+            continue
+        selected = dialog.select(
+            'Extreme Adult - Lookup Info > {}'.format(heading),
+            [label for label, target in links],
+        )
+        if selected < 0:
+            # Back from a group's entries returns to Models / Tags.
+            continue
+        xbmc.executebuiltin(_plugin_command('List', links[selected][1], update=True, page=1))
+        return
+
+
+@site.register()
+def Related(url):
+    page_html = _fetch(url)
+    # Do not fall back to parsing the whole page: it also contains unrelated
+    # recommendations and their independent "load more" pagination.
+    related_html = _section_html(page_html, element_id='list_videos_related_videos')
+    videos = _extract_videos(related_html)
+    _add_videos(videos)
+    if not videos:
+        utils.notify('Extreme Adult', 'No related videos listed for this video')
     utils.eod()
 
 
