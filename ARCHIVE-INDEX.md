@@ -31,7 +31,7 @@
 | [Keekass](sites/keekass-evelk/README.md) | 1.0.1 | 1 | Needs optimization | 2026-12-31 | Context Menu |
 | [LiveCamRips](sites/livecamrips-evelk/README.md) | 1.0.4 | 1 | Needs optimization | 2026-12-31 | Context Menu |
 | [Moannest](sites/moannest/README.md) | 1.0.1 | 1 | Working | 2026-12-31 | — |
-| [NSFW 24/7](sites/nsfw247-evelk/README.md) | 1.0.0 | 1 | Untested | — | — |
+| [NSFW 24/7](sites/nsfw247-evelk/README.md) | 1.0.0 | 1 | Needs optimization | 2026-12-31 | Context Menu |
 | [OnlyHaven](sites/onlyhaven-evelk/README.md) | 1.0.8 | 1 | Untested | — | — |
 | [OnlyPorn](sites/onlyporn/README.md) | 1.0.0 | 1 | Untested | — | — |
 | [Perverzija](sites/perverzija/README.md) | 1.0.8 | 1 | Untested | — | — |
