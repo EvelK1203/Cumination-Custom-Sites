@@ -4,7 +4,7 @@
 | Project | Latest version | Archived releases | Status | Last checked | Known issue |
 |---|---|---|---|---|---|
 | [aShemaleTube](sites/ashemaletube/README.md) | 1.0.2 | 1 | Needs optimization | 2026-12-31 | Context menu |
-| [BaddiesOnly](sites/baddiesonly-evelk/README.md) | 1.0.0 | 1 | Untested | — | — |
+| [BaddiesOnly](sites/baddiesonly-evelk/README.md) | 1.0.0 | 1 | Needs optimization | 2026-12-31 | Context menu |
 | [Bunkr Albums](sites/balbums-arc/README.md) | 1.2.1 | 1 | Partially working | 2026-12-31 | Site implements a captcha occasionally, use cookie import for this. Note cookies expire quickly |
 | [BDSMStreak](sites/bdsmstreak-evelk/README.md) | 1.0.0 | 1 | Working | 2026-12-31 | — |
 | [BeMyHole](sites/bemyhole-evelk/README.md) | 1.0.1 | 1 | Untested | — | — |
