@@ -40,9 +40,9 @@
 | [PornOne](sites/pornone/README.md) | 1.1.1 | 1 | Working | 2026-12-31 | — |
 | [PussySpace](sites/pussyspace-evelk/README.md) | 1.0.1 | 1 | Partially working | 2026-12-31 | Some links fail, needs investigation. Context Menu |
 | [RedGIFs](sites/redgifs-evelk/README.md) | 1.0.0 | 1 | Needs optimization | 2026-12-31 | Context Menu |
-| [Rule34 Video](sites/rule34video/README.md) | 1.1.3 | 1 | Untested | — | — |
+| [Rule34 Video](sites/rule34video/README.md) | 1.1.3 | 1 | Needs optimization | 2026-12-31 | Context Menu |
 | [SheeshFans](sites/sheeshfans/README.md) | 1.0.2 | 1 | Untested | — | — |
-| [ShesFreaky](sites/shesfreaky/README.md) | 1.0.0 | 1 | Untested | — | — |
+| [ShesFreaky](sites/shesfreaky/README.md) | 1.0.0 | 1 | Needs optimization | 2026-12-31 | Context Menu |
 | [SpankBang](sites/spankbang-evelk/README.md) | 1.2.17 | 1 | Untested | — | — |
 | [TGTS Porn](sites/tgtsporn-evelk/README.md) | 1.0.3 | 1 | Untested | — | — |
 | [ThotHD](sites/thothd-evelk/README.md) | 1.0.3 | 2 | Untested | — | — |

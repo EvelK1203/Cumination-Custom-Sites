@@ -12,5 +12,11 @@
     }
   ],
   "latest": "1.1.3",
-  "title": "Rule34 Video"
+  "title": "Rule34 Video",
+  "site_status": {
+    "state": "partial",
+    "reason": "Context Menu",
+    "checked": "2026-12-31",
+    "category": "optimization"
+  }
 }

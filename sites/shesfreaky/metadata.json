@@ -12,5 +12,11 @@
     }
   ],
   "latest": "1.0.0",
-  "title": "ShesFreaky"
+  "title": "ShesFreaky",
+  "site_status": {
+    "state": "partial",
+    "reason": "Context Menu",
+    "checked": "2026-12-31",
+    "category": "optimization"
+  }
 }
