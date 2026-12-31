@@ -3,9 +3,10 @@
   "items": [
     {
       "site_status": {
-        "state": "untested",
-        "reason": "",
-        "checked": ""
+        "state": "partial",
+        "reason": "Context menu",
+        "checked": "2026-12-31",
+        "category": "optimization"
       },
       "author": "EvelK",
       "name": "ashemaletube",
@@ -666,19 +667,6 @@
     }
   ],
   "unavailable": [
-    {
-      "site_status": {
-        "state": "discontinued",
-        "reason": "Superseded",
-        "checked": "2026-12-31"
-      },
-      "author": "EvelK",
-      "name": "eroprofile_arc",
-      "title": "EroProfile",
-      "version": "1.0.2",
-      "sha256": "2e12007094e11c235a07be08fb1e658590364ce8144b5125d9f30d1697ed8c2e",
-      "path": "sites/eroprofile-arc/releases/eroprofile-arc-1.0.2.zip"
-    },
     {
       "site_status": {
         "state": "offline",

@@ -3,7 +3,7 @@
 
 | Project | Latest version | Archived releases | Status | Last checked | Known issue |
 |---|---|---|---|---|---|
-| [aShemaleTube](sites/ashemaletube/README.md) | 1.0.2 | 1 | Untested | — | — |
+| [aShemaleTube](sites/ashemaletube/README.md) | 1.0.2 | 1 | Needs optimization | 2026-12-31 | Context menu |
 | [BaddiesOnly](sites/baddiesonly-evelk/README.md) | 1.0.0 | 1 | Untested | — | — |
 | [Bunkr Albums](sites/balbums-arc/README.md) | 1.2.1 | 1 | Partially working | 2026-12-31 | Site implements a captcha occasionally, use cookie import for this. Note cookies expire quickly |
 | [BDSMStreak](sites/bdsmstreak-evelk/README.md) | 1.0.0 | 1 | Working | 2026-12-31 | — |
@@ -14,7 +14,6 @@
 | [EPawg](sites/epawg-arc/README.md) | 1.1.1 | 1 | Untested | — | — |
 | [Eporner](sites/eporner/README.md) | 1.1.9 | 1 | Untested | — | — |
 | [Erome](sites/erome-evelk/README.md) | 1.0.14 | 1 | Untested | — | — |
-| [EroProfile](sites/eroprofile-arc/README.md) | 1.0.2 | 1 | Discontinued | 2026-12-31 | Superseded |
 | [EroProfile](sites/eroprofile-evelk/README.md) | 1.0.4 | 2 | Untested | — | — |
 | [EroThots](sites/erothots-evelk/README.md) | 1.0.1 | 1 | Site offline | 2026-12-31 | — |
 | [Extreme Adult](sites/extremeadult-evelk/README.md) | 1.0.7 | 3 | Untested | — | — |
