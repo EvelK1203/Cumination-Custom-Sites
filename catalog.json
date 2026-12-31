@@ -395,9 +395,9 @@
     },
     {
       "site_status": {
-        "state": "untested",
-        "reason": "",
-        "checked": ""
+        "state": "partial",
+        "reason": "Some links fail, needs investigation. Context Menu",
+        "checked": "2026-12-31"
       },
       "author": "EvelK",
       "name": "pussyspace_evelk",

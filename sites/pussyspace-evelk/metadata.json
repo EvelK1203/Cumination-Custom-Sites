@@ -12,5 +12,10 @@
     }
   ],
   "latest": "1.0.1",
-  "title": "PussySpace"
+  "title": "PussySpace",
+  "site_status": {
+    "state": "partial",
+    "reason": "Some links fail, needs investigation. Context Menu",
+    "checked": "2026-12-31"
+  }
 }

@@ -38,7 +38,7 @@
 | [PornAVHD](sites/pornavhd-evelk/README.md) | 1.0.3 | 2 | Working | 2026-12-31 | — |
 | [Pornhub](sites/pornhub-evelk/README.md) | 1.1.8 | 1 | Working | 2026-12-31 | — |
 | [PornOne](sites/pornone/README.md) | 1.1.1 | 1 | Working | 2026-12-31 | — |
-| [PussySpace](sites/pussyspace-evelk/README.md) | 1.0.1 | 1 | Untested | — | — |
+| [PussySpace](sites/pussyspace-evelk/README.md) | 1.0.1 | 1 | Partially working | 2026-12-31 | Some links fail, needs investigation. Context Menu |
 | [RedGIFs](sites/redgifs-evelk/README.md) | 1.0.0 | 1 | Untested | — | — |
 | [Rule34 Video](sites/rule34video/README.md) | 1.1.3 | 1 | Untested | — | — |
 | [SheeshFans](sites/sheeshfans/README.md) | 1.0.2 | 1 | Untested | — | — |
