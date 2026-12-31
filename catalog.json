@@ -55,9 +55,9 @@
     },
     {
       "site_status": {
-        "state": "untested",
-        "reason": "",
-        "checked": ""
+        "state": "partial",
+        "reason": "Site implements a captcha occasionally, use cookie import for this. Note cookies expire quickly",
+        "checked": "2026-12-31"
       },
       "author": "EvelK",
       "name": "balbums_arc",

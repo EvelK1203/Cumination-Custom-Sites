@@ -12,5 +12,10 @@
     }
   ],
   "latest": "1.2.1",
-  "title": "Bunkr Albums"
+  "title": "Bunkr Albums",
+  "site_status": {
+    "state": "partial",
+    "reason": "Site implements a captcha occasionally, use cookie import for this. Note cookies expire quickly",
+    "checked": "2026-12-31"
+  }
 }
