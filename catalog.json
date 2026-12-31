@@ -509,19 +509,6 @@
         "checked": ""
       },
       "author": "EvelK",
-      "name": "trannytube",
-      "title": "TrannyTube",
-      "version": "1.0.3",
-      "sha256": "d275f0de1fccc25dda08f1d3dd1b84c7bfdd72d772a5d2fecaa38caa7c08c3ed",
-      "path": "sites/trannytube/releases/trannytube-1.0.3.zip"
-    },
-    {
-      "site_status": {
-        "state": "untested",
-        "reason": "",
-        "checked": ""
-      },
-      "author": "EvelK",
       "name": "ultrathots",
       "title": "Ultrathots",
       "version": "1.0.3",
@@ -711,6 +698,19 @@
       "version": "1.0.12",
       "sha256": "3310ac5de1b2bbbc0d60ea1290cfb6dcdd2e07b6d3e50a410fdcebce746b3832",
       "path": "sites/thotsauce-evelk/releases/thotsauce-evelk-1.0.12.zip"
+    },
+    {
+      "site_status": {
+        "state": "broken",
+        "reason": "No Listing",
+        "checked": "2026-12-31"
+      },
+      "author": "EvelK",
+      "name": "trannytube",
+      "title": "TrannyTube",
+      "version": "1.0.3",
+      "sha256": "d275f0de1fccc25dda08f1d3dd1b84c7bfdd72d772a5d2fecaa38caa7c08c3ed",
+      "path": "sites/trannytube/releases/trannytube-1.0.3.zip"
     },
     {
       "site_status": {

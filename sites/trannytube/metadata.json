@@ -12,5 +12,10 @@
     }
   ],
   "latest": "1.0.3",
-  "title": "TrannyTube"
+  "title": "TrannyTube",
+  "site_status": {
+    "state": "broken",
+    "reason": "No Listing",
+    "checked": "2026-12-31"
+  }
 }

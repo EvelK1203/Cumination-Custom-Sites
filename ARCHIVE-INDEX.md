@@ -47,7 +47,7 @@
 | [TGTS Porn](sites/tgtsporn-evelk/README.md) | 1.0.3 | 1 | Needs optimization | 2026-12-31 | Context Menu |
 | [ThotHD](sites/thothd-evelk/README.md) | 1.0.3 | 2 | Working | 2026-12-31 | — |
 | [Thotsauce (Cookie Req.)](sites/thotsauce-evelk/README.md) | 1.0.12 | 1 | Broken | 2026-12-31 | Needs investigation |
-| [TrannyTube](sites/trannytube/README.md) | 1.0.3 | 1 | Untested | — | — |
+| [TrannyTube](sites/trannytube/README.md) | 1.0.3 | 1 | Broken | 2026-12-31 | No Listing |
 | [Ultrathots](sites/ultrathots/README.md) | 1.0.3 | 1 | Untested | — | — |
 | [ViralThots](sites/viralthots/README.md) | 1.0.2 | 1 | Untested | — | — |
 | [ViralXXXPorn](sites/viralxxxporn-evelk/README.md) | 1.0.3 | 1 | Untested | — | — |
