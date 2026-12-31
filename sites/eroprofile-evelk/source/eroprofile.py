@@ -16,7 +16,7 @@ from resources.lib.customsite import CustomSite
 
 
 AUTHOR = 'EvelK'
-SITE_NAME = 'eroprofile_arc'
+SITE_NAME = 'eroprofile_evelk'
 BASE_URL = 'https://www.eroprofile.com/'
 LATEST_URL = urllib_parse.urljoin(BASE_URL, 'm/videos/home')
 POPULAR_URL = urllib_parse.urljoin(BASE_URL, 'm/videos/popular')

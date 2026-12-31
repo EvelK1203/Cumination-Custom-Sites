@@ -3,6 +3,14 @@
   "project": "eroprofile-evelk",
   "releases": [
     {
+      "version": "1.0.4",
+      "file": "eroprofile-evelk-1.0.4.zip",
+      "sha256": "b512afc23a555988f13d482ac7d352cdf759cc5bcdd6fc8505b2dcfbbcbcc797",
+      "original_filename": "custom-eroprofile-1.0.4.zip",
+      "title": "EroProfile",
+      "author": "EvelK"
+    },
+    {
       "version": "1.0.3",
       "file": "eroprofile-evelk-1.0.3.zip",
       "sha256": "4fca33f08317407c6fa3d75cbc0e2a3e5a2a72e53374effddca6c19ce20118af",
@@ -11,6 +19,6 @@
       "author": "EvelK"
     }
   ],
-  "latest": "1.0.3",
+  "latest": "1.0.4",
   "title": "EroProfile"
 }

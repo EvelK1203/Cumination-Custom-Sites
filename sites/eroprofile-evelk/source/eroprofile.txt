@@ -1,5 +1,8 @@
 EroProfile custom site for CuMination, by EvelK.
 
+Version 1.0.4
+- Align metadata and Python site identity to eroprofile_evelk to fix duplicate route registration.
+
 Version 1.0.3
 - Albums with video counts and pagination.
 - Niche selector in Albums and Popular Videos, preserving section and search.
