@@ -12,5 +12,10 @@
     }
   ],
   "latest": "1.0.12",
-  "title": "Thotsauce (Cookie Req.)"
+  "title": "Thotsauce (Cookie Req.)",
+  "site_status": {
+    "state": "broken",
+    "reason": "Needs investigation",
+    "checked": "2026-12-31"
+  }
 }

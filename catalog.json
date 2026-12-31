@@ -508,19 +508,6 @@
         "checked": ""
       },
       "author": "EvelK",
-      "name": "thotsauce_evelk",
-      "title": "Thotsauce (Cookie Req.)",
-      "version": "1.0.12",
-      "sha256": "3310ac5de1b2bbbc0d60ea1290cfb6dcdd2e07b6d3e50a410fdcebce746b3832",
-      "path": "sites/thotsauce-evelk/releases/thotsauce-evelk-1.0.12.zip"
-    },
-    {
-      "site_status": {
-        "state": "untested",
-        "reason": "",
-        "checked": ""
-      },
-      "author": "EvelK",
       "name": "trannytube",
       "title": "TrannyTube",
       "version": "1.0.3",
@@ -710,6 +697,19 @@
       "version": "1.0.8",
       "sha256": "f132406dbc84be9867ba6bf88b1101aa063a8f15080bcb0a5507d13a723e1e7a",
       "path": "sites/perverzija/releases/perverzija-1.0.8.zip"
+    },
+    {
+      "site_status": {
+        "state": "broken",
+        "reason": "Needs investigation",
+        "checked": "2026-12-31"
+      },
+      "author": "EvelK",
+      "name": "thotsauce_evelk",
+      "title": "Thotsauce (Cookie Req.)",
+      "version": "1.0.12",
+      "sha256": "3310ac5de1b2bbbc0d60ea1290cfb6dcdd2e07b6d3e50a410fdcebce746b3832",
+      "path": "sites/thotsauce-evelk/releases/thotsauce-evelk-1.0.12.zip"
     },
     {
       "site_status": {
