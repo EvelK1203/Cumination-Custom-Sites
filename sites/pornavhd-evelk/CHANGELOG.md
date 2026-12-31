@@ -3,4 +3,5 @@
 
 Recorded versions only; feature changes are not inferred. Original included release notes remain inside each ZIP.
 
+- 1.0.3 — SHA-256: `db2767b9adc90cf3824406e51c4b38ee4d509452beefc0a09e885824c059600b`
 - 1.0.2 — SHA-256: `c32c94e6c29bea1728fcf2b9a84c0e4b036dc60504375d7c5ad4f8b3b734896c`

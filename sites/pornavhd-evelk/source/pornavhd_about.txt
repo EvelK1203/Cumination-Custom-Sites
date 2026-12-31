@@ -1,6 +1,6 @@
 PornAVHD - Custom site for CuMination
 Author: EvelK
-Version: 1.0.2
+Version: 1.0.3
 Website: https://pornavhd.com/
 
 Features
@@ -15,9 +15,8 @@ Features
 - Fresh video and embed pages are fetched at playback time.
 - RecordPlay and PlayRecord player links are recognized, including lazy
   iframes and structured video metadata. Packed scripts are read as data.
-- Stream Origin players request a fresh stream from the playback API.
-  If the advertised source fails its check, use the host's fallback when
-  available.
+- Stream Origin playback reads the player page's current playback response
+  and follows its continuation, renewal and fallback requests.
 - Advertised HLS alternatives are checked, including master.txt playlists.
   CuMination quality preferences apply to simple master playlists.
 - The Kodi log records the playback stage and HTTP status when available.
@@ -27,17 +26,23 @@ Features
 
 Installation
 In CuMination, open Settings > Custom Sites > Import custom site.
-Select custom-pornavhd-evelk-1.0.2.zip, then reopen the site list.
+Select custom-pornavhd-evelk-1.0.3.zip, then reopen the site list.
 
 Validation
 The supplied homepage, Onlyfans and video exports were used to validate
 listing, metadata, related results, thumbnails, pagination and embed discovery.
 The saved host page was used to check safe unpacking and all three HLS sources.
-The supplied failing video export identified the Stream Origin player.
-Its live API and HLS playlists were checked. Playback in Kodi requires a
-device test.
+The supplied failing video export and Kodi log are used to check the current
+Stream Origin playback flow. Actual playback in Kodi requires a device test.
 
 Changelog
+1.0.3 - Replace the retired Stream Origin playback API (HTTP 404) with the
+host's current so-play page response and same-origin continuation requests.
+Read fresh continuation values, preserve the same browser identity, and use
+only the supported numeric player operations without executing JavaScript.
+Retain stream validation, renewal/fallback and separate HLS audio tracks.
+Use the standard CustomSite artwork property with the existing bundled PNG.
+
 1.0.2 - Resolve Stream Origin embeds through their playback API, which
 supplies the stream after the player page loads. Preserve HLS audio tracks
 and try the host's fallback if the first source fails.

@@ -1,6 +1,6 @@
 # -*- coding: utf-8 -*-
 """PornAVHD custom site for CuMination / Kodi 19+.
-Author: EvelK. Version: 1.0.2.
+Author: EvelK. Version: 1.0.3.
 Only page links are stored; media links are obtained afresh at playback.
 """
 import json
@@ -8,6 +8,7 @@ import os
 import re
 import tempfile
 import time
+import uuid
 from html import unescape
 from html.parser import HTMLParser
 from urllib.parse import parse_qsl, quote, urlencode, urljoin, urlsplit, urlunsplit
@@ -20,8 +21,7 @@ from resources.lib.customsite import CustomSite
 BASE = 'https://pornavhd.com/'
 AUTHOR = 'EvelK'
 CUSTOM_NAME = 'pornavhd_evelk'
-VERSION = '1.0.2'
-STREAM_ORIGIN_PLAY = 'https://embedorigin.cc/app/v1/play/'
+VERSION = '1.0.3'
 STREAM_ORIGIN_HOSTS = {'video.playerrecord.cfd', 'playerrecord.cfd', 'embedorigin.cc'}
 FILTERS = [('Newest', 'latest'), ('Best', 'popular'), ('Most Viewed', 'most-viewed'),
            ('Longest', 'longest'), ('Random', 'random')]
@@ -31,15 +31,7 @@ VOID_TAGS = {'area', 'base', 'br', 'col', 'embed', 'hr', 'img', 'input',
              'link', 'meta', 'param', 'source', 'track', 'wbr'}
 
 
-class _PornAVHDSite(CustomSite):
-    @property
-    def image(self):
-        path = os.path.join(basics.customSitesDir,
-                            '{}_{}_img.png'.format(AUTHOR, CUSTOM_NAME))
-        return getattr(utils, 'TRANSLATEPATH', lambda value: value)(path)
-
-
-site = _PornAVHDSite(AUTHOR, CUSTOM_NAME)
+site = CustomSite(AUTHOR, CUSTOM_NAME)
 
 
 class _Node:
@@ -535,12 +527,13 @@ def _opener():
     return build_opener(HTTPCookieProcessor(jar)) if jar is not None else build_opener()
 
 
-def _fetch_embed(address, referer):
+def _fetch_embed(address, referer, user_agent=''):
     # Fetch the original embed URL fresh without changing signed query data.
-    headers = _headers(address)
+    headers = _headers(address, user_agent)
     headers['Referer'] = referer
     headers.pop('Origin', None)
     headers['Accept'] = 'text/html,application/xhtml+xml,*/*;q=0.8'
+    headers['Cache-Control'] = 'no-cache'
     with _opener().open(Request(address, headers=headers), timeout=12) as response:
         markup = response.read(2097152).decode('utf-8', 'replace')
         if not markup or re.search(r'<(?:title|h1)>\s*Site Unavailable\s*</', markup, re.I):
@@ -548,28 +541,257 @@ def _fetch_embed(address, referer):
         return markup, response.geturl(), headers['User-Agent']
 
 
-def _streamorigin_request(embed, page, user_agent, fallback=None):
+class _UnsupportedClientFunction(ValueError):
+    pass
+
+
+class _StreamOriginExpired(ValueError):
+    pass
+
+
+class _PlayerArithmetic:
+    """Parse only numbers, four local variables and 32-bit operations."""
+    precedence = {'|': 1, '^': 2, '&': 3, '<<': 4, '>>': 4, '>>>': 4,
+                  '+': 5, '-': 5, '*': 6}
+
+    def __init__(self, source):
+        self.tokens = []
+        self.index = 0
+        self.depth = 0
+        offset = 0
+        while offset < len(source):
+            match = re.match(r'>>>|>>|<<|\d{1,10}|[A-Za-z]+|[().,?:+*\-&^|~]', source[offset:])
+            if not match:
+                raise _UnsupportedClientFunction('Unsupported player expression')
+            self.tokens.append(match[0])
+            offset += len(match[0])
+        if len(self.tokens) > 128:
+            raise _UnsupportedClientFunction('Player expression is too large')
+
+    def take(self, expected=None):
+        token = self.tokens[self.index] if self.index < len(self.tokens) else ''
+        if not token or expected is not None and token != expected:
+            raise _UnsupportedClientFunction('Invalid player expression')
+        self.index += 1
+        return token
+
+    def peek(self):
+        return self.tokens[self.index] if self.index < len(self.tokens) else ''
+
+    def expression(self, minimum=0):
+        self.depth += 1
+        if self.depth > 32:
+            raise _UnsupportedClientFunction('Player expression is too deeply nested')
+        token = self.take()
+        if token.isdigit():
+            if int(token) > 0xffffffff:
+                raise _UnsupportedClientFunction('Player constant is out of bounds')
+            left = ('number', int(token))
+        elif token in ('q', 'r', 'w', 'o'):
+            left = ('variable', token)
+        elif token in ('+', '-', '~'):
+            left = ('unary', token, self.expression(7))
+        elif token == '(':
+            left = self.expression()
+            self.take(')')
+        elif token == 'Math':
+            self.take('.')
+            self.take('imul')
+            self.take('(')
+            first = self.expression()
+            self.take(',')
+            second = self.expression()
+            self.take(')')
+            left = ('multiply', first, second)
+        else:
+            raise _UnsupportedClientFunction('Unknown player expression token')
+        while self.peek() in self.precedence and self.precedence[self.peek()] >= minimum:
+            operator = self.take()
+            right = self.expression(self.precedence[operator] + 1)
+            left = ('binary', operator, left, right)
+        if minimum == 0 and self.peek() == '?':
+            self.take('?')
+            yes = self.expression()
+            self.take(':')
+            left = ('conditional', left, yes, self.expression())
+        self.depth -= 1
+        return left
+
+    def parse(self):
+        node = self.expression()
+        if self.index != len(self.tokens):
+            raise _UnsupportedClientFunction('Trailing player expression data')
+        return node
+
+    @staticmethod
+    def evaluate(node, values):
+        kind = node[0]
+        evaluate = _PlayerArithmetic.evaluate
+        uint = lambda value: int(value) & 0xffffffff
+        signed = lambda value: (uint(value) ^ 0x80000000) - 0x80000000
+        if kind == 'number':
+            return node[1]
+        if kind == 'variable':
+            return values[node[1]]
+        if kind == 'conditional':
+            return evaluate(node[2] if evaluate(node[1], values) else node[3], values)
+        if kind == 'unary':
+            value = evaluate(node[2], values)
+            return ~signed(value) if node[1] == '~' else -value if node[1] == '-' else value
+        if kind == 'multiply':
+            return signed(uint(evaluate(node[1], values)) * uint(evaluate(node[2], values)))
+        operator = node[1]
+        left, right = evaluate(node[2], values), evaluate(node[3], values)
+        if operator == '+':
+            return float(left) + float(right)
+        if operator == '-':
+            return float(left) - float(right)
+        if operator == '*':
+            return float(left) * float(right)
+        if operator == '>>>':
+            return uint(left) >> (uint(right) & 31)
+        if operator == '>>':
+            return signed(left) >> (uint(right) & 31)
+        if operator == '<<':
+            return signed(uint(left) << (uint(right) & 31))
+        if operator == '^':
+            return signed(left) ^ signed(right)
+        if operator == '&':
+            return signed(left) & signed(right)
+        return signed(left) | signed(right)
+
+
+def _client_steps(statements):
+    """Read the small arithmetic subset used by the host's public player.
+
+    This accepts only fixed numeric operations, never executable JavaScript.
+    Unknown statements stop resolution rather than selecting another identity.
+    """
+    steps = []
+    for statement in statements.split(';'):
+        if not statement:
+            continue
+        if not statement.startswith('q=') or not statement.endswith('>>>0'):
+            raise _UnsupportedClientFunction('Unrecognized player arithmetic')
+        steps.append(_PlayerArithmetic(statement[2:]).parse())
+    if len(steps) > 32:
+        raise _UnsupportedClientFunction('Player arithmetic exceeds supported bounds')
+    return steps
+
+
+def _streamorigin_key(token, source):
+    if not source:
+        return ''
+    if not isinstance(token, str) or not isinstance(source, str) or len(token) > 8192 or len(source) > 8192:
+        raise _UnsupportedClientFunction('Invalid player arithmetic input')
+    compact = re.sub(r'\s+', '', _js_string(source))
+    match = re.fullmatch(
+        r'var(?P<state>[A-Za-z])=(?P<seed>\d{1,10}),(?P<index>[A-Za-z])=0,'
+        r'(?P<character>[A-Za-z]),(?P<length>[A-Za-z])=t\.length;'
+        r'for\(;(?P=index)<(?P=length);(?P=index)\+\+\)\{'
+        r'(?P=character)=t\.charCodeAt\((?P=index)\);(?P<loop>[^{}]*)\}'
+        r'(?P<finish>[^{}]*)return(?P=state)\.toString\(36\);?', compact)
+    if not match or int(match['seed']) > 0xffffffff:
+        raise _UnsupportedClientFunction('Unrecognized player arithmetic function')
+    aliases = {match[name]: replacement for name, replacement in
+               [('state', 'q'), ('index', 'r'), ('character', 'w'), ('length', 'o')]}
+    if len(aliases) != 4 or 't' in aliases:
+        raise _UnsupportedClientFunction('Unsupported player variables')
+    normalize = lambda text: re.sub(r'\b[A-Za-z]+\b', lambda item: aliases.get(item[0], item[0]), text)
+    looping = _client_steps(normalize(match['loop']))
+    finishing = _client_steps(normalize(match['finish']))
+    encoded = token.encode('utf-16-le', 'surrogatepass')
+    units = [encoded[i] | encoded[i + 1] << 8 for i in range(0, len(encoded), 2)]
+
+    def run(value, character, index, steps):
+        values = {'q': value, 'w': character, 'r': index, 'o': len(units)}
+        for step in steps:
+            values['q'] = _PlayerArithmetic.evaluate(step, values)
+        return int(values['q']) & 0xffffffff
+
+    value = int(match['seed'])
+    for index, unit in enumerate(units):
+        value = run(value, unit, index, looping)
+    value = run(value, units[-1] if units else 0, len(units), finishing)
+    result = ''
+    while value:
+        value, remainder = divmod(value, 36)
+        result = '0123456789abcdefghijklmnopqrstuvwxyz'[remainder] + result
+    return result or '0'
+
+
+def _streamorigin_payload(markup, embed):
     code = _streamorigin_code(embed)
     if not code:
         raise ValueError('Not a Stream Origin embed')
-    params = {'embed': '1', 'ref': urljoin(page, '/')}
+    for script in _Tree(markup).root.walk('script'):
+        if script.get('id') != 'so-play':
+            continue
+        response = json.loads(''.join(part for part in script.parts if isinstance(part, str)))
+        if not isinstance(response, dict):
+            break
+        payload = response.get('data')
+        if isinstance(payload, dict):
+            if payload.get('file_code') != code:
+                raise ValueError('The host returned a different video')
+            return payload
+        error = response.get('error', '')
+        message = error.casefold() if isinstance(error, str) else ''
+        if 'link has expired' in message:
+            raise _StreamOriginExpired('The playback continuation expired')
+        for marker, description in (
+                ('copyright report', 'unavailable after a copyright report'),
+                ('not available in your region', 'unavailable in this region'),
+                ('ip address is blocked', 'blocked for this connection'),
+                ('embed restricted', 'restricted to permitted websites'),
+                ('only be watched through an embed', 'restricted to permitted websites'),
+                ('no file', 'no longer available')):
+            if marker in message:
+                _notify('The video host says this video is ' + description + '.')
+                break
+        raise ValueError('The host did not return playback data')
+    raise ValueError('Stream Origin playback data is missing')
+
+
+def _streamorigin_view(embed, page, user_agent, payload, session):
+    view = payload.get('view')
+    code = _streamorigin_code(embed)
+    if not code or not isinstance(view, str) or not view:
+        return
     viewer = next((value for key, value in parse_qsl(urlsplit(embed).query) if key == 'vt'), '')
+    address = 'https://embedorigin.cc/app/v1/play/' + code + '/beat'
     if viewer:
-        params['vt'] = viewer
-    address = STREAM_ORIGIN_PLAY + code
+        address += '?' + urlencode({'vt': viewer})
     headers = _headers(urljoin(embed, '/'), user_agent)
-    headers.update({'Accept': 'application/json', 'Cache-Control': 'no-cache'})
-    data = None
-    if fallback:
-        address += '/fallback'
-        headers['Content-Type'] = 'application/json'
-        data = json.dumps({'fb': fallback}).encode('utf-8')
-    request = Request(address + '?' + urlencode(params), data=data, headers=headers)
-    with _opener().open(request, timeout=12) as response:
-        payload = json.loads(response.read(1048576))
-    if not isinstance(payload, dict) or payload.get('file_code', code) != code:
-        raise ValueError('Unexpected Stream Origin response')
-    return payload
+    headers.update({'Content-Type': 'application/json', 'Accept': 'application/json'})
+    duration = payload.get('duration', 0)
+    body = {'session': session, 'watched_sec': 0, 'adblock': False,
+            'ref': urljoin(page, '/'), 'pos': 0,
+            'len': duration if isinstance(duration, (int, float)) else 0, 'view': view}
+    request = Request(address, data=json.dumps(body).encode('utf-8'), headers=headers)
+    with _opener().open(request, timeout=8) as response:
+        response.read(65536)
+
+
+def _streamorigin_request(embed, page, user_agent, payload, field):
+    code = _streamorigin_code(embed)
+    if not code or field not in ('ad', 'rn', 'fb'):
+        raise ValueError('Invalid playback continuation')
+    token = payload.get(field)
+    if not isinstance(token, str) or not token:
+        raise ValueError('Playback continuation token is missing')
+    key = _streamorigin_key(token, payload.get('f', ''))
+    parsed = urlsplit(embed)
+    controls = {'ad', 'rn', 'fb', 'frozen', 'k', 'ref', 'embed'}
+    params = [(k, v) for k, v in parse_qsl(parsed.query, keep_blank_values=True) if k not in controls]
+    params.extend([('ref', urljoin(page, '/')), (field, token)])
+    if key:
+        params.append(('k', key))
+    address = urlunsplit((parsed.scheme, parsed.netloc, parsed.path, urlencode(params), ''))
+    markup, effective, returned_ua = _fetch_embed(address, embed, user_agent)
+    if _streamorigin_code(effective) != code or returned_ua != user_agent:
+        raise ValueError('Playback identity changed unexpectedly')
+    return _streamorigin_payload(markup, effective)
 
 
 def _streamorigin_sources(payload, referer):
@@ -703,21 +925,45 @@ def _choose_source(sources, referer, progress, user_agent=''):
     return None
 
 
-def _choose_streamorigin(embed, page, referer, progress, user_agent):
+def _choose_streamorigin(embed, page, referer, progress, user_agent, markup):
     _check_cancel(progress)
     progress.update(55, 'Requesting video stream')
-    payload = _streamorigin_request(embed, page, user_agent)
-    sources = _streamorigin_sources(payload, referer)
-    utils.kodilog('PornAVHD {}: Stream Origin API returned {} source(s)'.format(VERSION, len(sources)))
-    selected = _choose_source(sources, referer, progress, user_agent)
-    fallback = payload.get('fb')
-    if selected or not sources or not isinstance(fallback, str) or not fallback:
-        return selected
-    _check_cancel(progress)
-    payload = _streamorigin_request(embed, page, user_agent, fallback=fallback)
-    sources = _streamorigin_sources(payload, referer)
-    utils.kodilog('PornAVHD {}: Stream Origin fallback returned {} source(s)'.format(VERSION, len(sources)))
-    return _choose_source(sources, referer, progress, user_agent)
+    payload = _streamorigin_payload(markup, embed)
+    seen = set()
+    views = set()
+    session = uuid.uuid4().hex
+    for step in range(5):
+        _check_cancel(progress)
+        sources = _streamorigin_sources(payload, referer)
+        utils.kodilog('PornAVHD {}: Stream Origin response {} has {} source(s)'.format(VERSION, step + 1, len(sources)))
+        selected = _choose_source(sources, referer, progress, user_agent)
+        if selected:
+            return selected
+        fields = ('fb', 'rn') if sources else ('ad', 'rn', 'fb')
+        field = next((name for name in fields if isinstance(payload.get(name), str)
+                      and payload[name] and (name, payload[name]) not in seen), '')
+        if not field:
+            return None
+        seen.add((field, payload[field]))
+        progress.update(55, 'Requesting video stream')
+        view = payload.get('view')
+        if isinstance(view, str) and view and view not in views:
+            _check_cancel(progress)
+            try:
+                _streamorigin_view(embed, page, user_agent, payload, session)
+                views.add(view)
+            except Exception as exc:
+                _log_failure('Stream Origin playback confirmation failed', exc)
+        _check_cancel(progress)
+        try:
+            payload = _streamorigin_request(embed, page, user_agent, payload, field)
+        except _StreamOriginExpired as exc:
+            _log_failure('Stream Origin continuation expired; refreshing player', exc)
+            fresh, effective, returned_ua = _fetch_embed(embed, page, user_agent)
+            if _streamorigin_code(effective) != _streamorigin_code(embed) or returned_ua != user_agent:
+                raise ValueError('Playback identity changed unexpectedly')
+            payload = _streamorigin_payload(fresh, effective)
+    return None
 
 
 @site.register()
@@ -744,7 +990,7 @@ def Playvid(url, name, download=None):
                 if _streamorigin_code(effective_url):
                     referer = urljoin(effective_url, '/')
                     try:
-                        selected = _choose_streamorigin(effective_url, url, referer, progress, user_agent)
+                        selected = _choose_streamorigin(effective_url, url, referer, progress, user_agent, host_markup)
                     except _PlaybackCancelled:
                         raise
                     except Exception as exc:

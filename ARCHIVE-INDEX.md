@@ -35,7 +35,7 @@
 | [OnlyHaven](sites/onlyhaven-evelk/README.md) | 1.0.8 | 1 |
 | [OnlyPorn](sites/onlyporn/README.md) | 1.0.0 | 1 |
 | [Perverzija](sites/perverzija/README.md) | 1.0.8 | 1 |
-| [PornAVHD](sites/pornavhd-evelk/README.md) | 1.0.2 | 1 |
+| [PornAVHD](sites/pornavhd-evelk/README.md) | 1.0.3 | 2 |
 | [Pornhub](sites/pornhub-evelk/README.md) | 1.1.8 | 1 |
 | [PornOne](sites/pornone/README.md) | 1.1.1 | 1 |
 | [PussySpace](sites/pussyspace-evelk/README.md) | 1.0.1 | 1 |
