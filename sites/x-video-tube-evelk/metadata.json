@@ -12,5 +12,10 @@
     }
   ],
   "latest": "1.0.13",
-  "title": "X-Video Tube"
+  "title": "X-Video Tube",
+  "site_status": {
+    "state": "working",
+    "reason": "",
+    "checked": "2026-12-31"
+  }
 }

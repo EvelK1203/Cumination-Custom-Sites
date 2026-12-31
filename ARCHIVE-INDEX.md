@@ -51,9 +51,9 @@
 | [Ultrathots](sites/ultrathots/README.md) | 1.0.3 | 1 | Working | 2026-12-31 | — |
 | [ViralThots](sites/viralthots/README.md) | 1.0.2 | 1 | Working | 2026-12-31 | — |
 | [ViralXXXPorn](sites/viralxxxporn-evelk/README.md) | 1.0.3 | 1 | Needs optimization | 2026-12-31 | Context Menu |
-| [X-Fetish Tube](sites/x-fetish-tube-evelk/README.md) | 1.0.9 | 2 | Untested | — | — |
-| [X-Video Tube](sites/x-video-tube-evelk/README.md) | 1.0.13 | 1 | Untested | — | — |
+| [X-Fetish Tube](sites/x-fetish-tube-evelk/README.md) | 1.0.9 | 2 | Working | 2026-12-31 | — |
+| [X-Video Tube](sites/x-video-tube-evelk/README.md) | 1.0.13 | 1 | Working | 2026-12-31 | — |
 | [XFreeHD (Cookie Req.)](sites/xfreehd/README.md) | 1.0.6 | 1 | Untested | — | — |
 | [XVideos RED (Acct + Cookie Req.)](sites/xvideos-red/README.md) | 1.1.7 | 1 | Discontinued | 2026-12-31 | May still work, no account to test with |
 | [XXBrits](sites/xxbrits-evelk/README.md) | 1.0.1 | 1 | Untested | — | — |
-| [ZeusPorn](sites/zeusporn/README.md) | 1.0.1 | 1 | Untested | — | — |
+| [ZeusPorn](sites/zeusporn/README.md) | 1.0.1 | 1 | Working | 2026-12-31 | — |

@@ -12,5 +12,10 @@
     }
   ],
   "latest": "1.0.1",
-  "title": "ZeusPorn"
+  "title": "ZeusPorn",
+  "site_status": {
+    "state": "working",
+    "reason": "",
+    "checked": "2026-12-31"
+  }
 }
