@@ -45,7 +45,7 @@
 | [ShesFreaky](sites/shesfreaky/README.md) | 1.0.0 | 1 |
 | [SpankBang](sites/spankbang-evelk/README.md) | 1.2.17 | 1 |
 | [TGTS Porn](sites/tgtsporn-evelk/README.md) | 1.0.3 | 1 |
-| [ThotHD](sites/thothd-evelk/README.md) | 1.0.2 | 1 |
+| [ThotHD](sites/thothd-evelk/README.md) | 1.0.3 | 2 |
 | [Thotsauce (Cookie Req.)](sites/thotsauce-evelk/README.md) | 1.0.12 | 1 |
 | [TrannyTube](sites/trannytube/README.md) | 1.0.3 | 1 |
 | [Ultrathots](sites/ultrathots/README.md) | 1.0.3 | 1 |

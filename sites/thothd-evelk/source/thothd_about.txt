@@ -1,14 +1,13 @@
-ThotHD custom site by EvelK (1.0.2)
+ThotHD custom site by EvelK (1.0.3)
 Public catalogue: https://thothd.com/
 
 Top-level sections: Latest, Top Rated, Most Viewed, Categories, Models, Playlists, Search.
 The main page also lists videos from the site's front page, below these sections.
-Right-click a video and choose Lookup Info to see its categories and tags in one selector. Selecting a category or tag opens that video's matching listing.
+Video listings show runtimes where available and hide private videos.
+Lookup Info groups categories, tags and actresses with selectable links. Related Videos opens the public recommendations for the selected video.
 
 Video pages use the site's public KVS player when a direct stream is present. No login or protected playback is supported.
 
 The add-on retries the site's official mobile host if the main host is unavailable or sends a challenge. It writes request and listing counts to kodi.log for troubleshooting.
 
 A 512x512 PNG wordmark is bundled for Windows and Fire TV. When the official ThotHD logo can be downloaded as a valid PNG, the add-on stores it locally and updates the site's artwork reference.
-
-Validation note (October 10, 2026): ThotHD currently returns "Site Unavailable" to this browser, so live Kodi browsing and playback need confirmation on your device.

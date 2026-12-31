@@ -158,14 +158,28 @@ class _Links(HTMLParser):
         HTMLParser.__init__(self, convert_charrefs=True)
         self.stack = []
         self.items = []
+        self.divs = []
 
     def handle_starttag(self, tag, attrs):
         attrs = dict(attrs)
+        classes = set((attrs.get("class") or "").lower().split())
+        private = bool(classes & {"private", "line-private", "ico-private"})
+        if tag == "div":
+            related = ("related-videos" in classes or
+                       attrs.get("id") in ("list_videos_related_videos", "list_videos_related_videos_items"))
+            self.divs.append((private, related))
+        if self.stack:
+            if private:
+                self.stack[-1]["private"] = True
+            if "duration" in classes:
+                self.stack[-1]["reading_time"] = True
         if tag == "a":
             self.stack.append({"href": attrs.get("href", ""),
                                "title": attrs.get("title", ""), "rel": attrs.get("rel", ""),
                                "class": attrs.get("class", ""), "text": [],
-                               "image": "", "alt": ""})
+                               "private": private or any(d[0] for d in self.divs),
+                               "related": any(d[1] for d in self.divs),
+                               "duration": "", "image": "", "alt": ""})
         elif tag == "img" and self.stack:
             item = self.stack[-1]
             item["image"] = (attrs.get("data-original") or attrs.get("data-src") or
@@ -174,9 +188,16 @@ class _Links(HTMLParser):
 
     def handle_data(self, data):
         for item in self.stack:
+            if item.get("reading_time") and data.strip():
+                item["reading_time"] = False
+                if re.fullmatch(r"(?:\d+:)?\d{1,2}:\d{2}", data.strip()):
+                    item["duration"] = data.strip()
+                    continue
             item["text"].append(data)
 
     def handle_endtag(self, tag):
+        if tag == "div" and self.divs:
+            self.divs.pop()
         if tag == "a" and self.stack:
             self.items.append(self.stack.pop())
 
@@ -199,7 +220,7 @@ def _label(item, url):
     return title
 
 
-def _items(page, page_url, kind):
+def _items(page, page_url, kind, related=False):
     patterns = {
         "video": r"/videos/\d+/[^/]+/?",
         "category": r"/categories/[^/\d][^/]*/?",
@@ -207,16 +228,21 @@ def _items(page, page_url, kind):
         "playlist": r"/playlists/\d+/[^/]+/?",
     }
     seen = set()
-    for item in _links(page):
+    links = _links(page)
+    private_paths = {parse.urlsplit(_absolute(i["href"], page_url)).path.rstrip("/").lower()
+                     for i in links if i["private"] and i["href"]} if kind == "video" else set()
+    for item in links:
+        if not item["href"] or (related and not item["related"]):
+            continue
         url = _absolute(item["href"], page_url)
         if not _onsite(url) or not re.fullmatch(patterns[kind], parse.urlsplit(url).path, re.I):
             continue
         key = parse.urlsplit(url).path.rstrip("/").lower()
-        if key in seen:
+        if key in seen or key in private_paths:
             continue
         seen.add(key)
         image = _absolute(item["image"], page_url) if item["image"] else ""
-        yield {"name": _label(item, url), "url": url, "image": image}
+        yield {"name": _label(item, url), "url": url, "image": image, "duration": item["duration"]}
 
 
 def _route(mode, url):
@@ -240,16 +266,19 @@ def _next(page, current):
     return min(candidates)[1] if candidates else ""
 
 
-def _show_videos(page, url):
-    videos = list(_items(page, url, "video"))
+def _show_videos(page, url, related=False):
+    videos = list(_items(page, url, "video", related))
     for item in videos:
         site.add_download_link(
             item["name"], item["url"], "Playvid",
             item["image"] or _icon("img_video", "img_cat"), item["name"],
-            contextm=[("[COLOR hotpink]Lookup Info[/COLOR]",
-                       "RunPlugin({})".format(_route("LookupInfo", item["url"])))],
+            duration=item["duration"],
+            contextm=[("[COLOR white]Lookup Info[/COLOR]",
+                       "RunPlugin({})".format(_route("LookupInfo", item["url"]))),
+                      ("[COLOR white]Related Videos[/COLOR]",
+                       "Container.Update({})".format(_route("Related", item["url"])))],
         )
-    following = _next(page, url)
+    following = "" if related else _next(page, url)
     if following:
         site.add_dir("Next Page...", following, "List", _icon("img_next", "img_cat"))
     return len(videos)
@@ -418,16 +447,32 @@ def LookupInfo(url):
     if not page:
         utils.notify(NAME, "Unable to load video information")
         return
-    entries = []
-    for kind, prefix in (("categories", "Category"), ("tags", "Tag")):
-        for label, target in _metadata_links(page, url, kind):
-            entries.append(("[COLOR hotpink]{}[/COLOR]  {}".format(prefix, label), target))
-    if not entries:
-        xbmcgui.Dialog().ok("ThotHD - Lookup Info", "No categories or tags listed")
-        return
-    choice = xbmcgui.Dialog().select("ThotHD - Lookup Info", [label for label, _ in entries])
-    if 0 <= choice < len(entries):
-        xbmc.executebuiltin("Container.Update({})".format(_route("List", entries[choice][1])))
+    labels, destinations = [], []
+    for kind, heading in (("categories", "Categories"), ("tags", "Tags"), ("models", "Actresses")):
+        labels.append("[B]{}[/B]".format(heading))
+        destinations.append(None)
+        for label, target in _metadata_links(page, url, kind) or [("None listed", None)]:
+            labels.append("    " + label)
+            destinations.append(target)
+    while True:
+        choice = xbmcgui.Dialog().select("ThotHD - Lookup Info", labels)
+        if choice < 0:
+            return
+        if destinations[choice]:
+            xbmc.executebuiltin("Container.Update({})".format(_route("List", destinations[choice])))
+            return
+
+
+@site.register()
+def Related(url):
+    try:
+        page = _get(url)
+        if not page:
+            utils.notify(NAME, "Unable to load related videos")
+        elif not _show_videos(page, url, related=True):
+            utils.notify(NAME, "No public related videos found")
+    finally:
+        utils.eod(cache=False)
 
 
 @site.register()

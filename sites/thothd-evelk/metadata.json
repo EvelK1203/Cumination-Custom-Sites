@@ -3,6 +3,14 @@
   "project": "thothd-evelk",
   "releases": [
     {
+      "version": "1.0.3",
+      "file": "thothd-evelk-1.0.3.zip",
+      "sha256": "a46db5c86218decc92b69c3e0d55bc729876482f17a6001aba5d9d54a6fcffa2",
+      "original_filename": "custom-thothd-evelk-1.0.3.zip",
+      "title": "ThotHD",
+      "author": "EvelK"
+    },
+    {
       "version": "1.0.2",
       "file": "thothd-evelk-1.0.2.zip",
       "sha256": "74b8b105b9096599a94ee3c19399056ec94df0883eea2f5d676f9dcaf7d0f630",
@@ -11,6 +19,6 @@
       "author": "EvelK"
     }
   ],
-  "latest": "1.0.2",
+  "latest": "1.0.3",
   "title": "ThotHD"
 }
