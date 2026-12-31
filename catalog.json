@@ -477,9 +477,10 @@
     },
     {
       "site_status": {
-        "state": "untested",
-        "reason": "",
-        "checked": ""
+        "state": "partial",
+        "reason": "Context Menu",
+        "checked": "2026-12-31",
+        "category": "optimization"
       },
       "author": "EvelK",
       "name": "tgtsporn_evelk",
