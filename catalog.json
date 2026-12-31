@@ -210,19 +210,6 @@
         "checked": ""
       },
       "author": "EvelK",
-      "name": "indiankamatube",
-      "title": "Indian Kama Tube",
-      "version": "1.0.0",
-      "sha256": "822441ff1f3647cd2c10ec53064004b88cceba39bb82f68619b6a032fd1c3b36",
-      "path": "sites/indiankamatube/releases/indiankamatube-1.0.0.zip"
-    },
-    {
-      "site_status": {
-        "state": "untested",
-        "reason": "",
-        "checked": ""
-      },
-      "author": "EvelK",
       "name": "indoporn",
       "title": "IndoPorn (Cookie Req.)",
       "version": "1.0.5",
@@ -685,6 +672,19 @@
       "version": "1.0.1",
       "sha256": "fb8b1527898b17b92089580e63b1d19a3b6c973f630f662475a4ada043d41940",
       "path": "sites/erothots-evelk/releases/erothots-evelk-1.0.1.zip"
+    },
+    {
+      "site_status": {
+        "state": "offline",
+        "reason": "",
+        "checked": "2026-12-31"
+      },
+      "author": "EvelK",
+      "name": "indiankamatube",
+      "title": "Indian Kama Tube",
+      "version": "1.0.0",
+      "sha256": "822441ff1f3647cd2c10ec53064004b88cceba39bb82f68619b6a032fd1c3b36",
+      "path": "sites/indiankamatube/releases/indiankamatube-1.0.0.zip"
     },
     {
       "site_status": {
