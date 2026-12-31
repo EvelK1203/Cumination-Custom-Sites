@@ -27,7 +27,7 @@
 | [JavHD Porn (Custom)](sites/javhdporn-evelk/README.md) | 1.0.11 | 1 | Needs optimization | 2026-12-31 | Context Menu |
 | [JavHD Today](sites/javhdtoday-evelk/README.md) | 1.0.13 | 1 | Broken | 2026-12-31 | Resolvers the site now uses are not supported by ResolveURL |
 | [JAVPog](sites/javpog-evelk/README.md) | 1.0.3 | 1 | Needs optimization | 2026-12-31 | Context Menu |
-| [KatiTube](sites/katitube/README.md) | 1.0.0 | 1 | Untested | — | — |
+| [KatiTube](sites/katitube/README.md) | 1.0.0 | 1 | Needs optimization | 2026-12-31 | Context Menu |
 | [Keekass](sites/keekass-evelk/README.md) | 1.0.1 | 1 | Untested | — | — |
 | [LiveCamRips](sites/livecamrips-evelk/README.md) | 1.0.4 | 1 | Untested | — | — |
 | [Moannest](sites/moannest/README.md) | 1.0.1 | 1 | Untested | — | — |
