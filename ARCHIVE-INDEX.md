@@ -21,7 +21,7 @@
 | [HooPorn](sites/hooporn/README.md) | 1.0.0 | 1 | Needs optimization | 2026-12-31 | Context menu |
 | [IamSissy](sites/iamsissy-evelk/README.md) | 1.0.2 | 1 | Needs optimization | 2026-12-31 | Context menu and constant cloudflare |
 | [Indian Kama Tube](sites/indiankamatube/README.md) | 1.0.0 | 1 | Site offline | 2026-12-31 | — |
-| [IndoPorn (Cookie Req.)](sites/indoporn/README.md) | 1.0.5 | 1 | Untested | — | — |
+| [IndoPorn (Cookie Req.)](sites/indoporn/README.md) | 1.0.5 | 1 | Broken | 2026-12-31 | — |
 | [Internet Chicks](sites/internetchicks/README.md) | 1.0.0 | 1 | Untested | — | — |
 | [JAVEnglish](sites/javenglish-evelk/README.md) | 1.0.2 | 1 | Untested | — | — |
 | [JavHD Porn (Custom)](sites/javhdporn-evelk/README.md) | 1.0.11 | 1 | Untested | — | — |

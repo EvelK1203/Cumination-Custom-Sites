@@ -210,19 +210,6 @@
         "checked": ""
       },
       "author": "EvelK",
-      "name": "indoporn",
-      "title": "IndoPorn (Cookie Req.)",
-      "version": "1.0.5",
-      "sha256": "e6b83f64b81960ac8b86aaa4a249e8b927fb4218b0eb39d81afeee1f6a0c47aa",
-      "path": "sites/indoporn/releases/indoporn-1.0.5.zip"
-    },
-    {
-      "site_status": {
-        "state": "untested",
-        "reason": "",
-        "checked": ""
-      },
-      "author": "EvelK",
       "name": "internetchicks",
       "title": "Internet Chicks",
       "version": "1.0.0",
@@ -685,6 +672,19 @@
       "version": "1.0.0",
       "sha256": "822441ff1f3647cd2c10ec53064004b88cceba39bb82f68619b6a032fd1c3b36",
       "path": "sites/indiankamatube/releases/indiankamatube-1.0.0.zip"
+    },
+    {
+      "site_status": {
+        "state": "broken",
+        "reason": "",
+        "checked": "2026-12-31"
+      },
+      "author": "EvelK",
+      "name": "indoporn",
+      "title": "IndoPorn (Cookie Req.)",
+      "version": "1.0.5",
+      "sha256": "e6b83f64b81960ac8b86aaa4a249e8b927fb4218b0eb39d81afeee1f6a0c47aa",
+      "path": "sites/indoporn/releases/indoporn-1.0.5.zip"
     },
     {
       "site_status": {

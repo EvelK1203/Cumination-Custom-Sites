@@ -12,5 +12,10 @@
     }
   ],
   "latest": "1.0.5",
-  "title": "IndoPorn (Cookie Req.)"
+  "title": "IndoPorn (Cookie Req.)",
+  "site_status": {
+    "state": "broken",
+    "reason": "",
+    "checked": "2026-12-31"
+  }
 }
