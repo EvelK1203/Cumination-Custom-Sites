@@ -25,7 +25,7 @@
 | [Internet Chicks](sites/internetchicks/README.md) | 1.0.0 | 1 | Untested | — | — |
 | [JAVEnglish](sites/javenglish-evelk/README.md) | 1.0.2 | 1 | Untested | — | — |
 | [JavHD Porn (Custom)](sites/javhdporn-evelk/README.md) | 1.0.11 | 1 | Untested | — | — |
-| [JavHD Today](sites/javhdtoday-evelk/README.md) | 1.0.13 | 1 | Untested | — | — |
+| [JavHD Today](sites/javhdtoday-evelk/README.md) | 1.0.13 | 1 | Broken | 2026-12-31 | Resolvers the site now uses are not supported by ResolveURL |
 | [JAVPog](sites/javpog-evelk/README.md) | 1.0.3 | 1 | Untested | — | — |
 | [KatiTube](sites/katitube/README.md) | 1.0.0 | 1 | Untested | — | — |
 | [Keekass](sites/keekass-evelk/README.md) | 1.0.1 | 1 | Untested | — | — |

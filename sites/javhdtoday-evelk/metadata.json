@@ -12,5 +12,10 @@
     }
   ],
   "latest": "1.0.13",
-  "title": "JavHD Today"
+  "title": "JavHD Today",
+  "site_status": {
+    "state": "broken",
+    "reason": "Resolvers the site now uses are not supported by ResolveURL",
+    "checked": "2026-12-31"
+  }
 }

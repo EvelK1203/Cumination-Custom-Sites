@@ -294,19 +294,6 @@
         "checked": ""
       },
       "author": "EvelK",
-      "name": "javhdtoday_evelk",
-      "title": "JavHD Today",
-      "version": "1.0.13",
-      "sha256": "789462a7807f1098b2036dfcbaff502dcc3e4361df2b7918371844d81d1fd342",
-      "path": "sites/javhdtoday-evelk/releases/javhdtoday-evelk-1.0.13.zip"
-    },
-    {
-      "site_status": {
-        "state": "untested",
-        "reason": "",
-        "checked": ""
-      },
-      "author": "EvelK",
       "name": "javpog_evelk",
       "title": "JAVPog",
       "version": "1.0.3",
@@ -704,6 +691,20 @@
       "path": "sites/zeusporn/releases/zeusporn-1.0.1.zip"
     }
   ],
-  "unavailable": [],
+  "unavailable": [
+    {
+      "site_status": {
+        "state": "broken",
+        "reason": "Resolvers the site now uses are not supported by ResolveURL",
+        "checked": "2026-12-31"
+      },
+      "author": "EvelK",
+      "name": "javhdtoday_evelk",
+      "title": "JavHD Today",
+      "version": "1.0.13",
+      "sha256": "789462a7807f1098b2036dfcbaff502dcc3e4361df2b7918371844d81d1fd342",
+      "path": "sites/javhdtoday-evelk/releases/javhdtoday-evelk-1.0.13.zip"
+    }
+  ],
   "errors": []
 }
